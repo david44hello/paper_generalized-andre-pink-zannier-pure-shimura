@@ -1,0 +1,1388 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,patterns,patterns.meta,shapes.geometric,fit,calc}
+\usepackage{xcolor}
+\usepackage{fancyvrb}
+\usepackage{newunicodechar}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+\definecolor{navy}{RGB}{18,52,102}
+\definecolor{slate}{RGB}{65,78,94}
+\definecolor{newgreen}{RGB}{18,120,66}
+\definecolor{priorgreen}{RGB}{170,218,186}
+\definecolor{failred}{RGB}{185,40,42}
+\definecolor{gold}{RGB}{178,124,14}
+
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{{}^1}}
+\newunicodechar{Γ}{\ensuremath{\Gamma}}
+\newunicodechar{γ}{\ensuremath{\gamma}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{ζ}{\ensuremath{\zeta}}
+\newunicodechar{η}{\ensuremath{\eta}}
+\newunicodechar{θ}{\ensuremath{\theta}}
+\newunicodechar{κ}{\ensuremath{\kappa}}
+\newunicodechar{ξ}{\ensuremath{\xi}}
+\newunicodechar{ω}{\ensuremath{\omega}}
+\newunicodechar{ᴴ}{\ensuremath{{}^{\mathsf{H}}}}
+\newunicodechar{ᵥ}{\ensuremath{{}_v}}
+\DeclareUnicodeCharacter{2016}{\ensuremath{\|}}
+\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}
+\newunicodechar{⁻}{\ensuremath{{}^-}}
+\newunicodechar{₀}{\ensuremath{{}_0}}
+\newunicodechar{ℂ}{\ensuremath{\mathbb{C}}}
+\newunicodechar{ℕ}{\ensuremath{\mathbb{N}}}
+\newunicodechar{ℚ}{\ensuremath{\mathbb{Q}}}
+\newunicodechar{ℝ}{\ensuremath{\mathbb{R}}}
+\newunicodechar{ℤ}{\ensuremath{\mathbb{Z}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\newunicodechar{∀}{\ensuremath{\forall}}
+\newunicodechar{∃}{\ensuremath{\exists}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{∉}{\ensuremath{\notin}}
+\newunicodechar{∑}{\ensuremath{\sum}}
+\newunicodechar{∣}{\ensuremath{\mid}}
+\newunicodechar{∧}{\ensuremath{\land}}
+\newunicodechar{∨}{\ensuremath{\lor}}
+\newunicodechar{∩}{\ensuremath{\cap}}
+\newunicodechar{∪}{\ensuremath{\cup}}
+\newunicodechar{≠}{\ensuremath{\neq}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{⊂}{\ensuremath{\subset}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{⊓}{\ensuremath{\sqcap}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\fg}{\mathfrak{g}}
+\newcommand{\fh}{\mathfrak{h}}
+\newcommand{\fk}{\mathfrak{k}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\fn}{\mathfrak{n}}
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\fq}{\mathfrak{q}}
+\newcommand{\fr}{\mathfrak{r}}
+\newcommand{\fz}{\mathfrak{z}}
+
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\ack}{ack}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\comp}{comp}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\defect}{defect}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Opt}{Opt}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\tower}{tower}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\trdeg}{tr.deg}
+
+\title[Effective generalized Andr\'e--Pink--Zannier]{Effective and Uniform Generalized Andr\'e--Pink--Zannier in All Pure Shimura Varieties}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11G18; Secondary 14G35, 11G50, 22E40}
+\keywords{Pure Shimura varieties, generalized Andr\'e--Pink--Zannier conjecture, Zilber--Pink conjecture, Hecke orbits, weakly special subvarieties, Lie lattices, effective bounds}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.35\baselineskip}
+\footnotesize First version: December 10, 2026. This version: December 10, 2026.
+\end{center}
+\vspace{0.35\baselineskip}
+
+\begin{abstract}
+Building on the effective pure Shimura Zilber--Pink theorems announced by Alp\"oge and an anonymous collaborator in December 2026 (whose proofs await release), we establish an effective and uniform form of the generalized Andr\'e--Pink--Zannier conjecture across all pure Shimura varieties, including non-abelian and exceptional types such as $E_6$ and $E_7$. First, we assemble a Lie-lattice master engine for pure Shimura data: automatic reductivity of special subalgebras, direct-sum index bounds, canonical automorphic-weight dictionaries, normal-core finite-index congruence descent, Cram\'er--Hadamard complexity transfers, and finitely generated field-degree calculus. Second, via Segre product models and defect-minimality on $S\times S$, we prove for every pure Shimura variety $S$, every point $x_0\in S(\C)$ (CM or non-CM), and every closed subvariety $V\subseteq S$ that the Zariski closures of $V\cap\cH(x_0)$ (for $\cH_{\mathrm{gen}}$, $\cH_{\mathrm{cl}}$, and the group-theoretic Richard--Yafaev orbit $\cH_{\mathrm{RY}}$ on adjoint and center-preserving data) are finite unions of weakly special subvarieties with uniform weight-only counts, subpolynomial-in-$D$ counts, and, for isolated points, polynomial-in-$D$ Hecke heights and explicit $\Qbar$-heights.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The generalized Andr\'e--Pink--Zannier problem}\label{subsec:intro-apz}
+Let $S=\Gamma\backslash X$ be a connected pure Shimura variety and let $x_0\in S(\C)$ be any point, whether special (CM) or non-special. Originating in Andr\'e's work on isogeny orbits of abelian varieties~\cite{Andre1989}, formulated in full generality by Pink~\cite{Pink2005}, and highlighted in Zannier's monograph~\cite{Zannier2012}, the \emph{generalized Andr\'e--Pink--Zannier conjecture}~\cite{Orr2015,RichardYafaev2024,RichardYafaev2025} predicts that for every closed algebraic subvariety $V\subseteq S$, the Zariski closure of the intersection $V\cap\cH_{\mathrm{gen}}(x_0)$ with the generalized Hecke orbit of $x_0$ is a finite union of weakly special (totally geodesic) subvarieties of $S$. When $x_0$ is a CM point, every component of this closure is a special subvariety (for $S=Y(1)$, $\cH_{\mathrm{gen}}(x_0)$ is a single CM isogeny class); for general $x_0$, it interpolates between the Andr\'e--Oort conjecture and Pink's overarching unlikely-intersections conjecture~\cite{Pink2005}.
+
+In landmark work via height functions on Hecke orbits and the Pila--Zannier strategy, Richard and Yafaev~\cite{RichardYafaev2025} (building on~\cite{RichardYafaev2024}) proved the qualitative generalized Andr\'e--Pink--Zannier conjecture for all Shimura varieties of \emph{abelian type}. In a companion article~\cite{RichardYafaev2024b}, they also formulated a hybrid conjecture unifying Andr\'e--Oort and Andr\'e--Pink--Zannier and showed qualitatively that it follows from the Zilber--Pink conjecture. Four fundamental barriers remained open:
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{Non-abelian and exceptional pure Shimura varieties:} abelian-type methods do not reach non-abelian types (such as mixed-type $D_n$ and exceptional $E_6,E_7$ Shimura varieties).
+  \item \emph{Complete uniformity in $(V,x_0)$:} obtaining a computable upper bound on the number of irreducible components of $\overline{V\cap\cH_{\mathrm{gen}}(x_0)}^{\mathrm{Zar}}$ depending solely on the automorphic cutting-out weight of $V$ and the ambient Shimura datum, with zero dependence on $x_0\in S(\C)$ or any field of definition.
+  \item \emph{Effective Hecke-correspondence complexity:} bounding the rational matrix height of a realizing Lie-algebra Hecke homomorphism $\psi:U(J_{x_0}')\to\fg_\Q$ polynomially in the field-of-definition degree $D$ for every isolated point of $V\cap\cH_{\mathrm{gen}}(x_0)$ (handling both semisimple and central/CM-torus parts).
+  \item \emph{Effective algebraic heights over $\Qbar$:} bounding the algebraic degrees and integer-polynomial heights of all isolated Hecke-orbit points over $\Qbar$, yielding an explicit finite search set.
+\end{enumerate}
+
+In this paper we resolve all four barriers simultaneously (based on Theorem~\ref{thm:zp}). We first develop a self-contained Lie-lattice \emph{Master Engine} (Section~\ref{sec:engine}) that translates between integer Lie lattices, classical Hermitian symmetric quotients, canonical-weight automorphic forms, finite-index congruence covers, and Cram\'er--Hadamard complexity bounds. This engine is designed to serve both the generalized Andr\'e--Pink--Zannier theorems proved here and subsequent effective unlikely-intersection theorems for modular curves, Siegel moduli spaces, and orthogonal K3 moduli spaces. We then apply the engine on the product $S'\times S'$ via Segre projective models, exact defect-equality for horizontal slices $V'\times\{\tilde x_0\}$, unirationality of semisimple $\Q$-groups, and effective semisimple-plus-central Hecke reconstruction (Sections~\ref{sec:product}--\ref{sec:proofs}) to establish Theorems~\ref{thm:apz}--\ref{thm:apz-qbar} and Corollary~\ref{cor:cm}. Figure~\ref{fig:overview} summarizes the shift from ineffective abelian-type finiteness to effective uniform bounds across all pure Shimura varieties.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  every node/.style={inner sep=2pt},
+  panelbox/.style={draw=black!55, line width=0.65pt, rounded corners=2pt, fill=white},
+  priorcell/.style={fill=teal!12, draw=teal!65!black, line width=0.55pt, double, double distance=0.8pt},
+  opencell/.style={fill=black!6, draw=black!55, dashed, line width=0.55pt},
+  provedcell/.style={fill=newgreen!25, draw=newgreen!80!black, line width=0.8pt},
+  exclcell/.style={fill=red!12, draw=red!58!black, line width=0.65pt}
+]
+
+\def\cw{1.60}
+\def\ch{0.92}
+\def\gxA{2.35}
+\def\gxB{9.30}
+\def\gy{1.78}
+
+\draw[panelbox] ({\gxA-0.12}, {\gy-1.34}) rectangle ({\gxA+4*\cw+0.12}, {\gy+4*\ch+1.06});
+\node[font=\footnotesize\bfseries, text=black!85] at ({\gxA+2*\cw}, {\gy+4*\ch+0.80}) {BEFORE (prior art)};
+
+\draw[panelbox] ({\gxB-0.12}, {\gy-1.34}) rectangle ({\gxB+4*\cw+0.12}, {\gy+4*\ch+1.06});
+\node[font=\footnotesize\bfseries, text=green!36!black] at ({\gxB+2*\cw}, {\gy+4*\ch+0.80}) {AFTER (this paper; Thm.~\ref{thm:zp})};
+
+\foreach \gx in {\gxA, \gxB} {
+  \node[font=\fontsize{6.3}{7.3}\selectfont\bfseries, align=center, text=black!80] at ({\gx+0.5*\cw}, {\gy+4*\ch+0.34}) {Qual.\\[-1pt]finiteness};
+  \node[font=\fontsize{6.3}{7.3}\selectfont\bfseries, align=center, text=black!80] at ({\gx+1.5*\cw}, {\gy+4*\ch+0.34}) {Counts\\[-1pt]unif., $D^{1/e}$};
+  \node[font=\fontsize{6.3}{7.3}\selectfont\bfseries, align=center, text=black!80] at ({\gx+2.5*\cw}, {\gy+4*\ch+0.34}) {Poly-$D$ ht.\\[-1pt](isol.\ pts)};
+  \node[font=\fontsize{6.3}{7.3}\selectfont\bfseries, align=center, text=black!80] at ({\gx+3.5*\cw}, {\gy+4*\ch+0.34}) {$\overline{\mathbb{Q}}$ heights\\[-1pt](isol.\ pts)};
+}
+
+\node[font=\scriptsize\bfseries, align=right, anchor=east, text=black!85] at ({\gxA-0.20}, {\gy+3.5*\ch}) {Abelian type\\[-1pt](classical $\mathcal{H}_{\mathrm{cl}}$)};
+\node[font=\scriptsize\bfseries, align=right, anchor=east, text=black!85] at ({\gxA-0.20}, {\gy+2.5*\ch}) {Abelian type\\[-1pt](general $\mathcal{H}_{\mathrm{gen}}$)};
+\node[font=\scriptsize\bfseries, align=right, anchor=east, text=black!85] at ({\gxA-0.20}, {\gy+1.5*\ch}) {Non-abelian\\[-1pt](mixed $D_n^{\mathbb{R}}/D_n^{\mathbb{H}}$)};
+\node[font=\scriptsize\bfseries, align=right, anchor=east, text=black!85] at ({\gxA-0.20}, {\gy+0.5*\ch}) {Exceptional\\[-1pt]($E_6, E_7$)};
+
+\foreach \ri in {0,1,2,3} {
+  \foreach \ci in {0,1,2,3} {
+    \pgfmathsetmacro{\xL}{\gxA+\ci*\cw+0.05}
+    \pgfmathsetmacro{\xR}{\gxA+(\ci+1)*\cw-0.05}
+    \pgfmathsetmacro{\yB}{\gy+\ri*\ch+0.05}
+    \pgfmathsetmacro{\yT}{\gy+(\ri+1)*\ch-0.05}
+    \ifnum\ci=0
+      \ifnum\ri>1
+        \filldraw[priorcell] (\xL,\yB) rectangle (\xR,\yT);
+      \else
+        \filldraw[opencell] (\xL,\yB) rectangle (\xR,\yT);
+        \node[font=\scriptsize, text=black!65] at ({0.5*(\xL+\xR)},{0.5*(\yB+\yT)}) {Open};
+      \fi
+    \else
+      \filldraw[opencell] (\xL,\yB) rectangle (\xR,\yT);
+      \node[font=\scriptsize, text=black!65] at ({0.5*(\xL+\xR)},{0.5*(\yB+\yT)}) {Open};
+    \fi
+  }
+}
+\node[font=\tiny\bfseries, align=center, text=teal!55!black] at ({\gxA+0.5*\cw}, {\gy+3.5*\ch}) {\cite{RichardYafaev2025}\\[1pt]{\normalfont ineffective}};
+\node[font=\tiny\bfseries, align=center, text=teal!55!black] at ({\gxA+0.5*\cw}, {\gy+2.5*\ch}) {\cite{RichardYafaev2024,RichardYafaev2025}\\[1pt]{\normalfont ineffective}};
+
+\filldraw[opencell] ({\gxA+0.05}, {\gy-1.22}) rectangle ({\gxA+4*\cw-0.05}, {\gy-0.16});
+\draw[->, densely dashed, line width=0.8pt, black!65] ({\gxA+0.32}, {\gy-0.83}) -- ({\gxA+4*\cw-0.32}, {\gy-0.83});
+\draw[line width=0.75pt, black!70] ({\gxA+0.32}, {\gy-0.93}) -- ({\gxA+0.32}, {\gy-0.73});
+\node[font=\tiny, text=black!75, anchor=north] at ({\gxA+0.32}, {\gy-0.88}) {$1$};
+\node[font=\tiny, text=black!75, anchor=north] at ({\gxA+4*\cw-0.42}, {\gy-0.88}) {$\infty$};
+\node[font=\tiny, align=center, text=black!80] at ({\gxA+2*\cw}, {\gy-0.44}) {$H_{\min}(x)$ \& $\overline{\mathbb{Q}}$ heights: \textbf{no effective bound}};
+
+\foreach \ri in {0,1,2,3} {
+  \foreach \ci in {0,1,2,3} {
+    \pgfmathsetmacro{\xL}{\gxB+\ci*\cw+0.05}
+    \pgfmathsetmacro{\xR}{\gxB+(\ci+1)*\cw-0.05}
+    \pgfmathsetmacro{\yB}{\gy+\ri*\ch+0.05}
+    \pgfmathsetmacro{\yT}{\gy+(\ri+1)*\ch-0.05}
+    \filldraw[provedcell] (\xL,\yB) rectangle (\xR,\yT);
+    \ifnum\ci=0
+      \ifnum\ri=3
+        \filldraw[priorcell] (\xL+0.06,\yT-0.40) rectangle (\xR-0.06,\yT-0.05);
+        \node[font=\tiny\bfseries, text=teal!55!black, inner sep=0.5pt] at ({0.5*(\xL+\xR)},{\yT-0.225}) {\cite{RichardYafaev2025}};
+        \node[font=\tiny\bfseries, text=green!32!black, inner sep=0.5pt] at ({0.5*(\xL+\xR)},{\yB+0.20}) {Thm.~\ref{thm:apz}};
+      \else\ifnum\ri=2
+        \filldraw[priorcell] (\xL+0.06,\yT-0.40) rectangle (\xR-0.06,\yT-0.05);
+        \node[font=\tiny\bfseries, text=teal!55!black, inner sep=0.5pt] at ({0.5*(\xL+\xR)},{\yT-0.225}) {\cite{RichardYafaev2024,RichardYafaev2025}};
+        \node[font=\tiny\bfseries, text=green!32!black, inner sep=0.5pt] at ({0.5*(\xL+\xR)},{\yB+0.20}) {Thm.~\ref{thm:apz}};
+      \else
+        \node[font=\tiny\bfseries, align=center, text=green!32!black] at ({0.5*(\xL+\xR)},{0.5*(\yB+\yT)}) {Thm.~\ref{thm:apz}\\[1pt]{\normalfont w.\,special}};
+      \fi\fi
+    \fi
+    \ifnum\ci=1
+      \node[font=\tiny\bfseries, align=center, text=green!32!black] at ({0.5*(\xL+\xR)},{0.5*(\yB+\yT)}) {Thm.~\ref{thm:apz}\\[1pt]{\normalfont $\operatorname{ack},\,D^{1/e}$}};
+    \fi
+    \ifnum\ci=2
+      \node[font=\tiny\bfseries, align=center, text=green!32!black] at ({0.5*(\xL+\xR)},{0.5*(\yB+\yT)}) {Thm.~\ref{thm:apz}\\[1pt]{\normalfont $(C_1'D)^{\kappa_1}$}};
+    \fi
+    \ifnum\ci=3
+      \node[font=\tiny\bfseries, align=center, text=green!32!black] at ({0.5*(\xL+\xR)},{0.5*(\yB+\yT)}) {Thm.~\ref{thm:apz-qbar}\\[1pt]{\normalfont $c_1(b,R_2)$}};
+    \fi
+  }
+}
+
+\filldraw[provedcell] ({\gxB+0.05}, {\gy-1.22}) rectangle ({\gxB+2.00*\cw}, {\gy-0.16});
+\filldraw[exclcell] ({\gxB+2.00*\cw}, {\gy-1.22}) rectangle ({\gxB+4*\cw-0.05}, {\gy-0.16});
+\fill[pattern=north east lines, pattern color=red!50!black] ({\gxB+2.00*\cw}, {\gy-1.22}) rectangle ({\gxB+4*\cw-0.05}, {\gy-0.16});
+\draw[line width=1.1pt, black!80] ({\gxB+2.00*\cw}, {\gy-1.22}) -- ({\gxB+2.00*\cw}, {\gy-0.16});
+\draw[->, line width=0.8pt, black!80] ({\gxB+0.26}, {\gy-0.83}) -- ({\gxB+4*\cw-0.24}, {\gy-0.83});
+\draw[line width=0.8pt, black!80] ({\gxB+0.26}, {\gy-0.93}) -- ({\gxB+0.26}, {\gy-0.73});
+\fill[green!38!black] ({\gxB+2.00*\cw}, {\gy-0.83}) circle (2.1pt);
+\node[font=\tiny, text=black!85, anchor=north] at ({\gxB+0.26}, {\gy-0.88}) {$1$};
+\node[font=\tiny\bfseries, text=black!90, fill=white, fill opacity=0.92, text opacity=1, inner sep=0.6pt, anchor=north] at ({\gxB+2.00*\cw}, {\gy-0.88}) {$(C_1'D)^{\kappa_1}$};
+\node[font=\tiny, text=black!85, fill=white, fill opacity=0.92, text opacity=1, inner sep=0.5pt, anchor=north] at ({\gxB+4*\cw-0.70}, {\gy-0.88}) {$H_{\min}(x)$};
+\node[font=\tiny\bfseries, align=center, text=green!32!black] at ({\gxB+1.02*\cw}, {\gy-0.44}) {Isolated pts inside\\[-1pt]$H_{\min}(x)\le(C_1'D)^{\kappa_1}$};
+\node[font=\fontsize{5.2}{6.3}\selectfont\bfseries, align=center, text=red!52!black, fill=white, fill opacity=0.94, text opacity=1, inner sep=0.8pt, rounded corners=1pt] at ({\gxB+2.99*\cw}, {\gy-0.44}) {Ruled out (Thms.~\ref{thm:apz}--\ref{thm:apz-qbar})\\[-1pt]$H_{\min}(x)>(C_1'D)^{\kappa_1}$};
+
+\node[font=\scriptsize\bfseries, align=right, anchor=east, text=black!80] at ({\gxA-0.20}, {\gy-0.67}) {Height barrier\\[-1pt](isolated pts)};
+
+\draw[->, line width=1.15pt, green!40!black] ({\gxA+4*\cw+0.15}, {\gy+2*\ch}) -- ({\gxB-0.15}, {\gy+2*\ch});
+
+\draw[draw=black!40, rounded corners=2pt, fill=black!2] (0.55, -0.22) rectangle (15.80, 0.28);
+\node[anchor=center, font=\scriptsize] at (8.175, 0.03) {
+  \tikz[x=1cm, y=1cm, baseline=-0.5ex]{\filldraw[sharp corners, fill=teal!12, draw=teal!65!black, line width=0.55pt, double, double distance=0.7pt] (0,0) rectangle (0.34,0.22);}\; Prior qual.\ (\cite{RichardYafaev2024,RichardYafaev2025})\quad
+  \tikz[x=1cm, y=1cm, baseline=-0.5ex]{\filldraw[sharp corners, fill=black!6, draw=black!55, dashed, line width=0.55pt] (0,0) rectangle (0.34,0.22);}\; Open / ineffective\quad
+  \tikz[x=1cm, y=1cm, baseline=-0.5ex]{\filldraw[sharp corners, fill=newgreen!25, draw=newgreen!80!black, line width=0.75pt] (0,0) rectangle (0.34,0.22);}\; Proved (based on Thm.~\ref{thm:zp})\quad
+  \tikz[x=1cm, y=1cm, baseline=-0.5ex]{\filldraw[sharp corners, fill=red!12, draw=red!58!black, line width=0.6pt] (0,0) rectangle (0.34,0.22);\fill[sharp corners, pattern=north east lines, pattern color=red!48!black] (0,0) rectangle (0.34,0.22);}\; Excluded / ruled out
+};
+
+\end{tikzpicture}
+\caption{Overview of generalized Andr\'e--Pink--Zannier across all pure Shimura varieties (based on Theorem~\ref{thm:zp}), where $H_{\min}(x)$ is the minimal realizing Hecke-homomorphism height~\eqref{eq:hmin-def} minimized simultaneously over all lifts, integer bases, and realizing homomorphisms of an isolated orbit point $x$. \emph{Left:} Prior results~\cite{RichardYafaev2024,RichardYafaev2025} establish qualitative (ineffective) finiteness for abelian-type Shimura varieties, leaving non-abelian and exceptional types ($E_6, E_7$), uniform and subpolynomial counts, polynomial-in-$D$ Hecke matrix heights, and $\overline{\mathbb{Q}}$ height bounds open. \emph{Right:} Theorems~\ref{thm:apz}--\ref{thm:apz-qbar} and Corollary~\ref{cor:cm} close all four Shimura types and all four quantitative tiers (the last two for isolated points) simultaneously while visibly preserving the prior qualitative~\cite{RichardYafaev2024,RichardYafaev2025} band and ruling out isolated orbit points beyond the height barrier $H_{\min}(x)=(C_1'D)^{\kappa_1}$.}
+\label{fig:overview}
+\end{figure}
+
+\subsection{Standing input and separation from mixed Shimura data}\label{subsec:alpoge}
+Throughout this paper, we take as our standing unlikely-intersections input the four pure Shimura Zilber--Pink statements recorded in Theorem~\ref{thm:zp}, announced by Alp\"oge and an anonymous collaborator on 7~December~2026~\cite{Alpoge2026} (see also~\cite{FortyOne2026}) and transcribed verbatim in Appendix~\ref{app:lean}. The authors released formal Lean~4 theorem statements whose proofs are not yet public; accordingly, every new result proved below is an explicit deduction from Theorem~\ref{thm:zp}.
+
+It is important to note that our proofs rely \emph{solely} on the pure Shimura statements of Theorem~\ref{thm:zp} (and never invoke the mixed Shimura statements of~\cite{Alpoge2026}). In particular, the present work is disjoint from the companion mixed-Shimura paper~\cite{GoelMixed2026}, which derives effective uniform Manin--Mumford, Bogomolov--Fu--Tschinkel, and Abel--Pell bounds from the mixed Shimura statements alone.
+
+\subsection{Main results}\label{subsec:main-results}
+We adopt the pure Shimura Lie-lattice notation of Section~\ref{sec:engine}: $(L,J_0,\Gamma)$ is an $s$-small integer Lie lattice of rank $n$ with base period point $J_0\in\cP(L)$, Hermitian symmetric domain $X=D(L,J_0)$ of complex dimension $d_X$, arithmetic subgroup $\Gamma\le\Aut(L,J_0)$ of index at most $s\ge 3$, and connected pure Shimura variety $S=\Gamma\backslash X$. Write $\Gamma':=\Gamma\cap\Gamma(L,J_0;3)$ for the level-$3$ congruence subgroup, $S':=\Gamma'\backslash X$ with finite cover $\pi:S'\to S$, and
+\begin{equation}\label{eq:s2-def}
+  s':=\max\bigl(s,\,s\cdot 3^{s^2}\bigr),\qquad
+  s_2':=\max\bigl(2s,\,2^s(s')^2\bigr).
+\end{equation}
+For any projective model $\theta=(\theta_1,\dots,\theta_r)$ of size $R$ over $\zeta\in\Qbar$ for $(L,J_0,\Gamma')$ (supplied with $R=A(s'):=\ack(20,s'+9)$ by Theorem~\ref{thm:zp}(3), or given explicitly for Theorem~\ref{thm:zp}(4)), set
+\begin{equation}\label{eq:R2-def}
+  R_2:=\max\bigl(s_2',\,(R+1)^{R+3}\bigr),\qquad
+  A(m):=\ack(20,m+9),\qquad
+  \kappa:=A(A(R_2)),
+\end{equation}
+and for $\delta\ge 0$, $e\ge 1$, put
+\begin{equation}\label{eq:C1-def}
+  \widetilde{C}_1(n,R_2,\delta,e):=A(R_2)\cdot T_{2n}\bigl(\kappa,\max(\delta,1),e\bigr),
+\end{equation}
+where $T_N(\kappa,\delta,e):=\tower_{N^2+99}(\delta+e+\kappa)$ is the iterated power-tower function of~\eqref{eq:ack-tower}. For any point $x_0=\Gamma\cdot J_{x_0}\in S(\C)$, let $U(J_{x_0})\le\fg_\Q:=\Q^n$ be its adjoint Mumford--Tate Lie algebra~\eqref{eq:mt-lie}, and let $\cH_{\mathrm{cl}}(x_0)\subseteq\cH_{\mathrm{gen}}(x_0)\subseteq S(\C)$ be its classical and generalized Hecke orbits (Definition~\ref{def:hecke-orbits}); when $S$ arises from a classical pure Shimura datum $(G,X_G)$ satisfying the center condition of Remark~\ref{rem:ry-orbits} (automatic for all adjoint data and all weight-cocharacter-central data such as $\GL_2,\GL_2^n,\operatorname{GSp}_{2g},\operatorname{GSpin}(2,m)$), let $\cH_{\mathrm{RY}}(x_0)\subseteq\cH_{\mathrm{gen}}(x_0)$ denote the corresponding group-theoretic Richard--Yafaev generalized Hecke orbit in $S$.
+
+\begin{theorem}[Effective and uniform generalized Andr\'e--Pink--Zannier]\label{thm:apz}
+Based on Theorem~\ref{thm:zp}, let $(L,J_0,\Gamma)$ be any pure Shimura datum with $s$-small rank-$n$ Lie lattice $L$ and arithmetic index at most $s\ge 3$, let $S=\Gamma\backslash X$, and let $\theta$ be a projective model of size $R$ over $\zeta\in\Qbar$ for $(L,J_0,\Gamma')$ with $s_2',R_2,\kappa,\widetilde{C}_1$ as in~\eqref{eq:s2-def}--\eqref{eq:C1-def}. Let $V\subseteq S$ be any closed subvariety and let $x_0\in S(\C)$ be any point \textup{(}CM or non-CM\textup{)}. Let $\cH\in\{\cH_{\mathrm{gen}},\cH_{\mathrm{cl}}\}$, or $\cH=\cH_{\mathrm{RY}}$ for any adjoint or center-preserving pure Shimura datum $(G,X_G)$ as in Remark~\ref{rem:ry-orbits}.
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{Exact Zariski-closure structure and uniform weight-only component bound.} The Zariski closure $\overline{V\cap\cH(x_0)}^{\mathrm{Zar}}$ is a finite union of weakly special subvarieties of $S$. Moreover, if $V$ is cut out in canonical automorphic weight at most $\delta$ on $(L,J_0,\Gamma)$ \textup{(}over $\C$, with no restriction on fields of definition\textup{)}, then
+  \begin{equation}\label{eq:apz-uniform}
+    \#\Irr\!\left(\overline{V\cap\cH(x_0)}^{\mathrm{Zar}}\right)\le\ack\bigl(22,\,R\max(\delta,1)+s_2'+1\bigr),
+  \end{equation}
+  uniformly over all $x_0\in S(\C)$ and all $V\subseteq S$ of weight at most $\delta$.
+  \item \emph{Subpolynomial-in-$D$ counts and polynomial-in-$D$ Hecke-homomorphism heights.} Suppose $\pi^{-1}(V)$ is cut out in $\theta$ over a subfield $K_V\subseteq\C$ in degree at most $\delta$, $\tilde x_0\in S'$ is a lift of $x_0$ with normalized $\theta$-coordinates $c=(c_1,\dots,c_r)$, and $K\subseteq\C$ is a finitely generated subfield containing $K_V$ and $c$ of degree $\deg_{\mathrm{fg}}(K)\le D$. Let $C_0(n,s),E_0(n)$ be the effectively computable constants of Lemma~\ref{lem:hecke-recon}, and set $\kappa_1(n,R_2):=\kappa E_0(n)$ and $C_1'(n,R_2,\delta):=C_0(n,R_2)\widetilde{C}_1(n,R_2,\delta,1)$ \textup{(}since $s\le R_2$\textup{)}. Then there exists $\xi\in\Qbar$ of integer size at most $A(R_2)$ \textup{(}depending only on $(L,J_0,\Gamma',\theta)$\textup{)} such that for every integer $e\ge 1$:
+  \begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+    \item \emph{Subpolynomial component count and cutting-out degree:}
+    \begin{equation}\label{eq:apz-subpoly}
+      \#\Irr\!\left(\overline{V\cap\cH(x_0)}^{\mathrm{Zar}}\right)\le\widetilde{C}_1(n,R_2,\delta,e)\,D^{1/e},
+    \end{equation}
+    and every irreducible component $W_i$ of $\overline{V\cap\cH(x_0)}^{\mathrm{Zar}}$ lifts to a weakly special subvariety $\widetilde W_i\subseteq S'$ that is an irreducible component of a closed subset $Z'\subseteq S'$ cut out in $\theta$ over $K(\xi)$ in degree at most $\widetilde{C}_1(n,R_2,\delta,e)\,D^{1/e}$.
+    \item \emph{Polynomial-in-$D$ realizing Hecke complexity:} for every isolated point $x\in V\cap\cH(x_0)$ \textup{(}meaning $\{x\}$ is a $0$-dimensional irreducible component of $\overline{V\cap\cH(x_0)}^{\mathrm{Zar}}$\textup{)} and lift $\tilde x\in\pi^{-1}(V)\cap\cH(\tilde x_0)$, the smallest special subvariety $T:=\langle\{(\tilde x,\tilde x_0)\}\rangle_{\mathrm{sp}}\subseteq S'\times S'$ has complexity at most $\omega':=(\widetilde{C}_1(n,R_2,\delta,1)\,D)^\kappa$, and there exist lifts $J_x',J_{x_0}'\in X$ of $x,x_0$, an integer $\Q$-basis $\{u_1,\dots,u_q\}\subset\Z^n$ of $U(J_{x_0}')$, and a realizing $\Q$-Lie homomorphism $\psi\in\Hom_{\mathrm{Lie}/\Q}(U(J_{x_0}'),\fg_\Q)$ with $\psi_\R(J_{x_0}')=J_x'$ satisfying
+    \begin{equation}\label{eq:apz-hecke-ht}
+      \max_{1\le a\le q}\|u_a\|_\infty\le\bigl(C_1'(n,R_2,\delta)\,D\bigr)^{\kappa_1},\qquad
+      \max_{1\le a\le q}H_\Q\bigl(\psi(u_a)\bigr)\le\bigl(C_1'(n,R_2,\delta)\,D\bigr)^{\kappa_1},
+    \end{equation}
+    where $H_\Q(v):=\max_i\max(|p_i|,q_i)$ for $v=(p_i/q_i)\in\Q^n$ in lowest terms.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+For any $x\in\cH_{\mathrm{gen}}(x_0)$, let $\mathcal{R}(x,x_0)$ be the nonempty set of realizing tuples $(J_x',J_{x_0}',(u_a),\psi)$ consisting of lifts $J_x'\in\Gamma\cdot J_x$ and $J_{x_0}'\in\Gamma\cdot J_{x_0}$, an integer $\Q$-basis $\{u_1,\dots,u_q\}\subset\Z^n$ of $U(J_{x_0}')$, and a $\Q$-Lie homomorphism $\psi\in\Hom_{\mathrm{Lie}/\Q}(U(J_{x_0}'),\fg_\Q)$ with $\psi_\R(J_{x_0}')=J_x'$. The \emph{minimal realizing Hecke-homomorphism height} of $x$ is the well-defined positive integer
+\begin{equation}\label{eq:hmin-def}
+  H_{\min}(x):=\min_{(J_x',J_{x_0}',(u_a),\psi)\in\mathcal{R}(x,x_0)}\max_{1\le a\le q}\max\bigl\{\|u_a\|_\infty,\,H_\Q(\psi(u_a))\bigr\}
+\end{equation}
+(with $q\ge 1$ automatically whenever $d_X\ge 1$, since $J_{x_0}'\neq 0$ in~\eqref{eq:period-domain}, and convention $H_{\min}(x):=1$ if $U(J_{x_0}')=0$). Thus Theorem~\ref{thm:apz}(2b) asserts precisely $H_{\min}(x)\le(C_1'(n,R_2,\delta)\,D)^{\kappa_1}$ for every isolated point $x\in V\cap\cH(x_0)$.
+
+When $V$ and $x_0$ are defined over $\Qbar$ with explicit integer-polynomial sizes, Theorem~\ref{thm:zp}(4) supplies effective algebraic height bounds and finite-set localization for all isolated Hecke-orbit points.
+
+\begin{theorem}[Effective algebraic heights and finite-set localization over $\Qbar$]\label{thm:apz-qbar}
+Based on Theorem~\ref{thm:zp}, under the hypotheses of Theorem~\ref{thm:apz}, suppose in addition that $\pi^{-1}(V)$ is cut out in $\theta$ over integers of size at most $b_V$ and that $\tilde x_0\in S'(\Qbar)$ has $\theta$-coordinates of integer size at most $b_0$ \textup{(}as in Lemma~\ref{lem:fg-transfer}(3)\textup{)}. Let $b:=b_{\mathrm{pe}}(b_V,b_0)$ be the effectively computable primitive-element size bound of Lemma~\ref{lem:fg-transfer}(3), and set $c_1(b,R_2):=A^{\circ 12}(b+R_2)$, the $12$-fold iterate of $m\mapsto A(m)=\ack(20,m+9)$. Then for $\cH\in\{\cH_{\mathrm{gen}},\cH_{\mathrm{cl}}\}$ \textup{(}and $\cH=\cH_{\mathrm{RY}}$ for any adjoint or center-preserving pure Shimura datum as in Remark~\ref{rem:ry-orbits}\textup{)}:
+\begin{enumerate}[leftmargin=2em]
+  \item Every irreducible component $W_i$ of $\overline{\pi^{-1}(V)\cap\cH(\tilde x_0)}^{\mathrm{Zar}}$ is cut out in $\theta$ over integers of size at most an effectively computable bound $c_1'(b,R_2)$.
+  \item For every isolated point $x\in V\cap\cH(x_0)$, every lift $\tilde x\in\pi^{-1}(V)\cap\cH(\tilde x_0)$, every cone vector $y\in\cone_\theta(\{\tilde x\})$, and all $1\le i,j\le r$ with $y_j\neq 0$, there exists a nonzero integer polynomial $P\in\Z[T]$ of degree and coefficient height at most $c_1(b,R_2)$ such that
+  \begin{equation}\label{eq:apz-alg-ht}
+    P\bigl(y_i/y_j\bigr)=0.
+  \end{equation}
+  \item In particular, there exists a finite, effectively computable set $F\subseteq\pi^{-1}(V)\cap S'(\Qbar)$ consisting of points whose projective coordinate ratios satisfy nonzero integer polynomials of size at most $c_1(b,R_2)$ such that every isolated point $x\in V\cap\cH(x_0)$ satisfies $x\in\pi(F)$, and admits a realizing $\Q$-Lie homomorphism $\psi:U(J_{x_0}')\to\fg_\Q$ whose rational matrix height obeys~\eqref{eq:apz-hecke-ht} with $\delta=b_V$ and $D=b_{\mathrm{pe}}(b_V,b_0)$.
+\end{enumerate}
+\end{theorem}
+
+Specializing Theorems~\ref{thm:apz}--\ref{thm:apz-qbar} to a CM point $x_0$ upgrades every weakly special component automatically to a \emph{special} subvariety.
+
+\begin{corollary}[Effective uniform generalized Hecke orbits of CM points in all pure Shimura varieties]\label{cor:cm}
+Based on Theorem~\ref{thm:zp}, in the setting of Theorems~\ref{thm:apz} and~\ref{thm:apz-qbar}, let $x_0\in S(\C)$ be a special \textup{(}CM\textup{)} point \textup{(}so $\dim S_{x_0}=0$ and $U(J_{x_0})$ is an abelian $\Q$-Lie algebra integrating to a $\Q$-anisotropic torus\textup{)}. Then every weakly special subvariety $W\subseteq S$ containing a point of $\cH_{\mathrm{gen}}(x_0)$ is a special subvariety of $S$. Consequently, for every pure Shimura variety $S$ \textup{(}including non-abelian and exceptional types $E_6,E_7$\textup{)} and every closed subvariety $V\subseteq S$:
+\begin{enumerate}[leftmargin=2em]
+  \item $\overline{V\cap\cH_{\mathrm{gen}}(x_0)}^{\mathrm{Zar}}$ is a finite union of at most $\ack(22,R\max(\delta,1)+s_2'+1)$ special subvarieties of $S$ \textup{(}uniformly over all CM points $x_0$ and all $V$ of weight at most $\delta$ over $\C$\textup{)}, and at most $\widetilde{C}_1(n,R_2,\delta,e)\,D^{1/e}$ special subvarieties when defined over $K$ of degree at most $D$;
+  \item every isolated point of $V\cap\cH_{\mathrm{gen}}(x_0)$ has minimal realizing Hecke-homomorphism matrix height bounded polynomially in $D$ by~\eqref{eq:apz-hecke-ht}, and algebraic degree and height bounded explicitly by~\eqref{eq:apz-alg-ht} over $\Qbar$.
+\end{enumerate}
+\end{corollary}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.7cm}>{\raggedright\arraybackslash}p{6.1cm}@{}}
+\toprule
+\textbf{Aspect} & \textbf{Prior state of the art} & \textbf{This paper (based on Theorem~\ref{thm:zp})} \\
+\midrule
+Shimura types covered & Abelian type~\cite{RichardYafaev2025}; qualitative hybrid reduction from Zilber--Pink~\cite{RichardYafaev2024b}. & \textbf{All} pure Shimura varieties, including non-abelian and exceptional types $E_6,E_7$ (Theorem~\ref{thm:apz}). \\
+\addlinespace[3pt]
+Component count in $(V,x_0)$ & Ineffective finiteness; no uniform bound across arbitrary $x_0\in S(\C)$. & Uniform weight-only bound $\ack(22,R\max(\delta,1)+s_2'+1)$ over $\C$; $\widetilde{C}_1 D^{1/e}$ over $K$ (Theorem~\ref{thm:apz}(1)--(2a)). \\
+\addlinespace[3pt]
+Hecke-homomorphism height & No effective bound on realizing $\psi:U(J_{x_0}')\to\fg_\Q$ for isolated points. & Effectively computable polynomial-in-$D$ bound~\eqref{eq:apz-hecke-ht} for minimal realizations of isolated points (Lemma~\ref{lem:hecke-recon}, Theorem~\ref{thm:apz}(2b)). \\
+\addlinespace[3pt]
+Algebraic heights over $\Qbar$ & No general effective degree or height bound on $V\cap\cH_{\mathrm{gen}}(x_0)$ over $\Qbar$. & For isolated points, explicit size bound $A^{\circ 12}(b+R_2)$ for coordinate ratios and finite-set localization $x\in\pi(F)$ (Theorem~\ref{thm:apz-qbar}). \\
+\addlinespace[3pt]
+CM generalized Hecke orbits & Ineffective finiteness for abelian type; specialness of components in~\cite{Orr2015,RichardYafaev2025}. & Uniform effective counts of special components and polynomial Hecke heights for isolated points across all pure types (Corollary~\ref{cor:cm}). \\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Comparison between prior generalized Andr\'e--Pink--Zannier results and the effective uniform theorems proved in this paper (based on Theorem~\ref{thm:zp}).}
+\label{tab:comparison}
+\end{table}
+
+Table~\ref{tab:comparison} summarizes how Theorems~\ref{thm:apz}--\ref{thm:apz-qbar} and Corollary~\ref{cor:cm} compare with prior work.
+
+\section{The Pure Shimura Master Engine}\label{sec:engine}
+
+In this section we record the pure Shimura formalism and exact foundational statements of Theorem~\ref{thm:zp}, establish the Lie-theoretic and automorphic dictionaries (Propositions~\ref{prop:reductive}--\ref{prop:weight-dict}), prove normal-core finite-index descent (Proposition~\ref{prop:descent}), and establish the Cram\'er--Hadamard complexity transfers (Proposition~\ref{prop:cramer}) and finitely generated field-degree calculus (Proposition~\ref{prop:fg-degree}).
+
+\subsection{Pure Shimura Lie lattices and the announced effective Zilber--Pink theorems}\label{subsec:formalism}
+Let $n\ge 1$. An \emph{integer Lie lattice} of rank $n$ is a tuple $L=(c_1,\dots,c_n)$ of $n\times n$ integer matrices $c_i\in M_n(\Z)$ satisfying skew-symmetry $(c_i)_{k,j}=-(c_j)_{k,i}$ and the Jacobi identity $c_i c_j-c_j c_i=\sum_{k=1}^n(c_i)_{k,j}c_k$ for all $1\le i,j,k\le n$. For any commutative ring $R$, the \emph{adjoint matrix} of $x=(x_1,\dots,x_n)\in R^n$ is $\ad_L(x):=\sum_{i=1}^n x_i c_i\in M_n(R)$, equipping $R^n$ with the Lie bracket $[x,y]_L:=\ad_L(x)y$ so that $[e_i,e_j]_L=\sum_{k=1}^n(c_i)_{k,j}e_k$. The \emph{Killing matrix} $\kappa_L\in M_n(\Z)$ has entries $(\kappa_L)_{i,j}=\Tr(c_i c_j)$.
+
+The \emph{period domain} of $L$ is the set of real points
+\begin{equation}\label{eq:period-domain}
+  \cP(L):=\Bigl\{J\in\R^n:\ad_L(J)^3=-\ad_L(J)\;\text{ and }\;-\kappa_L\bigl(I_n+2\ad_L(J)^2\bigr)\succ 0\Bigr\},
+\end{equation}
+where $M\succ 0$ denotes positive definiteness of a real symmetric matrix (note that $\kappa_L\ad_L(J)=-\ad_L(J)^\top\kappa_L$ implies symmetry of $\kappa_L(I_n+2\ad_L(J)^2)$). Fix $J_0\in\cP(L)$. Let $D=D(L,J_0)$ be the connected component of $\cP(L)$ containing $J_0$, and let $d=d(L,J_0):=\frac{1}{2}\rank_\R(\ad_L(J_0))$ be its complex dimension. A \emph{frame matrix} at $J\in D$ is a matrix $B\in M_{n\times d}(\C)$ of rank $d$ satisfying $\ad_L(J)B=iB$; write $\cF(D):=\{B\in M_{n\times d}(\C):\exists J\in D,\;\ad_L(J)B=iB,\;\rank B=d\}$ for the frame locus.
+
+An integer matrix $\gamma\in\GL_n(\Z)$ belongs to $\Aut(L,J_0)$ if $\gamma\ad_L(x)=\ad_L(\gamma x)\gamma$ for all $x\in\Z^n$ and $\gamma\cdot D=D$. A subgroup $\Gamma\le\Aut(L,J_0)$ is \emph{arithmetic} if $[\Aut(L,J_0):\Gamma]<\infty$, and has \emph{index at most $s$} if there is a finite set $T\subset\GL_n(\Z)$ of cardinality $|T|\le s$ such that every $\gamma\in\Aut(L,J_0)$ lies in $t\Gamma$ for some $t\in T$. For $M\ge 1$, the \emph{level-$M$ congruence subgroup} is
+\begin{equation}\label{eq:congruence-sub}
+  \Gamma(L,J_0;M):=\bigl\langle\gamma\in\Aut(L,J_0):\gamma\equiv I_n\pmod{M}\bigr\rangle.
+\end{equation}
+The lattice $L$ is \emph{$s$-small} if $n\le s$ and $|(c_i)_{j,k}|\le s$ for all $i,j,k$.
+
+An \emph{automorphic form of canonical weight $k\in\N$} for $(L,J_0,\Gamma)$, written $f\in\cA_k(L,J_0,\Gamma)$, is a function $f:M_{n\times d}(\C)\to\C$ satisfying:
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{Holomorphicity:} $f$ is complex-analytic on $\cF(D)$;
+  \item \emph{Weight $k$:} $f(Bg)(\det g)^k=f(B)$ for all $J\in D$, all frames $B$ at $J$, and all $g\in\GL_d(\C)$;
+  \item \emph{$\Gamma$-invariance:} $f(\gamma B)=f(B)$ for all $\gamma\in\Gamma$, $J\in D$, and frames $B$ at $J$;
+  \item \emph{Petersson boundedness:} there exists $C\in\R$ such that for all $J\in D$ and all frames $B$ at $J$,
+  \begin{equation}\label{eq:petersson}
+    |f(B)|^2\cdot\bigl|\det(B^*\kappa_L B)\bigr|^k\le C.
+  \end{equation}
+\end{enumerate}
+
+A subset $W\subseteq D$ is \emph{closed} if it is the common zero locus on $D$ of a family of forms in $\bigcup_{k\ge 0}\cA_k(L,J_0,\Gamma)$, and \emph{cut out in weight at most $\delta$} if all defining forms have canonical weight $k\le\delta$. A \emph{subvariety} $W\subseteq D$ is a nonempty irreducible closed subset; its \emph{Krull dimension} $\dim W$ is the supremum of lengths $m$ of strict chains $W_0\subsetneq W_1\subsetneq\dots\subsetneq W_m\subseteq W$ of subvarieties. A subset $S_0\subseteq D$ is \emph{special} if there exists a $\Q$-Lie subalgebra $U\le\Q^n$ such that $D_U:=D\cap U_\R\neq\emptyset$ and $S_0=\Gamma\cdot D_U$. The \emph{defect} of a subvariety $W\subseteq D$ is $\defect(W):=\min\{\dim S_0:S_0\text{ special},\,W\subseteq S_0\}-\dim W$. A subvariety $W\subseteq V$ is \emph{optimal in $V$} if $\defect(W)<\defect(W')$ for every subvariety $W'$ with $W\subsetneq W'\subseteq V$; write $\Opt(V)$ for the set of optimal subvarieties of $V$. A subvariety $W\subseteq V\subseteq S_0$ (with $S_0$ special) is \emph{atypical for $(S_0,V)$} if $W$ is an irreducible component of $V\cap T$ for some special $T\subseteq S_0$ with $\dim V+\dim T<\dim W+\dim S_0$.
+
+Given a tuple $\theta=(\theta_1,\dots,\theta_r)$ of functions on $M_{n\times d}(\C)$, the \emph{cone} of $W\subseteq D$ is $\cone_\theta(W):=\{s\cdot(\theta_1(B),\dots,\theta_r(B)):J\in W,\,B\text{ frame at }J,\,s\in\C^\times\}\subseteq\C^r$. A multivariate integer polynomial $P\in\Z[X_1,\dots,X_m]$ has \emph{size at most $R$} if its total degree is at most $R$ and every coefficient has absolute value at most $R$. The tuple $\theta$ is a \emph{projective model of size $R$ over $\zeta\in\C$} for $(L,J_0,\Gamma_0)$ if:
+\begin{itemize}[leftmargin=1.6em]
+  \item \emph{cardinality:} $r\le R$;
+  \item \emph{generation:} there exists $1\le k\le R$ with $\theta_i\in\cA_k(L,J_0,\Gamma_0)$ for all $i$, and for every $j\ge 0$, every $f\in\cA_{kj}(L,J_0,\Gamma_0)$, and every $x\in\cone_\theta(D)$, there exist homogeneous polynomials $P,Q\in\C[X_1,\dots,X_r]$ of degrees $e+j$ and $e$ with $Q(x)\neq 0$ and $f(B)Q(\theta(B))=P(\theta(B))$ for all $J\in D$ and all frames $B$ at $J$;
+  \item \emph{non-vanishing:} $0\notin\cone_\theta(D)$;
+  \item \emph{orbit separation:} $\cone_\theta(\{J\})=\cone_\theta(\{J'\})$ for $J,J'\in D$ implies $J'=\gamma J$ for some $\gamma\in\Gamma_0$;
+  \item \emph{algebraicity:} $\zeta$ is a root of a nonzero univariate polynomial $P\in\Z[T]$ of size at most $R$;
+  \item \emph{defining equations:} there exist sets $\cE,\cX\subset\Z[T,X_1,\dots,X_r]$ of polynomials of size at most $R$ such that $\cone_\theta(D)=\{x\in\C^r:P(\zeta,x)=0\;\forall P\in\cE,\;\exists Q\in\cX,\;Q(\zeta,x)\neq 0\}$.
+\end{itemize}
+
+A subfield $K\subset\C$ is \emph{finitely generated of degree at most $D_K$} (written $\deg_{\mathrm{fg}}(K)\le D_K$) if there exist $m\in\N$ and an algebraically independent tuple $t=(t_1,\dots,t_m)\in K^m$ over $\Q$ such that $[K:\Q(t)]\le D_K$. A closed subset $V\subseteq D$ is \emph{cut out over $K$ in degree at most $\delta$} (relative to $\theta$) if $V=\{J\in D:P(x)=0\;\forall P\in\cG,\,\forall x\in\cone_\theta(\{J\})\}$ for a set $\cG\subset K[X_1,\dots,X_r]$ of total degree at most $\delta$; it is \emph{cut out over integers of size at most $b$} if there exist $\eta\in\C$ annihilated by a nonzero $P_0\in\Z[T]$ of size at most $b$ and a set $\cE\subset\Z[T,X_1,\dots,X_r]$ of polynomials of size at most $b$ cutting out $V$ via $P(\eta,x)=0$ on $\cone_\theta(\{J\})$. A special subvariety $S_0=\Gamma\cdot D_U$ has \emph{complexity at most $\omega$} (written $\comp(S_0)\le\omega$) if $U=\spn_\Q(A)$ for a subset $A\subseteq\Z^n$ with $\|a\|_\infty\le\omega$ for all $a\in A$.
+
+Define the Ackermann function $\ack(0,m)=m+1$, $\ack(k+1,0)=\ack(k,1)$, $\ack(k+1,m+1)=\ack(k,\ack(k+1,m))$, the iterated power tower $\tower_0(x)=x$, $\tower_{k+1}(x)=2^{\tower_k(x)}$, and set
+\begin{equation}\label{eq:ack-tower}
+  A(s):=\ack(20,s+9),\qquad T_n(\kappa,\delta,e):=\tower_{n^2+99}(\delta+e+\kappa).
+\end{equation}
+
+\begin{theorem}[Alp\"oge and an anonymous collaborator~\cite{Alpoge2026}; see Appendix~\ref{app:lean}]\label{thm:zp}
+Let $L$ be an $s$-small integer Lie lattice of rank $n$, $J_0\in\cP(L)$, and $\Gamma\le\Aut(L,J_0)$ an arithmetic subgroup of index at most $s$.
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{Pure Shimura Zilber--Pink and well-definedness.} Every $\Gamma$-orbit $\Gamma\cdot J$ \textup{(}$J\in D$\textup{)} and every special set $S_0$ is a subvariety of $D$; $\dim D=d(L,J_0)$; every subvariety $W\subseteq D$ lies in a unique smallest special subvariety $\langle W\rangle_{\mathrm{sp}}$; every subvariety $V\subseteq D$ has finitely many optimal subvarieties; and for every special $S_0$ and subvariety $V\subseteq S_0$, every atypical subvariety for $(S_0,V)$ is contained in one of finitely many maximal atypical subvarieties.
+  \item \emph{Weight-only uniform effective bound.} Every closed $V\subseteq D$ is cut out in some finite weight, and whenever $V$ is cut out in weight at most $\delta$, the set $\Opt(V)$ satisfies
+  \begin{equation}\label{eq:zp-weight}
+    |\Opt(V)|\le\ack(22,\delta+s+1),
+  \end{equation}
+  and every $W\in\Opt(V)$ is an irreducible component of a closed subset $Z\subseteq D$ cut out in weight at most $\ack(22,\delta+s+1)$.
+  \item \emph{Existence of height-bounded models.} For every integer $M$ with $0<M\le s$ and $3\mid M$, there exist $r\in\N$, $\zeta\in\Qbar$, and a projective model $\theta=(\theta_1,\dots,\theta_r)$ of size $A(s)$ over $\zeta$ for $(L,J_0,\Gamma\cap\Gamma(L,J_0;M))$ such that, setting $\kappa_s:=A(A(s))$, $C_{n,s}(\delta,e):=T_n(\kappa_s,\delta,e)$, and $c_s(b):=A^{\circ 12}(b+s)$, the following bounds hold for $\Gamma$-closed subsets $V\subseteq D$ and $\Opt(V)=\Opt_\Gamma(V)$:
+  \begin{itemize}[leftmargin=1.6em]
+    \item \emph{Model bound:} every closed $V\subseteq D$ is cut out over some finitely generated subfield $K\ni\zeta$, and whenever $V$ is cut out over $K\ni\zeta$ with $\deg_{\mathrm{fg}}(K)\le D_K$ in degree at most $\delta$, for every integer $e\ge 1$:
+    \begin{equation}\label{eq:zp-model-count}
+      |\Opt(V)|\le C_{n,s}(\delta,e)\,D_K^{1/e},
+    \end{equation}
+    every $W\in\Opt(V)$ is an irreducible component of a closed $Z$ cut out over $K$ in degree at most $C_{n,s}(\delta,e)\,D_K^{1/e}$, and its smallest special closure obeys
+    \begin{equation}\label{eq:zp-model-comp}
+      \comp\bigl(\langle W\rangle_{\mathrm{sp}}\bigr)\le\bigl(C_{n,s}(\delta,1)\,D_K\bigr)^{\kappa_s}.
+    \end{equation}
+    \item \emph{Optimal heights:} whenever $V$ is cut out over integers of size at most $b$, $|\Opt(V)|\le c_s(b)$, every $W\in\Opt(V)$ is cut out over integers of size at most $c_s(b)$, and whenever $\dim W=0$, every $x\in\cone_\theta(W)$ and all $1\le i,j\le r$ with $x_j\neq 0$ satisfy that $x_i/x_j\in\Qbar$ is a root of a nonzero integer polynomial of size at most $c_s(b)$.
+  \end{itemize}
+  \item \emph{Arbitrary projective-model transfer.} Under the hypotheses of~\textup{(3)}, if $\theta$ is any projective model of size at most $s$ over $\zeta$ for $(L,J_0,\Gamma\cap\Gamma(L,J_0;M))$, then there exists $\xi\in\Qbar$ such that $\theta$ is a projective model of size $A(s)$ over $\xi$ satisfying the exact same model bound~\eqref{eq:zp-model-count}--\eqref{eq:zp-model-comp} \textup{(}with $K\ni\xi$\textup{)} and optimal heights bound \textup{(}with $c_s(b)=A^{\circ 12}(b+s)$\textup{)}.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Lie-theoretic reductivity, direct sums, and the automorphic dictionary}\label{subsec:lie-dict}
+
+\begin{proposition}[Automatic reductivity and connected Shimura correspondence]\label{prop:reductive}
+Let $L$ be an integer Lie lattice of rank $n$ with $J_0\in\cP(L)$ and arithmetic subgroup $\Gamma\le\Aut(L,J_0)$.
+\begin{enumerate}[leftmargin=2em]
+  \item $L_\Q$ is semisimple, and for every $J\in D(L,J_0)$, $\theta_J:=I_n+2\ad_L(J)^2$ is a Cartan involution of $L_\R$ with eigenspace decomposition $L_\R=\fk_J\oplus\fp_J$, where $\fk_J=\ker(\ad_L(J))$ is maximal compact \textup{(}$\kappa_L|_{\fk_J}\prec 0$\textup{)} and $\fp_J=\ker(\ad_L(J)^2+I_n)$ carries the $K_J$-invariant complex structure $\ad_L(J)|_{\fp_J}$ \textup{(}$\kappa_L|_{\fp_J}\succ 0$\textup{)}.
+  \item Let $U\le L_\Q$ be any $\Q$-Lie subalgebra with $D_U=D\cap U_\R\neq\emptyset$, and pick $J'\in D_U$. Then $U$ is reductive, its center satisfies $\fz(U_\R)\subseteq\fk_{J'}$ \textup{(}hence is compact\textup{)}, and its derived subalgebra $U^{\mathrm{ss}}:=[U,U]$ is semisimple over $\Q$ with $U_\R\cap\fp_{J'}=U^{\mathrm{ss}}_\R\cap\fp_{J'}$.
+  \item Based on Theorem~\ref{thm:zp}(1), let $H_U^{\mathrm{ss}}\le\Aut(L_\Q)$ be the connected semisimple $\Q$-algebraic subgroup with Lie algebra $\ad_{L_\Q}(U^{\mathrm{ss}})$, and let $H_U^{\mathrm{ss}}(\R)^+$ be the identity component of its real points. Then every connected component of $D_U$ is a single orbit $H_U^{\mathrm{ss}}(\R)^+\cdot J'$, a Hermitian symmetric subdomain of $D$ of complex dimension $\frac{1}{2}\dim_\R(U_\R\cap\fp_{J'})$, and $S_0=\Gamma\cdot D_U$ descends to a connected special subvariety of $\Gamma\backslash D$ in the sense of Deligne--Moonen--Pink~\cite{Moonen1998,UllmoYafaev2011}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By~\eqref{eq:period-domain}, $B_{\theta_J}(u,v):=-u^\top\kappa_L\theta_J v$ is symmetric positive definite on $L_\R$. In particular $\kappa_L$ is nondegenerate, so $L_\R$ and $L_\Q$ are semisimple by Cartan's criterion. Since $\ad_L(J)^3=-\ad_L(J)$, the minimal polynomial of $\ad_L(J)$ divides $T(T^2+1)$, yielding $L_\R=\fk_J\oplus\fp_J$ with $\theta_J=+I$ on $\fk_J$ and $\theta_J=-I$ on $\fp_J$. Positive definiteness of $B_{\theta_J}$ forces $\kappa_L|_{\fk_J}\prec 0$ and $\kappa_L|_{\fp_J}\succ 0$, and $\theta_J=\exp(\pi\ad_L(J))$ is a Lie automorphism of $L_\R$, hence a Cartan involution.
+
+(2) Fix $J'\in D_U\subseteq U_\R$. Since $U_\R$ is a Lie subalgebra containing $J'$, both $\ad_L(J')$ and $\theta_{J'}$ stabilize $U_\R$. For any $x\in L_\R$ with $\theta_{J'}(x)=\varepsilon x$ ($\varepsilon\in\{\pm 1\}$) and all $u,v\in L_\R$,
+\[
+  B_{\theta_{J'}}(\ad_L(x)u,v)=-\kappa_L([x,u],\theta_{J'}v)=\kappa_L(u,[x,\theta_{J'}v])=\varepsilon\kappa_L(u,\theta_{J'}[x,v])=-\varepsilon B_{\theta_{J'}}(u,\ad_L(x)v),
+\]
+so $\ad_L(x)$ is skew-adjoint ($\varepsilon=+1$) or self-adjoint ($\varepsilon=-1$) for $B_{\theta_{J'}}$, hence diagonalizable over $\C$; the same holds for its restriction $\ad_{U_\R}(x)$ to $U_\R$. Now let $\fn$ be the nilradical of $U_\R$. Being a characteristic ideal, $\fn$ is $\theta_{J'}$-stable, so $\fn=\fn_+\oplus\fn_-$ into $\pm 1$-eigenspaces of $\theta_{J'}$. Every $x\in\fn_\pm$ has $\ad_{U_\R}(x)$ both nilpotent and diagonalizable over $\C$, hence zero, so $\fn\subseteq\fz(U_\R)$. Applying the same argument to the solvable radical $\fr$ gives $[\fr,\fr]\subseteq\fn\subseteq\fz(U_\R)$; for $y\in\fr_\pm$, we get $\ad_{U_\R}(y)^3=0$ on $U_\R$, forcing $\ad_{U_\R}(y)=0$. Thus $\fr=\fz(U_\R)$, so $U_\R$ and $U$ are reductive. Because $J'\in U_\R$, every $z\in\fz(U_\R)$ satisfies $[J',z]=0$, giving $\fz(U_\R)\subseteq\fk_{J'}$ and hence $U_\R\cap\fp_{J'}=U^{\mathrm{ss}}_\R\cap\fp_{J'}$.
+
+(3) Fix $J'\in D_U$ and decompose $L_\C=\bigoplus_\alpha(V_\alpha\otimes M_\alpha)$ into isotypic components for the semisimple algebra $U^{\mathrm{ss}}_\C$, where the $V_\alpha$ are pairwise non-isomorphic irreducible $U^{\mathrm{ss}}_\C$-modules and $M_\alpha=\Hom_{U^{\mathrm{ss}}_\C}(V_\alpha,L_\C)$ is the multiplicity space. Because $\fz(U_\R)\subseteq\fk_{J'}$ is abelian, commutes with $U^{\mathrm{ss}}_\C$, and acts skew-adjointly for the Hermitian extension of the fixed positive-definite inner product $B_{\theta_{J'}}$, the commuting family $\{\ad_L(z)|_{M_\alpha}:z\in\fz(U_\R)\}$ is simultaneously diagonalizable in a single fixed eigenbasis $\{v_{\alpha,\beta}\}$ of $M_\alpha$ independent of $J''\in D_U$. Setting $W_{\alpha,\beta}:=V_\alpha\otimes\C v_{\alpha,\beta}$ yields a fixed decomposition $L_\C=\bigoplus_{\alpha,\beta}W_{\alpha,\beta}$ on each piece of which, for every $J''=J''_{\fz}+J''_{\mathrm{ss}}\in D_U$, $\ad_L(J''_{\fz})|_{W_{\alpha,\beta}}=\chi_{\alpha,\beta}(J''_{\fz})\id_{W_{\alpha,\beta}}$ for a fixed linear (hence continuous) functional $\chi_{\alpha,\beta}:\fz(U_\R)\to\C$. Since $J''_{\mathrm{ss}}\in[U^{\mathrm{ss}}_\R,U^{\mathrm{ss}}_\R]$ is traceless on $W_{\alpha,\beta}$ while $\ad_L(J'')$ has eigenvalues in $\{0,\pm i\}$, taking traces yields
+\[
+  \chi_{\alpha,\beta}(J''_{\fz})=\frac{1}{\dim V_\alpha}\Tr_{W_{\alpha,\beta}}\bigl(\ad_L(J'')\bigr)\in\frac{i}{\dim V_\alpha}\Z.
+\]
+Being continuous and discrete-valued, each $\chi_{\alpha,\beta}(J''_{\fz})$ is locally constant on $D_U$; since $\ker\ad_L=0$, $J''_{\fz}$ is locally constant on $D_U$. On $U^{\mathrm{ss}}_\R$, nearby points $J''_{\mathrm{ss}}$ define Cartan involutions conjugate under $H_U^{\mathrm{ss}}(\R)^+$ with stabilizer at $J'$ having Lie algebra $U^{\mathrm{ss}}_\R\cap\fk_{J'}$, so the connected component of $D_U$ through $J'$ is the Hermitian symmetric space $H_U^{\mathrm{ss}}(\R)^+\cdot J'$ of complex dimension $\frac{1}{2}\dim_\R(U_\R\cap\fp_{J'})$. By Theorem~\ref{thm:zp}(1), $S_0=\Gamma\cdot D_U$ is an irreducible subvariety, matching the classical special subvariety $\Gamma\backslash(\Gamma\cdot H_U^{\mathrm{ss}}(\R)^+\cdot J')$.
+\end{proof}
+
+\begin{proposition}[Direct-sum Lie lattices and exact product index bounds]\label{prop:direct-sum}
+For $m\ge 2$, let $(L_1,J_1,\Gamma_1),\dots,(L_m,J_m,\Gamma_m)$ be pure Shimura data of ranks $n_a$, smallness parameters $s_a$, and arithmetic indices at most $s_a$. Let $L:=\bigoplus_{a=1}^m L_a$ be the block-diagonal integer Lie lattice of rank $N=\sum_{a=1}^m n_a$, $J_0:=(J_1,\dots,J_m)\in\cP(L)$, and $\Gamma:=\prod_{a=1}^m\Gamma_a\le\GL_N(\Z)$.
+\begin{enumerate}[leftmargin=2em]
+  \item $L$ is $s_\oplus$-small with $s_\oplus:=\max(N,s_1,\dots,s_m)\le\sum_{a=1}^m s_a$, and $D(L,J_0)=\prod_{a=1}^m D(L_a,J_a)$ has complex dimension $\sum_{a=1}^m d(L_a,J_a)$.
+  \item The product subgroup $\Gamma\le\Aut(L,J_0)$ is arithmetic of explicit index
+  \begin{equation}\label{eq:prod-index}
+    \bigl[\Aut(L,J_0):\Gamma\bigr]\le\bigl(\lfloor N/3\rfloor\bigr)!\prod_{a=1}^m s_a.
+  \end{equation}
+  Moreover, for every $M\ge 3$, every $\gamma\in\Aut(L,J_0)\cap\Gamma(L,J_0;M)$ stabilizes each summand $L_a$ individually, so $\Gamma\cap\Gamma(L,J_0;M)=\prod_{a=1}^m(\Gamma_a\cap\Gamma(L_a,J_a;M))$.
+  \item For $m=2$ with $L_1=L_2=L_0$ having $r_0\le\lfloor n_0/3\rfloor$ simple $\Q$-ideals, $[\Aut(L_0\oplus L_0,(J_0,J_0)):\Gamma_0\times\Gamma_0]\le(2r_0)!\,s_0^2$; for $L_n=\mathfrak{sl}_2(\Z)^{\oplus n}$, $[\Aut(L_n,J_0):\prod_{a=1}^n\Gamma_a]\le n!\prod_{a=1}^n s_a$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The structure constants of $L$ are those of the blocks $L_a$ together with zeros, and both $\ad_L(J)$ and $\kappa_L$ are block diagonal, giving $\cP(L)=\prod_a\cP(L_a)$ and $D(L,J_0)=\prod_a D(L_a,J_a)$.
+
+(2) By Proposition~\ref{prop:reductive}(1), each $(L_a)_\Q$ is semisimple; every nontrivial simple $\Q$-Lie algebra has dimension at least $3$, so $L_\Q=\bigoplus_{b=1}^r\fg_b$ decomposes uniquely into $r\le\lfloor N/3\rfloor$ simple $\Q$-ideals, each lying in a unique summand $(L_a)_\Q$. Every $\gamma\in\Aut(L,J_0)$ permutes $\{\fg_1,\dots,\fg_r\}$, giving $\pi:\Aut(L,J_0)\to S_r$ with $|\im\pi|\le r!\le(\lfloor N/3\rfloor)!$. Let $H\le\Aut(L,J_0)$ be the subgroup stabilizing each summand $(L_a)_\Q$ individually; then $\ker\pi\le H$, so $[\Aut(L,J_0):H]\le|\im\pi|\le r!\le(\lfloor N/3\rfloor)!$. Any $\gamma\in H$ stabilizes each saturated direct summand $L_a=(L_a)_\Q\cap\Z^N$, so $H=\prod_{a=1}^m\Aut(L_a,J_a)$, yielding~\eqref{eq:prod-index}. If $\gamma\in\Aut(L,J_0)$ satisfies $\gamma\equiv I_N\pmod M$ ($M\ge 2$) and maps a simple ideal $\fg_b\subseteq(L_a)_\Q$ into $(L_{a'})_\Q$ ($a'\neq a$), then picking any primitive nonzero $v\in\fg_b\cap L_a$ and applying the summand projection $p_a:\Z^N\to L_a$ yields $0=p_a(\gamma v)\equiv p_a(v)=v\pmod M$, contradicting primitivity. Hence $\gamma$ stabilizes every $L_a$ and acts as $\gamma_a\equiv I_{n_a}\pmod M$. Part~(3) follows directly.
+\end{proof}
+
+\begin{proposition}[Exact canonical weight dictionary and Petersson cusp-form criterion]\label{prop:weight-dict}
+Let $(L,J_0,\Gamma)$ be a pure Shimura datum with Hermitian symmetric domain $D$ of complex dimension $d$.
+\begin{enumerate}[leftmargin=2em]
+  \item For every $J\in D$ and every frame $B\in M_{n\times d}(\C)$ at $J$, the $d\times d$ Hermitian matrix $H_J(B):=B^*\kappa_L B$ is positive definite, and $|f(B)|^2(\det H_J(B))^k$ is $\GL_d(\C)$-invariant, descending to a function $\|f\|_{\mathrm{Pet}}(J)^2$ on $D$.
+  \item The space of restrictions of forms in $\cA_k(L,J_0,\Gamma)$ to the frame locus $\cF(D)$ is canonically isomorphic to the space of $\Gamma$-invariant holomorphic sections $\omega\in H^0(D,K_D^{\otimes k})^\Gamma$ with bounded Petersson norm $\|\omega\|_{\mathrm{Pet}}$ on $D$.
+  \item In particular: on $\mathfrak{sl}_2(\Z)$ \textup{(}$d=1$, $D\cong\mathbb{H}$\textup{)}, canonical weight $k$ equals classical modular weight $2k$, and for $k\ge 1$ a holomorphic modular form $F\in M_{2k}(\Gamma)$ satisfies~\eqref{eq:petersson} if and only if $F$ is a cusp form; on $\mathfrak{sp}_{2g}(\Z)$ \textup{(}$d=g(g+1)/2$, $D\cong\mathbb{H}_g$\textup{)}, canonical weight $k$ equals Siegel weight $(g+1)k$ and every Siegel cusp form satisfies~\eqref{eq:petersson}; on $\mathfrak{so}(\Lambda)$ of signature $(2,m)$ \textup{(}$d=m\ge 3$, $\Gamma\le\SO_0(\Lambda)$\textup{)}, canonical weight $k$ equals orthogonal weight $mk$ and every orthogonal cusp form satisfies~\eqref{eq:petersson}.
+  \item For $L=\bigoplus_{a=1}^m L_a$ and $\Gamma=\prod_{a=1}^m\Gamma_a$, if $f_a\in\cA_k(L_a,J_a,\Gamma_a)$ for each $a$, then the exterior product defined on frames $B=\diag(B_1,\dots,B_m)g\in\cF(D)$ \textup{(}$B_a\in\cF(D_a)$, $g\in\GL_d(\C)$\textup{)} by $F(B):=(\det g)^{-k}\prod_{a=1}^m f_a(B_a)$ is well-defined and lies in $\cA_k(L,J_0,\Gamma)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Each column $v$ of $B$ lies in the $+i$-eigenspace $\fp_J^+\subset\fp_J\otimes\C$, so $v=u-i\ad_L(J)u$ with $u\in\fp_J$. By $\kappa_L$-skew-symmetry of $\ad_L(J)$ and $\ad_L(J)^2|_{\fp_J}=-I$, we have $v_1^*\kappa_L v_2=2(u_1^\top\kappa_L u_2+i(\ad_L(J)u_1)^\top\kappa_L u_2)$, so $v^*\kappa_L v=2u^\top\kappa_L u>0$ for $v\neq 0$ by Proposition~\ref{prop:reductive}(1). Under $B\mapsto Bg$ ($g\in\GL_d(\C)$), $\det H_J(Bg)=|\det g|^2\det H_J(B)$ cancels $|f(Bg)|^2=|\det g|^{-2k}|f(B)|^2$.
+
+(2) Under the Borel embedding $D\hookrightarrow\check{D}=G_\C/P_+$ sending $J\mapsto\fp_J^+\in\Gr_d(L_\C)$ (where $\Lie P_+=\fk_{J,\C}\oplus\fp_J^+$), the holomorphic tangent space is $T_J^{1,0}D\cong\fp_J^-$, so $\kappa_L$ identifies $\fp_J^+$ canonically with $T_J^{*1,0}D$. For any frame $B=(B_1,\dots,B_d)$ of $\fp_J^+$, the tensor $\omega_f:=f(B)(B_1\wedge\dots\wedge B_d)^{\otimes k}\in K_{D,J}^{\otimes k}$ is independent of $B$, identifying the restriction of $\cA_k(L,J_0,\Gamma)$ to $\cF(D)$ with Petersson-bounded sections in $H^0(D,K_D^{\otimes k})^\Gamma$.
+
+(3) On $\mathbb{H}$, $K_{\mathbb{H}}=\Omega^1_{\mathbb{H}}$ has modular weight $2$, so $K_{\mathbb{H}}^{\otimes k}$ has weight $2k$ and $\|F\|_{\mathrm{Pet}}(\tau)^2\asymp |F(\tau)|^2(\operatorname{Im}\tau)^{2k}$, which is bounded near cusps for $k\ge 1$ precisely when all constant terms vanish. On $\mathbb{H}_g$, $\det(\Sym^2\rho)=(\det\rho)^{g+1}$ gives $K_{\mathbb{H}_g}^{\otimes k}$ Siegel weight $(g+1)k$, and cusp forms have bounded Petersson norm~\cite[Ch.~I]{Freitag1983}. On the type-IV domain of $\SO_0(2,m)$ ($m\ge 3$), $K_D\cong\cL^{\otimes m}$, giving weight $mk$, and cusp forms decay exponentially toward all boundary components.
+
+(4) Every frame $B\in\cF(D)$ at $J=(J_1,\dots,J_m)$ is a right-translate $B=\diag(B_1,\dots,B_m)g$ ($B_a\in\cF(D_a)$, $g\in\GL_d(\C)$), unique up to $(B_a,g)\mapsto(B_a h_a,\diag(h_1,\dots,h_m)^{-1}g)$ ($h_a\in\GL_{d_a}(\C)$), under which $(\det g)^{-k}\prod_{a=1}^m f_a(B_a)$ is invariant by weight-$k$ transformation of each $f_a$; choosing local holomorphic frames of the factor eigenbundles makes $g$ holomorphic with $\det g\neq 0$, so $(\det g)^{-k}$ and $F$ are holomorphic on $\cF(D)$. Moreover, $\det(B^*\kappa_L B)=|\det g|^2\prod_{a=1}^m\det(B_a^*\kappa_{L_a}B_a)$, whose $k$-th power $|\det g|^{2k}$ cancels $|(\det g)^{-k}|^2$, so $F$ satisfies all four conditions with $C=\prod_{a=1}^m C_a$.
+\end{proof}
+
+\subsection{Finite-index congruence descent, Cram\'er transfer, and field-degree calculus}\label{subsec:descent-cramer}
+
+\begin{proposition}[Finite-index subgroup descent and optimal-subvariety pullback]\label{prop:descent}
+Let $\Gamma'\le\Gamma\le\Aut(L,J_0)$ be arithmetic subgroups of finite index $I=[\Gamma:\Gamma']$, with natural finite morphism $\pi:S':=\Gamma'\backslash D\to S:=\Gamma\backslash D$.
+\begin{enumerate}[leftmargin=2em]
+  \item A subset $W\subseteq D$ is $\Gamma$-closed \textup{(}resp.\ $\Gamma$-special\textup{)} if and only if it is $\Gamma$-invariant and $\Gamma'$-closed \textup{(}resp.\ $W=\Gamma\cdot W'$ for a $\Gamma'$-special $W'$\textup{)}. Based on Theorem~\ref{thm:zp}(1), for any $\Gamma$-subvariety $V\subseteq D$ and any irreducible $\Gamma'$-component $V'$ of $V$ \textup{(}which automatically satisfies $\Gamma\cdot V'=V$\textup{)}, every $W\in\Opt_\Gamma(V)$ has the form $W=\Gamma\cdot W'$ for at least one and at most $I$ subvarieties $W'\in\Opt_{\Gamma'}(V')$, preserving Krull dimension, smallest special closure up to $\Gamma$-action, and defect $\defect_{\Gamma'}(W')=\defect_\Gamma(W)$.
+  \item In particular, $|\Opt_\Gamma(V)|\le|\Opt_{\Gamma'}(V')|$, and every $\Gamma$-special subvariety $S_0\subseteq D$ has Lie-subalgebra complexity equal to the minimum over its $\Gamma'$-special lifts:
+  \begin{equation}\label{eq:comp-min}
+    \comp_\Gamma(S_0)=\min\bigl\{\comp_{\Gamma'}(S'_0):S'_0\text{ is }\Gamma'\text{-special with }\Gamma\cdot S'_0=S_0\bigr\},
+  \end{equation}
+  so in particular $\comp_\Gamma(\Gamma\cdot S'_0)\le\comp_{\Gamma'}(S'_0)$ for every $\Gamma'$-special lift $S'_0$ of $S_0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\Gamma'':=\bigcap_{\gamma\in\Gamma/\Gamma'}\gamma\Gamma'\gamma^{-1}\trianglelefteq\Gamma$ be the \emph{normal core} of $\Gamma'$ in $\Gamma$, a normal arithmetic subgroup of finite index $I'':=[\Gamma:\Gamma'']\le I!$ in $\Gamma$. Every $\Gamma$-form is $\Gamma'$-invariant, and every $\Gamma'$-form is $\Gamma''$-invariant. Conversely, if $Z\subseteq D$ is $\Gamma'$-closed, then $Z$ is $\Gamma''$-closed; by normality of $\Gamma''\trianglelefteq\Gamma$, for every $t\in\Gamma$ and $f\in\cA_k(L,J_0,\Gamma'')$, the translate $f\circ t^{-1}$ lies in $\cA_k(L,J_0,\Gamma'')$, so every translate $tZ$ is $\Gamma''$-closed. Thus $\widetilde Z:=\Gamma\cdot Z=\bigcup_{t\in\Gamma/\Gamma''}tZ$ is $\Gamma''$-closed. For every $h\in\cA_w(L,J_0,\Gamma'')$ vanishing on $\widetilde Z$, $\Gamma$ permutes $\{h\circ t^{-1}:t\in\Gamma/\Gamma''\}$, so the elementary symmetric polynomials $e_1,\dots,e_{I''}$ in $\{h\circ t^{-1}\}$ are $\Gamma$-invariant forms (of weights $w,2w,\dots,I''w$) vanishing on $\widetilde Z$ that cannot all vanish at any point where $h\neq 0$; hence $\widetilde Z$ is $\Gamma$-closed.
+
+For any $\Gamma$-subvariety $V\subseteq D$, the finite Galois group $\Gamma/\Gamma''$ acts transitively on the irreducible $\Gamma''$-components of $V$ (since the $\Gamma$-orbit of any $\Gamma''$-component is $\Gamma$-closed and $V$ is $\Gamma$-irreducible). Hence every irreducible $\Gamma'$-component $V'$ of $V$ (of the form $\Gamma'\cdot V''$ for a $\Gamma''$-component $V''$) satisfies $\Gamma\cdot V'=\Gamma\cdot V''=V$; identically, any $\Gamma$-subvariety $W$ has at most $I=|\Gamma'\backslash\Gamma|$ irreducible $\Gamma'$-components, namely the distinct sets $\Gamma'\cdot(\gamma W'')$ as $\gamma$ ranges over \emph{right coset} representatives $\Gamma'\backslash\Gamma$. Since $\pi:S'\to S$ is finite, $\dim_\Gamma(\Gamma\cdot W')=\dim_{\Gamma'}(W')$ for every $\Gamma'$-subvariety $W'\subseteq V'$. For any $\Q$-Lie subalgebra $U$ with $D_U\neq\emptyset$, the right-coset decomposition $\Gamma=\bigsqcup_{\gamma\in\Gamma'\backslash\Gamma}\Gamma'\gamma$ yields $\Gamma\cdot D_U=\bigcup_{\gamma\in\Gamma'\backslash\Gamma}\Gamma'\cdot D_{\gamma U}$, a finite union of $\Gamma'$-closed sets; by $\Gamma'$-irreducibility of $W'$, we have $\Gamma\cdot W'\subseteq\Gamma\cdot D_U$ if and only if $W'\subseteq\Gamma'\cdot D_{\gamma U}$ for some $\gamma\in\Gamma'\backslash\Gamma$. Because each $\gamma\in\Aut(L,J_0)$ is an automorphism of $D$, $\dim(\Gamma'\cdot D_{\gamma U})=\dim(\Gamma\cdot D_U)$, whence $\defect_{\Gamma'}(W')=\defect_\Gamma(\Gamma\cdot W')$.
+
+If $W\in\Opt_\Gamma(V)$ and $W'\subseteq V'$ is an irreducible $\Gamma'$-component of $W\cap V'$ with $\Gamma\cdot W'=W$ (take $W'=\Gamma'\cdot W''$ for a $\Gamma''$-component $W''$ of $W$ inside $V'$), then any $\Gamma'$-subvariety $W'_{\mathrm{big}}$ with $W'\subsetneq W'_{\mathrm{big}}\subseteq V'$ satisfies $W\subsetneq\Gamma\cdot W'_{\mathrm{big}}\subseteq V$, so $\defect_{\Gamma'}(W')=\defect_\Gamma(W)<\defect_\Gamma(\Gamma\cdot W'_{\mathrm{big}})=\defect_{\Gamma'}(W'_{\mathrm{big}})$, proving $W'\in\Opt_{\Gamma'}(V')$. Finally, any $A\subseteq\Z^n$ spanning $U$ with $S_0=\Gamma\cdot D_U$ witnesses $\comp_{\Gamma'}(\Gamma'\cdot D_U)\le\sup_{a\in A}\|a\|_\infty$ for the lift $S'_0=\Gamma'\cdot D_U$, while conversely any $A',U'$ witnessing $\comp_{\Gamma'}(S'_0)$ for a lift $S'_0=\Gamma'\cdot D_{U'}$ with $\Gamma\cdot S'_0=S_0$ also witnesses $S_0=\Gamma\cdot D_{U'}$, proving~\eqref{eq:comp-min}.
+\end{proof}
+
+\begin{proposition}[Explicit Cram\'er--Hadamard complexity transfers]\label{prop:cramer}
+Let $L$ be an $s$-small integer Lie lattice of rank $n$, and let $S_0=\Gamma\cdot D_U$ be a special subvariety with $\comp(S_0)\le\omega$ \textup{(}$\omega\ge 1$\textup{)}, so $U=\spn_\Q(A)$ with $A\subseteq\Z^n$ and $\|a\|_\infty\le\omega$ for all $a\in A$.
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{Hecke-correspondence height and index transfer.} Suppose $L=L_0\oplus L_0$ \textup{(}$n=2n_0$\textup{)}, $U_0\le(L_0)_\Q$ has an integer basis $w_1,\dots,w_r\in\Z^{n_0}$ with $\|w_j\|_\infty\le H_0$, and $U=\{(u,\phi(u)):u\in U_0\}$ is the graph of a $\Q$-linear isomorphism $\phi:U_0\xrightarrow{\sim}\phi(U_0)\le(L_0)_\Q$. Then the standard coordinates of $\phi(w_1),\dots,\phi(w_r)\in\Q^{n_0}$ have a common positive denominator $q\le r^{r/2}\omega^r$ and integer numerators of absolute value at most $r^{1+r/2}\omega^r H_0$. In particular, when $U_0=(L_0)_\Q$ \textup{(}standard basis, $H_0=1$\textup{)}, $\phi\in\Aut((L_0)_\Q)$ preserves $D(L_0,J_0)$, and $\Gamma_0\le G_0:=\Aut(L_0,J_0)$ has index at most $s_0$, we have $\phi=q^{-1}M$ with $M\in M_{n_0}(\Z)$, $1\le q\le n_0^{n_0/2}\omega^{n_0}$, $\|M\|_\infty\le n_0^{(n_0+1)/2}\omega^{n_0}$, and Hecke index
+  \begin{equation}\label{eq:hecke-index}
+    \bigl[\Gamma_0:\Gamma_0\cap\phi^{-1}\Gamma_0\phi\bigr]\le s_0\bigl(3n_0^{n_0}\omega^{2n_0}\bigr)^{n_0^2}.
+  \end{equation}
+  \item \emph{CM elliptic discriminant transfer.} On $L=\mathfrak{sl}_2(\Z)$ with basis $e_1=\bigl(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\bigr)$, $e_2=\bigl(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\bigr)$, $e_3=\bigl(\begin{smallmatrix}0&0\\1&0\end{smallmatrix}\bigr)$, if $U=\Q v$ defines a $0$-dimensional CM point $\tau\in\mathbb{H}$, then the fundamental discriminant $\Delta_\tau<0$ of $\Q(\tau)$ and the endomorphism ring discriminant $\Delta(\End(E_\tau))$ satisfy $|\Delta_\tau|\mid|\Delta(\End(E_\tau))|\le 4\omega^2$.
+  \item \emph{Modular isogeny degree transfer.} If $U=\{(x,\Ad(g)x):x\in\mathfrak{sl}_2(\Q)\}\le\mathfrak{sl}_2(\Q)^{\oplus 2}$ \textup{(}$g\in\GL_2^+(\Q)$\textup{)} has complexity at most $\omega$, then $\Ad(g)$ is induced by a primitive integer matrix $M\in M_2(\Z)$ with $N:=\det M>0$ satisfying
+  \begin{equation}\label{eq:isog-deg}
+    N=\det M\le 3\sqrt{3}\,\omega^3<6\omega^3.
+  \end{equation}
+  \item \emph{Orthogonal fixed-lattice discriminant transfer.} Let $\Lambda$ be a nondegenerate even lattice of rank $R=m+2$ with Gram matrix $Q\in M_R(\Z)$ \textup{(}$\|Q\|_\infty\le q_0$\textup{)}, and embed $L=\mathfrak{so}(\Lambda)$ in $M_R(\Z)$ via a $\Z$-basis $(E_1,\dots,E_n)$ with $\|E_i\|_\infty\le\beta_0$. If $U\le\mathfrak{so}(\Lambda_\Q)$ has complexity at most $\omega$, then the primitive $U$-fixed sublattice $M_U:=\{w\in\Lambda:Xw=0\;\forall X\in U\}$ \textup{(}of rank $\rho_M\le R$\textup{)} contains a full-rank sublattice generated by $w_1,\dots,w_{\rho_M}\in M_U$ with $\|w_j\|_\infty\le R^{R/2}(n\beta_0\omega)^R$, and
+  \begin{equation}\label{eq:orth-disc}
+    |\det M_U|\le R^{R^2+3R}\,q_0^R\,(n\beta_0\omega)^{2R^2}.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Pick a $\Q$-basis $v_1,\dots,v_r\in A$ of $U$ ($1\le r\le n$).
+
+(1) Write $v_j=(v_j^{(1)},v_j^{(2)})\in\Z^{n_0}\times\Z^{n_0}$. Since $U$ is the graph of $\phi$, the $n_0\times r$ integer matrix $V_1=[v_1^{(1)}\cdots v_r^{(1)}]$ has rank $r$; pick an invertible $r\times r$ submatrix $B_1$ of $V_1$. By Hadamard's inequality, $q:=|\det B_1|\le r^{r/2}\omega^r$. Solving $V_1 c=w_k$ via Cram\'er's rule on $B_1$ gives $qc\in\Z^r$ with $\|qc\|_\infty\le r^{r/2}\omega^{r-1}H_0$, whence $q\phi(w_k)=\sum_{j=1}^r(qc_j)v_j^{(2)}\in\Z^{n_0}$ obeys $\|q\phi(w_k)\|_\infty\le r^{1+r/2}\omega^r H_0$. When $U_0=(L_0)_\Q$ ($r=n_0$, $H_0=1$), $B_1=V_1$ gives $\phi=q^{-1}M$ with $M:=\operatorname{sgn}(\det V_1)\,V_2\adj(V_1)\in M_{n_0}(\Z)$ and $\|M\|_\infty\le n_0^{(n_0+1)/2}\omega^{n_0}$. Because $\phi\in\Aut((L_0)_\Q)$ preserves the nondegenerate Killing form, $\det\phi=\pm 1$, so $|\det V_2|=q$ and $\phi^{-1}=q^{-1}M'$ with $M':=\operatorname{sgn}(\det V_2)\,V_1\adj(V_2)\in M_{n_0}(\Z)$. Setting $\Gamma_1:=G_0\cap\Gamma(L_0,J_0;3q^2)$ (index at most $(3q^2)^{n_0^2}$ in $G_0$), every $\gamma\in\Gamma_1$ satisfies $\phi\gamma\phi^{-1}=I_{n_0}+q^{-2}M(\gamma-I_{n_0})M'\in M_{n_0}(\Z)\cap\Aut((L_0)_\Q)$ and preserves $D(L_0,J_0)$, so $\phi\Gamma_1\phi^{-1}\le G_0$ and $[\Gamma_1:\Gamma_1\cap\phi^{-1}\Gamma_0\phi]\le[G_0:\Gamma_0]\le s_0$. Setting $C':=G_0\cap\phi^{-1}\Gamma_0\phi$, the subgroup index inequality $[G_0:\Gamma_0][\Gamma_0:\Gamma_0\cap C']\le[G_0:\Gamma_0\cap\Gamma_1\cap C']\le[G_0:\Gamma_1\cap C'][G_0:\Gamma_0]$ yields $[\Gamma_0:\Gamma_0\cap\phi^{-1}\Gamma_0\phi]\le[G_0:\Gamma_1\cap C']\le s_0(3q^2)^{n_0^2}$, proving~\eqref{eq:hecke-index}.
+
+(2) Pick a nonzero $v=ae_1+be_2+ce_3=\bigl(\begin{smallmatrix}a&b\\c&-a\end{smallmatrix}\bigr)\in A\cap U$ ($|a|,|b|,|c|\le\omega$). Since $v$ generates the stabilizer of $\tau\in\mathbb{H}$, $\binom{\tau}{1}$ is an eigenvector of $v$, giving $c\tau^2-2a\tau-b=0$ with $c\neq 0$ and discriminant $\Delta_0:=4(a^2+bc)<0$. Thus $0<-(a^2+bc)=-bc-a^2\le|b||c|\le\omega^2$, so $|\Delta_0|\le 4\omega^2$. Since $c\tau$ stabilizes $\Z\tau+\Z$, the order $\Z[c\tau]$ of discriminant $\Delta_0$ lies in $\End(E_\tau)\subseteq\cO_{\Q(\tau)}$, giving $|\Delta_\tau|\mid|\Delta(\End(E_\tau))|\mid|\Delta_0|\le 4\omega^2$.
+
+(3) Write $M=\bigl(\begin{smallmatrix}p&q_0\\r_0&s_0\end{smallmatrix}\bigr)\in M_2(\Z)$ primitive ($\gcd(p,q_0,r_0,s_0)=1$) with $N:=\det M>0$ representing $g\in\GL_2^+(\Q)$. Direct conjugation in the basis $(e_1,e_2,e_3)$ yields
+\[
+  \Phi:=\Ad(M)=\frac{1}{N}\begin{pmatrix}ps_0+q_0r_0 & -pr_0 & q_0s_0\\ -2pq_0 & p^2 & -q_0^2\\ 2r_0s_0 & -r_0^2 & s_0^2\end{pmatrix}.
+\]
+Because $\gcd(p^2,q_0^2,r_0^2,s_0^2)=\gcd(p,q_0,r_0,s_0)^2=1$, $N\Phi$ is primitive, so $N$ is the exact reduced denominator of $\Phi$. By Part~(1) ($r=n_0=3$), $q\le 3^{3/2}\omega^3$ satisfies $q\Phi\in M_3(\Z)$, whence $N\mid q$ and $N\le 3\sqrt{3}\,\omega^3<6\omega^3$.
+
+(4) If $\rho_M=0$ (so $M_U=0$, with the standard empty-determinant convention $|\det M_U|=1$) or $t:=R-\rho_M=0$ (so $M_U=\Lambda$, spanned by the standard basis),~\eqref{eq:orth-disc} is immediate. Otherwise $1\le t,\rho_M<R$. Each basis vector $v_j=\sum_{i=1}^n v_{j,i}E_i$ acts on $\Lambda\cong\Z^R$ as $X_j\in M_R(\Z)$ with $\|X_j\|_\infty\le B:=n\beta_0\omega$. Stacking $X_1,\dots,X_r$ yields an $(rR)\times R$ integer matrix of rank $t=R-\rho_M$ with entries bounded by $B$. Cram\'er's rule on an invertible $t\times t$ minor produces linearly independent $w_1,\dots,w_{\rho_M}\in M_U$ with $\|w_j\|_\infty\le t^{t/2}B^t\le R^{R/2}(n\beta_0\omega)^R$. Letting $M':=\bigoplus_{j=1}^{\rho_M}\Z w_j\subseteq M_U$, Hadamard's inequality yields
+\[
+  |\det M_U|=\frac{|\det M'|}{[M_U:M']^2}\le\bigl|\det(w_j^\top Qw_k)\bigr|\le\rho_M^{\rho_M/2}\bigl(R^2 q_0\|w\|_\infty^2\bigr)^{\rho_M}\le R^{R^2+3R}\,q_0^R\,(n\beta_0\omega)^{2R^2},
+\]
+proving~\eqref{eq:orth-disc}.
+\end{proof}
+
+\begin{proposition}[Exact finitely generated field-degree calculus]\label{prop:fg-degree}
+Let $K_1,K_2\subset\C$ be subfields with $\deg_{\mathrm{fg}}(K_1)\le D_1$ and $\deg_{\mathrm{fg}}(K_2)\le D_2$.
+\begin{enumerate}[leftmargin=2em]
+  \item If $L/K_1$ is a finite extension of degree $d_0=[L:K_1]$, then $\deg_{\mathrm{fg}}(L)\le d_0 D_1$. In particular, adjoining $\xi\in\Qbar$ annihilated by a polynomial of degree at most $R$ gives $\deg_{\mathrm{fg}}(K_1(\xi))\le R D_1$.
+  \item If $K_1\subset\Qbar$ is a number field of degree $D_1$, or more generally if $K_1$ and $K_2$ are algebraically disjoint over $\Q$ \textup{(}$\trdeg_\Q(K_1K_2)=\trdeg_\Q(K_1)+\trdeg_\Q(K_2)$\textup{)}, then
+  \begin{equation}\label{eq:fg-comp}
+    \deg_{\mathrm{fg}}(K_1K_2)\le D_1D_2.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) If $[K_1:\Q(t)]\le D_1$ with $t$ algebraically independent over $\Q$, then $[L:\Q(t)]=[L:K_1][K_1:\Q(t)]\le d_0D_1$.
+(2) Let $t_1$ ($m_1$ elements) and $t_2$ ($m_2$ elements) be transcendence bases with $[K_a:\Q(t_a)]\le D_a$. Algebraic disjointness implies that $(t_1,t_2)$ is algebraically independent over $\Q$, so $[K_1K_2:\Q(t_1,t_2)]\le[K_1(t_2):\Q(t_1,t_2)][K_2(t_1):\Q(t_1,t_2)]\le D_1D_2$. When $K_1\subset\Qbar$, $m_1=0$, so algebraic disjointness is automatic.
+\end{proof}
+
+\begin{remark}[Sharpness for dependent transcendental composita]\label{rem:fg-sharp}
+Without algebraic disjointness or algebraicity of one factor, $\deg_{\mathrm{fg}}(K_1K_2)$ cannot be bounded solely in terms of $D_1,D_2$: for example, $K_1=\Q(t_1)$ and $K_2=\Q(t_2)$ generated by the transcendental coordinates of a generic point $(t_1,t_2)$ of the Fermat curve $t_1^N+t_2^N=1$ ($N\ge 3$) each have $\deg_{\mathrm{fg}}=1$, while the function field $K_1K_2$ has gonality $N-1$. Accordingly, in Theorem~\ref{thm:apz}(2) and Lemma~\ref{lem:fg-transfer} we track $D=\deg_{\mathrm{fg}}(K)$ directly (or via a relative transcendence basis), whereas the uniform cardinality bound~\eqref{eq:apz-uniform} via Theorem~\ref{thm:zp}(2) is completely independent of $D$ and of all fields of definition.
+\end{remark}
+
+\section{Product-Shimura Geometry and Hecke Reconstruction}\label{sec:product}
+
+Throughout Sections~\ref{sec:product} and~\ref{sec:proofs}, $(L,J_0,\Gamma)$ denotes an $s$-small rank-$n$ pure Shimura datum ($s\ge 3$, arithmetic index at most $s$), with $\fg_\Q:=\Q^n$, Hermitian symmetric domain $X:=D(L,J_0)$ of complex dimension $d_X$, connected pure Shimura variety $S:=\Gamma\backslash X$, level-$3$ congruence subgroup $\Gamma':=\Gamma\cap\Gamma(L,J_0;3)$, and finite cover $\pi:S':=\Gamma'\backslash X\to S$. By Proposition~\ref{prop:reductive}, $\fg_\Q$ is semisimple and every $\Q$-Lie subalgebra $U\le\fg_\Q$ with $D_U:=X\cap U_\R\neq\emptyset$ is reductive with nondegenerate Killing restriction $\kappa_L|_U$.
+
+\subsection{Generalized Hecke orbits and the adjoint Mumford--Tate Lie algebra}\label{subsec:hecke-setup}
+Let $x_0=\Gamma\cdot J_{x_0}\in S$ ($J_{x_0}\in X$). Because the intersection of any two $\Q$-Lie subalgebras containing $J_{x_0}$ in their real spans again contains $J_{x_0}$ in its real span, there is a unique smallest $\Q$-Lie subalgebra
+\begin{equation}\label{eq:mt-lie}
+  U(J_{x_0}):=\bigcap\bigl\{U\le\fg_\Q\text{ a }\Q\text{-Lie subalgebra}:J_{x_0}\in U_\R\bigr\}\le\fg_\Q,
+\end{equation}
+the adjoint Mumford--Tate Lie algebra of $J_{x_0}$. By Proposition~\ref{prop:reductive}(2), $U(J_{x_0})$ is reductive, and replacing $J_{x_0}$ by $\gamma J_{x_0}$ ($\gamma\in\Gamma$) conjugates $U(J_{x_0})$ to $\gamma(U(J_{x_0}))$. Based on Theorem~\ref{thm:zp}(1), the unique smallest special subvariety of $S$ containing $x_0$ is
+\begin{equation}\label{eq:small-sp}
+  S_{x_0}:=\Gamma\cdot D_{U(J_{x_0})}.
+\end{equation}
+Indeed, any special subvariety $S_0=\Gamma\cdot D_{U'}\ni x_0$ satisfies $\gamma J_{x_0}\in U'_\R$ for some $\gamma\in\Gamma$, hence $U(J_{x_0})\subseteq\gamma^{-1}U'$ and $S_{x_0}\subseteq S_0$.
+
+\begin{definition}[Classical and generalized Hecke orbits]\label{def:hecke-orbits}
+Let $\Aut_\Q(L)^+$ denote the group of $\Q$-Lie algebra automorphisms $\phi\in\Aut_{\mathrm{Lie}}(\fg_\Q)$ whose real extension satisfies $\phi_\R(X)=X$. For any $x_0=\Gamma\cdot J_{x_0}\in S$:
+\begin{enumerate}[leftmargin=2em]
+  \item The \emph{classical Hecke orbit} of $x_0$ in $S$ is
+  \begin{equation}\label{eq:hcl}
+    \cH_{\mathrm{cl}}(x_0):=\bigl\{\Gamma\cdot\phi_\R(J_{x_0})\in S:\phi\in\Aut_\Q(L)^+\bigr\}.
+  \end{equation}
+  \item The \emph{generalized Hecke orbit} of $x_0$ in $S$ is
+  \begin{equation}\label{eq:hgen}
+    \cH_{\mathrm{gen}}(x_0):=\bigl\{\Gamma\cdot J_x\in S:\exists\,\psi\in\Hom_{\mathrm{Lie}/\Q}(U(J_{x_0}),\fg_\Q)\text{ with }J_x=\psi_\R(J_{x_0})\in X\bigr\}.
+  \end{equation}
+\end{enumerate}
+Clearly $\cH_{\mathrm{cl}}(x_0)\subseteq\cH_{\mathrm{gen}}(x_0)$ by restricting $\phi$ to $U(J_{x_0})$, and both sets depend only on $x_0=\Gamma\cdot J_{x_0}$.
+\end{definition}
+
+\begin{remark}[Relation to Richard--Yafaev generalized Hecke orbits~\cite{RichardYafaev2024,RichardYafaev2025}]\label{rem:ry-orbits}
+If $(G,X_G)$ is a classical pure Shimura datum with $\fg_\Q=\Lie(G^{\mathrm{ad}})$, then $\Ad(G^{\mathrm{ad}}(\Q)^+)\subseteq\Aut_\Q(L)^+$ has finite index at most $|\Out(\fg_\Q)|$, so $\cH_{\mathrm{cl}}(x_0)$ contains the classical $G^{\mathrm{ad}}(\Q)^+$-Hecke orbit of $x_0$. Moreover, if $M_{x_0}\le G$ is the Mumford--Tate group of $x_0=[h_{x_0}]$, $\pi_{\mathrm{ad}}:G\to G^{\mathrm{ad}}$ is the adjoint quotient, $\overline{M}_{x_0}:=\im(M_{x_0}\to G^{\mathrm{ad}})$, and $\fk_{x_0}:=\Lie(M_{x_0}\cap Z(G))$, then $\Lie(M_{x_0})/\fk_{x_0}\simeq\Lie(\overline{M}_{x_0})=U(J_{x_0})$. Indeed, writing $U(J_{x_0})=U(J_{x_0})^{\mathrm{ss}}\oplus\fz(U(J_{x_0}))$ (reductive by Proposition~\ref{prop:reductive}(2)) and $J_{x_0}=J_{x_0}^{\mathrm{ss}}+J_{x_0}^{\mathrm{cen}}$, the semisimple ideal $U(J_{x_0})^{\mathrm{ss}}$ integrates to a unique connected semisimple $\Q$-subgroup $H^{\mathrm{ss}}\le G^{\mathrm{ad}}$, while by Proposition~\ref{prop:reductive}(3) $\ad(J_{x_0}^{\mathrm{cen}})$ is diagonalizable over $\C$ with eigenvalues in $\frac{i}{n!}\Z$, so $t\mapsto\exp(-i\,n!\,\log(t)\,J_{x_0}^{\mathrm{cen}})$ defines an algebraic cocharacter $\mu:\mathbb{G}_{m,\C}\to G^{\mathrm{ad}}_\C$ commuting with $H^{\mathrm{ss}}_\C$ with $d\mu(1)=-i\,n!\,J_{x_0}^{\mathrm{cen}}$. Letting $T'\le G^{\mathrm{ad}}$ be the smallest $\Q$-subtorus whose complexification contains $\mu(\mathbb{G}_{m,\C})$, minimality of $U(J_{x_0})$ gives $\fz(U(J_{x_0}))\subseteq\Lie(T')$; conversely, under $\Lie(T'_{\Qbar})=X_*(T'_{\Qbar})\otimes_\Z\Qbar$, the $\Gal(\Qbar/\Q)$-stable subspace $\fz(U(J_{x_0}))_{\Qbar}$ contains $d\mu(1)=\mu\otimes 1$ and hence $Y\otimes_\Q\Qbar$ for $Y:=\spn_\Q\{\sigma(\mu):\sigma\in\Gal(\Qbar/\Q)\}=X_*(T''_{\Qbar})\otimes_\Z\Q$ of a $\Q$-subtorus $T''\le T'$ containing $\mu(\mathbb{G}_{m,\C})$, forcing $T''=T'$ and $\fz(U(J_{x_0}))=\Lie(T')$. Thus $H:=H^{\mathrm{ss}}\cdot T'\le G^{\mathrm{ad}}$ is a connected reductive $\Q$-subgroup with $\Lie(H)=U(J_{x_0})$, and minimality of both $U(J_{x_0})$ and $\overline{M}_{x_0}$ yields $U(J_{x_0})=\Lie(\overline{M}_{x_0})$ (in particular, when $x_0$ is CM, $\dim S_{x_0}=0$ forces $U(J_{x_0})^{\mathrm{ss}}$ compact and hence $J_{x_0}^{\mathrm{ss}}=0$ by~\eqref{eq:period-domain}, so $U(J_{x_0})=\Lie(T')$ integrates to the $\Q$-anisotropic torus $T'=\overline{M}_{x_0}$). Any morphism of pure Shimura data $\Phi:(M_{x_0},X_{M_{x_0}})\to(G,X_G)$ satisfying the Lie-level center condition $d\Phi(\fk_{x_0})\subseteq\Lie(Z(G))$ has differential $d(\pi_{\mathrm{ad}}\circ\Phi)$ vanishing on $\fk_{x_0}$, which therefore factors uniquely through $\Lie(M_{x_0})/\fk_{x_0}\simeq U(J_{x_0})$ to give $\psi\in\Hom_{\mathrm{Lie}/\Q}(U(J_{x_0}),\fg_\Q)$ with $\psi_\R(J_{x_0})=J_{\Phi(x_0)}\in X$ (under the strictly stronger group-level condition $\Phi(M_{x_0}\cap Z(G))\subseteq Z(G)$, $\pi_{\mathrm{ad}}\circ\Phi$ also descends to an algebraic-group morphism $\overline{\Phi}:\overline{M}_{x_0}\to G^{\mathrm{ad}}$ with $d\overline{\Phi}=\psi$). This Lie-level center condition holds automatically for every adjoint pure Shimura datum ($Z(G)=1$, which every connected pure Shimura variety $S=\Gamma\backslash X$ admits) and for every pure Shimura datum with $\fk_{x_0}\subseteq\Lie(w_X(\mathbb{G}_m))$ (including $\GL_2$, $\GL_2^n$ since $M_{x_0}\subseteq\GL_2^{\times_{\det}n}$, $\operatorname{GSp}_{2g}$, and $\operatorname{GSpin}(2,m)$ for all $m\ge 1$ since $\operatorname{GSpin}(2,m)/\mathbb{G}_m\cong\SO(2,m)$ has finite center, so $Z(\operatorname{GSpin}(2,m))^\circ=w_X(\mathbb{G}_m)$, because every morphism of Shimura data preserves the weight cocharacter $w_X$). Thus for all such data (with $\Gamma'\le\Gamma\le G^{\mathrm{ad}}(\Q)^+$, e.g.\ $\Gamma\le\Ad(G(\Q)^+)$, when $S=\Gamma\backslash X$ arises from $(G,X_G)$), defining $\cH_{\mathrm{RY}}(\tilde x_0):=\{\Gamma'\cdot J_{\Phi(x_0)}\in S':\Phi:(M_{x_0},X_{M_{x_0}})\to(G,X_G)\text{ a Shimura morphism with }\Phi(x_0)\in X\text{ and }d\Phi(\fk_{x_0})\subseteq\Lie(Z(G))\}$ and $\cH_{\mathrm{RY}}(x_0):=\pi(\cH_{\mathrm{RY}}(\tilde x_0))$, we have $\cH_{\mathrm{RY}}(x_0)\subseteq\cH_{\mathrm{gen}}(x_0)$; moreover, Lemma~\ref{lem:defect}(3)--(4) below proves Euclidean density and exact Zariski-closure decomposition directly for $\cH_{\mathrm{RY}}(x_0)$ itself via conjugation by $\widetilde{G}_{N_1}(\Q)\cap\widetilde{G}_{N_1}(\R)^+\subseteq G(\Q)^+$, so every conclusion and quantitative bound of Theorems~\ref{thm:apz}--\ref{thm:apz-qbar} and Corollary~\ref{cor:cm} holds verbatim for $\cH_{\mathrm{RY}}(x_0)$ (not merely via containment in $\cH_{\mathrm{gen}}(x_0)$). For arbitrary non-adjoint data without the Lie-level center condition, Theorems~\ref{thm:apz}--\ref{thm:apz-qbar} govern the Lie-algebraic orbits $\cH_{\mathrm{gen}}(x_0),\cH_{\mathrm{cl}}(x_0)$ of Definition~\ref{def:hecke-orbits} directly. In particular, for a CM point $x_0\in Y(1)$ with CM field $E=\Q(\sqrt{-D})$, $U(J_{x_0})=\Q e_0$ with $e_0^2=-D I_2$, and $\ad(\psi_\R(J_{x_0}))^3=-\ad(\psi_\R(J_{x_0}))$ forces $\psi(e_0)^2=-D I_2$, recovering precisely the isogeny class of elliptic curves with CM by $E$.
+\end{remark}
+
+\subsection{Product Lie-lattice index and Segre projective model}\label{subsec:segre}
+
+Figure~\ref{fig:product-descent} illustrates the product-Shimura Segre embedding and finite-index descent architecture established next.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  >=Stealth,
+  every node/.style={inner sep=3pt},
+  panel/.style={draw=black!50, line width=0.6pt, rounded corners=2pt, fill=white},
+  stepblue/.style={draw=blue!55!black, fill=blue!6, rounded corners=2pt, line width=0.65pt, align=center},
+  stepvio/.style={draw=violet!60!black, fill=violet!6, rounded corners=2pt, line width=0.65pt, align=center},
+  stepamb/.style={draw=orange!65!black, fill=orange!7, rounded corners=2pt, line width=0.65pt, align=center},
+  stepgrn/.style={draw=green!42!black, fill=green!22!black!14, rounded corners=2pt, line width=0.8pt, align=center}
+]
+
+\draw[panel] (0.0, 0.0) rectangle (7.75, 9.25);
+\node[font=\footnotesize\bfseries, text=black!85] at (3.875, 8.92) {(A) Normal-core descent \& Segre product};
+
+\node[stepblue, minimum width=6.95cm] (base) at (3.875, 7.80) {
+  \textbf{Base datum} $(L, J_0, \Gamma)$ ($s$-small, index $\le s$)\\[1pt]
+  $\Gamma' := \Gamma \cap \Gamma(L,J_0;3)$;\; normal core $\Gamma'' \trianglelefteq \Gamma$\\[1pt]
+  right cosets $\Gamma'\backslash\Gamma$ (Prop.~\ref{prop:descent})
+};
+
+\node[stepvio, minimum width=6.95cm] (prod) at (3.875, 5.72) {
+  \textbf{Direct-sum lattice} $(L^{\oplus 2}, J_0^{\oplus 2}, \Gamma'\times\Gamma')$\\[1pt]
+  index $\le s_2' := \max(2s,\, 2^s(s')^2)$\\[1pt]
+  incl.\ $\binom{2m}{m}\le 2^{2n/3}$ ideal swaps (Prop.~\ref{prop:direct-sum}, Lem.~\ref{lem:segre}(1))
+};
+
+\node[stepamb, minimum width=6.95cm] (segre) at (3.875, 3.60) {
+  \textbf{Segre projective model} $\theta^{\boxtimes 2} : \mathcal{F}(X^2) \to \mathbb{P}^{r^2-1}$\\[1pt]
+  Size $R_2 = \max(s_2', (R+1)^{R+3})$ (Lem.~\ref{lem:segre}(2))\\[1pt]
+  frame locus $\mathcal{F}(X)$,\; $(E^T)^{-1}$,\; \cite[\S10]{BailyBorel1966}
+};
+
+\node[stepgrn, minimum width=6.95cm, font=\fontsize{6.5}{7.8}\selectfont] (slice) at (3.875, 1.25) {
+  \textbf{Product slice} $V' \times \{\tilde{x}_0\} \subset S' \times S'$ (Prop.~\ref{prop:descent}, Lem.~\ref{lem:fg-transfer})\\[1pt]
+  $\defect_{\Gamma'}(W') = \defect_\Gamma(W)$;\; $\comp_\Gamma(S_0) = \min_{S'_0}\comp_{\Gamma'}(S'_0)$\\[1pt]
+  Weight $\le R\delta$ / over $K(\xi)$ in deg.\ $\le \max(\delta,1)$
+};
+
+\draw[->, line width=0.9pt, blue!55!black] (base.south) -- node[right, font=\scriptsize, text=blue!55!black] {level-$3$ product} (prod.north);
+\draw[->, line width=0.9pt, violet!60!black, densely dashed] (prod.south) -- node[right, font=\scriptsize, text=violet!60!black] {$\theta^{\boxtimes 2}_{(i,j)} = \theta_i\theta_j(\det g)^{-k}$} (segre.north);
+\draw[->, line width=0.9pt, orange!65!black, dash dot] (segre.south) -- node[right, font=\scriptsize, text=orange!65!black] {apply Thm.~\ref{thm:zp}} (slice.north);
+
+\draw[panel] (8.05, 0.0) rectangle (16.10, 9.25);
+\node[font=\footnotesize\bfseries, text=black!85] at (12.075, 8.92) {(B) Defect geometry in $S'\times S'$ (Lem.~\ref{lem:defect})};
+
+\def\ox{9.28}
+\def\oy{2.45}
+\def\pw{6.48}
+\def\ph{5.95}
+
+\fill[black!3] (\ox, \oy) rectangle ({\ox+\pw}, {\oy+4.58});
+\fill[red!10] (\ox, {\oy+4.58}) rectangle ({\ox+\pw}, {\oy+\ph});
+\fill[pattern=north east lines, pattern color=red!42!black] (\ox, {\oy+4.58}) rectangle ({\ox+\pw}, {\oy+\ph});
+\draw[red!55!black, line width=0.75pt, densely dashed] (\ox, {\oy+4.58}) -- ({\ox+\pw}, {\oy+4.58});
+\draw[draw=black!70, line width=0.65pt] (\ox, \oy) rectangle ({\ox+\pw}, {\oy+\ph});
+
+\fill[green!22!black!18, draw=green!42!black, line width=0.8pt] ({\ox+0.32}, {\oy+2.45}) rectangle ({\ox+6.16}, {\oy+3.20});
+
+\node[font=\scriptsize\bfseries, text=red!55!black, fill=white, fill opacity=0.95, text opacity=1, rounded corners=1.5pt, inner sep=2.0pt, align=center] at ({\ox+3.24}, {\oy+5.28}) {Ruled out: $\defect_{S'\times S'}(W'\times\{\tilde{x}_0\}) > d_0$\\[-1pt]{\tiny (higher-defect locus, outside $\mathcal{O}_{d_0}^{\mathcal{H}_{\mathrm{gen}}}$)}};
+
+\draw[blue!65!black, line width=1.15pt] ({\ox+0.18}, {\oy+2.825}) -- ({\ox+6.30}, {\oy+2.825});
+\node[font=\fontsize{6.4}{7.5}\selectfont\bfseries, text=blue!65!black, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.3pt, rounded corners=1pt] (slicelbl) at ({\ox+2.68}, {\oy+1.78}) {Slice $V'\times\{\tilde{x}_0\}$};
+\draw[->, line width=0.75pt, blue!65!black] (slicelbl.north) -- ({\ox+2.68}, {\oy+2.76});
+
+\draw[violet!65!black, line width=1.2pt, densely dashed] ({\ox+0.95}, {\oy+0.30}) .. controls ({\ox+1.32}, {\oy+2.10}) and ({\ox+1.65}, {\oy+3.60}) .. ({\ox+2.05}, {\oy+4.55});
+\node[font=\fontsize{6.4}{7.5}\selectfont\bfseries, text=violet!65!black, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.4pt, rounded corners=1pt, anchor=west] at ({\ox+0.18}, {\oy+0.82}) {Graph $T_\psi$ ($\dim = d_0$)};
+
+\fill[green!38!black, draw=white, line width=0.55pt] ({\ox+1.47}, {\oy+2.825}) circle (3.3pt);
+\node[font=\fontsize{6.4}{7.5}\selectfont\bfseries, text=green!32!black, fill=white, fill opacity=0.96, text opacity=1, inner sep=1.5pt, rounded corners=1pt, align=center] (isolbl) at ({\ox+0.92}, {\oy+4.05}) {Isolated\\[-1pt]$(\tilde{x},\tilde{x}_0)$};
+\draw[->, line width=0.8pt, green!35!black] (isolbl.south) -- ({\ox+1.41}, {\oy+2.97});
+
+\draw[orange!65!black, line width=1.0pt, dash dot] ({\ox+3.72}, {\oy+0.30}) -- ({\ox+4.02}, {\oy+4.55});
+\draw[orange!65!black, line width=1.0pt, dash dot] ({\ox+5.58}, {\oy+0.30}) -- ({\ox+5.88}, {\oy+4.55});
+\node[font=\fontsize{6.4}{7.5}\selectfont\bfseries, text=orange!48!black, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.4pt, rounded corners=1pt, align=center] at ({\ox+4.72}, {\oy+0.88}) {Special $T$\\[-1pt]{\tiny $U_T = N_1 \oplus U_T^\dagger$}};
+
+\draw[green!38!black, line width=2.4pt] ({\ox+3.88}, {\oy+2.825}) -- ({\ox+5.74}, {\oy+2.825});
+\foreach \dx in {4.06, 4.39, 4.72, 5.05, 5.38, 5.62} {
+  \fill[white, draw=green!35!black, line width=0.65pt] ({\ox+\dx}, {\oy+2.825}) circle (1.85pt);
+}
+\node[font=\fontsize{6.1}{7.3}\selectfont\bfseries, text=green!32!black, fill=white, fill opacity=0.96, text opacity=1, inner sep=1.5pt, rounded corners=1pt, align=center] (wslbl) at ({\ox+4.46}, {\oy+4.05}) {Weakly special $W\times\{\tilde{x}_0\}$\\[-1pt]{\tiny $G_{N_1}^{\mathrm{der}}(\mathbb{Q})$ dense;\; $\defect = d_0$}};
+\draw[->, line width=0.8pt, green!35!black] (wslbl.south) -- ({\ox+4.72}, {\oy+2.96});
+
+\node[font=\scriptsize\bfseries, text=black!85] at ({\ox+3.24}, {\oy-0.30}) {First factor $S'$ (contains $V'$)};
+\node[font=\scriptsize\bfseries, text=black!85, rotate=90] at ({\ox-0.84}, {\oy+2.975}) {Second factor $S'$ ($\dim S'_{\tilde{x}_0}=d_0$)};
+\node[font=\scriptsize\bfseries, text=blue!65!black, anchor=east] at ({\ox-0.08}, {\oy+2.825}) {$\tilde{x}_0$};
+
+\node[stepgrn, minimum width=7.10cm, font=\scriptsize] at (12.075, 1.05) {
+  \textbf{Exact Zariski closure (Lem.~\ref{lem:defect}(4), Thm.~\ref{thm:apz}(1)):}\\[1pt]
+  $\overline{V'\cap\mathcal{H}_{\mathrm{gen}}(\tilde{x}_0)}^{\mathrm{Zar}} = \bigcup_{W\times\{\tilde{x}_0\}\in\mathcal{O}_{d_0}^{\mathcal{H}_{\mathrm{gen}}}(V',\tilde{x}_0)} W$\\[1pt]
+  $\#\mathcal{O}_{d_0}^{\mathcal{H}_{\mathrm{gen}}}(V',\tilde{x}_0) \le \operatorname{ack}(22, R\max(\delta,1)+s_2'+1)$
+};
+
+\end{tikzpicture}
+\caption{Geometric architecture of the product-Shimura reduction (based on Theorem~\ref{thm:zp}). \emph{Panel~(A):} Normal-core descent $\Gamma'' \trianglelefteq \Gamma$ (Proposition~\ref{prop:descent}) preserves defect and realizes $\Gamma$-complexity as the minimum over $\Gamma'$-lifts; passing to $(L^{\oplus 2}, \Gamma'\times\Gamma')$ and the Segre projective model $\theta^{\boxtimes 2}$ on the frame locus $\mathcal{F}(X\times X)$ (Lemma~\ref{lem:segre}) transfers Theorem~\ref{thm:zp} cleanly to $V'\times\{\tilde{x}_0\}$. \emph{Panel~(B):} Every irreducible component $W$ of $\overline{V'\cap\mathcal{H}_{\mathrm{gen}}(\tilde{x}_0)}^{\mathrm{Zar}}$ lies in the green equality band $\defect_{S'\times S'}(W\times\{\tilde{x}_0\}) = d_0$ (either an isolated point on a special graph $T_\psi$ or a weakly special fiber carrying a Euclidean-dense $G_{N_1}^{\mathrm{der}}(\mathbb{Q})$-orbit), while higher-defect loci ($\defect > d_0$, red hatched) are not components of the closure.}
+\label{fig:product-descent}
+\end{figure}
+
+\begin{lemma}[Product Lie-lattice index and Segre projective model]\label{lem:segre}
+Keep the notation of~\eqref{eq:s2-def}--\eqref{eq:R2-def}, and let $(L^{\oplus 2},J_0^{\oplus 2}):=(L\oplus L,(J_0,J_0))$ with arithmetic subgroup $\Gamma'\times\Gamma'\le\GL_{2n}(\Z)$.
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{Smallness and index on $L^{\oplus 2}$.} One has $J_0^{\oplus 2}\in\cP(L^{\oplus 2})$, $D(L^{\oplus 2},J_0^{\oplus 2})=X\times X$, $L^{\oplus 2}$ is $2s$-small, and $\Gamma'\times\Gamma'\le\Aut(L^{\oplus 2},J_0^{\oplus 2})$ has index at most $s_2'=\max(2s,2^s(s')^2)$. Moreover, $(\Gamma'\times\Gamma')\cap\Gamma(L^{\oplus 2},J_0^{\oplus 2};3)=\Gamma'\times\Gamma'$.
+  \item \emph{Segre projective model.} Suppose $\theta=(\theta_1,\dots,\theta_r)$ is a projective model of size $R$ over $\zeta\in\Qbar$ \textup{(}of canonical weight $k\le R$\textup{)} for $(L,J_0,\Gamma')$. Define the Segre product $\theta^{\boxtimes 2}=(\theta^{\boxtimes 2}_{(i,j)})_{1\le i,j\le r}$ on any frame $B=\diag(B_1,B_2)g\in\cF(X\times X)$ \textup{(}$B_1,B_2\in\cF(X)$, $g\in\GL_{2d_X}(\C)$\textup{)} by
+  \begin{equation}\label{eq:segre-def}
+    \theta^{\boxtimes 2}_{(i,j)}(B):=\theta_i(B_1)\,\theta_j(B_2)\,(\det g)^{-k}.
+  \end{equation}
+  Then $\theta^{\boxtimes 2}$ is well-defined and is a projective model of size $R_2=\max(s_2',(R+1)^{R+3})$ over $\zeta$ for $(L^{\oplus 2},J_0^{\oplus 2},\Gamma'\times\Gamma')$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Block-diagonality gives $D(L^{\oplus 2},J_0^{\oplus 2})=X\times X$ and $2s$-smallness. Reduction modulo $3$ embeds $\Aut(L,J_0)/\Gamma(L,J_0;3)$ into $\GL_n(\Z/3\Z)$, of order $<3^{n^2}\le 3^{s^2}$, so $[\Aut(L,J_0):\Gamma']\le s\cdot 3^{s^2}\le s'$. Write $\fg_\Q=\bigoplus_{a=1}^m\fg_a$ into simple $\Q$-ideals ($m\le\lfloor n/3\rfloor$). Any $\gamma\in G_{L^{\oplus 2}}:=\Aut(L^{\oplus 2},J_0^{\oplus 2})$ permutes the $2m$ simple ideals of $\fg_\Q\oplus\fg_\Q$; let $H\le G_{L^{\oplus 2}}$ be the subgroup stabilizing $\fg_\Q\oplus 0$ and $0\oplus\fg_\Q$ individually. Two elements mapping the $m$ ideals of $\fg_\Q\oplus 0$ to the same $m$-subset differ by an element of $H$, and any $\gamma\in H$ preserves $(L_\Q\oplus 0)\cap(L\oplus L)=L\oplus 0$ and $0\oplus L$, hence lies in $\Aut(L,J_0)\times\Aut(L,J_0)$. Therefore
+\[
+  [G_{L^{\oplus 2}}:\Gamma'\times\Gamma']=[G_{L^{\oplus 2}}:H]\cdot[\Aut(L,J_0):\Gamma']^2\le\binom{2m}{m}(s')^2\le 2^{2m}(s')^2\le 2^s(s')^2\le s_2'.
+\]
+Every $(\gamma_1,\gamma_2)\in\Gamma'\times\Gamma'$ is already congruent to $I_{2n}\pmod 3$, giving the level-$3$ equality.
+
+(2) We verify all six defining properties of a projective model for $\theta^{\boxtimes 2}$:
+\begin{itemize}[leftmargin=1.6em]
+  \item \emph{Well-definedness and cardinality:} If $B=\diag(B_1,B_2)g=\diag(B_1',B_2')g'$, then $B_1'=B_1h_1$, $B_2'=B_2h_2$, and $g=\diag(h_1,h_2)g'$, so weight-$k$ transformation of $\theta_i,\theta_j$ gives $\theta_i(B_1')\theta_j(B_2')(\det g')^{-k}=\theta_i(B_1)\theta_j(B_2)(\det g)^{-k}$. Also $r^2\le R^2\le R_2$.
+  \item \emph{Automorphic forms of weight $k$:} Holomorphicity, weight-$k$ transformation, and $(\Gamma'\times\Gamma')$-invariance follow from~\eqref{eq:segre-def}, and $\det(B^*\kappa_{L^{\oplus 2}}B)=|\det g|^2\det(B_1^*\kappa_L B_1)\det(B_2^*\kappa_L B_2)$ gives Petersson boundedness with constant $C_i C_j$.
+  \item \emph{Generation of weight-$kj$ forms on $\cF(X\times X)$:} Let $\cF(X)$ be the frame locus of $X$, and let $V_{kj}$ denote the $\C$-vector space of \emph{restrictions to $\cF(X)$} of automorphic forms in $\cA_{kj}(L,J_0,\Gamma')$ (restricting to $\cF(X)$ removes irrelevant values off the frame locus). By Proposition~\ref{prop:weight-dict}(2), $V_{kj}$ identifies canonically with the space of Petersson-bounded sections in $H^0(X,K_X^{\otimes kj})^{\Gamma'}$, which is finite-dimensional over $\C$ by the Baily--Borel / Siegel finite-dimensionality theorem~\cite[\S10]{BailyBorel1966}. Let $f\in\cA_{kj}(L^{\oplus 2},J_0^{\oplus 2},\Gamma'\times\Gamma')$ and let $x=s(\theta(B_1^0)\otimes\theta(B_2^0))\in\cone_{\theta^{\boxtimes 2}}(X\times X)$ ($s\neq 0$). For every fixed frame $B_2\in\cF(X)$, the slice $B_1\mapsto f(\diag(B_1,B_2))$ belongs to $\cA_{kj}(L,J_0,\Gamma')$ (with Petersson constant $C/|\det(B_2^*\kappa_L B_2)|^{kj}$), so its restriction to $\cF(X)$ lies in $V_{kj}$. Choose forms $\tilde e_1,\dots,\tilde e_q\in\cA_{kj}(L,J_0,\Gamma')$ whose restrictions to $\cF(X)$ form a basis of $V_{kj}$, and frames $B_1^{(1)},\dots,B_1^{(q)}\in\cF(X)$ with invertible evaluation matrix $E=(\tilde e_\alpha(B_1^{(\beta)}))_{\alpha,\beta}$. Writing $(M_{\alpha\beta}):=(E^T)^{-1}$ (so $\sum_\alpha E_{\alpha\gamma}M_{\alpha\beta}=\delta_{\beta\gamma}$) and setting
+  \[
+    h_\alpha(B_2):=\sum_{\beta=1}^q M_{\alpha\beta}\,f\bigl(\diag(B_1^{(\beta)},B_2)\bigr),
+  \]
+  each $h_\alpha$ lies in $\cA_{kj}(L,J_0,\Gamma')$, and for all $(B_1,B_2)\in\cF(X)\times\cF(X)$ we obtain the exact separation of variables
+  \[
+    f\bigl(\diag(B_1,B_2)\bigr)=\sum_{\alpha=1}^q\tilde e_\alpha(B_1)\,h_\alpha(B_2).
+  \]
+  Applying generation of $\theta$ to each $\tilde e_\alpha$ at $x_1:=\theta(B_1^0)$ and each $h_\alpha$ at $x_2:=\theta(B_2^0)$ produces homogeneous polynomials $P_{1,\alpha},Q_{1,\alpha}$ (degrees $e_{1,\alpha}+j,e_{1,\alpha}$, $Q_{1,\alpha}(x_1)\neq 0$) and $P_{2,\alpha},Q_{2,\alpha}$ (degrees $e_{2,\alpha}+j,e_{2,\alpha}$, $Q_{2,\alpha}(x_2)\neq 0$) giving quotient identities on $\cF(X)$. Taking common denominators $Q_1:=\prod_\alpha Q_{1,\alpha}$ (degree $e_1$) and $Q_2:=\prod_\alpha Q_{2,\alpha}$ (degree $e_2$), choosing $i_0,j_0$ with $x_{1,i_0}\neq 0$ and $x_{2,j_0}\neq 0$, setting $e:=\max(e_1,e_2)$, and padding the lower-degree factor by $x_{1,i_0}^{e-e_1}$ or $x_{2,j_0}^{e-e_2}$ produces bihomogeneous polynomials of bidegrees $(e+j,e+j)$ and $(e,e)$. Expressing them in the Segre variables $z_{i,j}=x_{1,i}x_{2,j}$ yields homogeneous $P,Q\in\C[z_{i,j}]$ of degrees $e+j$ and $e$ with $Q(x)\neq 0$ and $f(B)Q(\theta^{\boxtimes 2}(B))=P(\theta^{\boxtimes 2}(B))$ for all $B\in\cF(X\times X)$.
+  \item \emph{Non-vanishing, orbit separation, and algebraicity:} $x_1\neq 0$ and $x_2\neq 0$ imply $x_1\otimes x_2\neq 0$; injectivity of the Segre map $\PP^{r-1}\times\PP^{r-1}\hookrightarrow\PP^{r^2-1}$ transfers orbit separation from $\theta$ to $\theta^{\boxtimes 2}$; and $\zeta$ satisfies the same univariate polynomial of size at most $R$.
+  \item \emph{Defining equations:} Let $\cE_\theta,\cX_\theta\subset\Z[T,x_1,\dots,x_r]$ witness the defining equations of $\theta$ (size at most $R$). By $\C^\times$-invariance of $\cone_\theta(X)$, replace each $P\in\cE_\theta$ (resp.\ $Q\in\cX_\theta$) by its $x$-homogeneous components $P_m$ (resp.\ $Q_m$), still of size at most $R$. Let $\cE_2$ consist of: (a) all $2\times 2$ minors $z_{i_1,j_1}z_{i_2,j_2}-z_{i_1,j_2}z_{i_2,j_1}$, (b) $P_m(T;z_{1,j},\dots,z_{r,j})$ for all $P_m$ and $j$, and (c) $P_m(T;z_{i,1},\dots,z_{i,r})$ for all $P_m$ and $i$. Let $\cX_2$ consist of all products $z_{i_0,j_0}Q_{1,m_1}(T;z_{\cdot,j_0})Q_{2,m_2}(T;z_{i_0,\cdot})$. Every polynomial in $\cE_2\cup\cX_2$ has degree at most $2R+1$ and coefficients bounded by $\binom{R+r+1}{r+1}R^2\le(R+1)^{R+3}\le R_2$. A vector $z\in\C^{r^2}$ vanishes on $\cE_2(\zeta,\cdot)$ and is nonzero on some $F\in\cX_2(\zeta,\cdot)$ if and only if $z=x\otimes y$ with $x_{i_0}y_{j_0}\neq 0$, $P_m(\zeta,x)=P_m(\zeta,y)=0$ for all $P_m$, and $Q_{1,m_1}(\zeta,x)\neq 0$, $Q_{2,m_2}(\zeta,y)\neq 0$; for non-homogeneous $Q_1\in\cX_\theta$, $Q_{1,m_1}(\zeta,x)\neq 0$ implies $Q_1(\zeta,t_0 x)\neq 0$ for some $t_0\in\C^\times$, so $t_0 x\in\cone_\theta(X)$ and hence $x\in\cone_\theta(X)$ by $\C^\times$-invariance (and identically $y\in\cone_\theta(X)$). \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Defect equality and Zariski-density of Hecke orbits}\label{subsec:defect}
+Recall that an irreducible closed subvariety $Y\subseteq S'$ is \emph{weakly special} (totally geodesic~\cite{Moonen1998,UllmoYafaev2011}) if there exist a reductive $\Q$-Lie subalgebra $U_Y\le\fg_\Q$, a $\Q$-Lie ideal $N\trianglelefteq U_Y$, and a point $J\in D_{U_Y}$ such that $Y=\Gamma'\cdot(G_N^{\mathrm{der}}(\R)^+\cdot J)$, where $G_N^{\mathrm{der}}\le\Aut(\fg_\Q)$ is the connected semisimple $\Q$-algebraic subgroup with Lie algebra $\ad_\fg([N,N])$ and $G_N^{\mathrm{der}}(\R)^+$ is the identity component of $G_N^{\mathrm{der}}(\R)$ (equivalently, the connected real Lie subgroup of $\Aut(\fg_\R)^\circ$ generated by $\exp(\ad_\fg([N,N]_\R))$).
+
+\begin{lemma}[Fiber dimension, defect equality, and weakly-special density]\label{lem:defect}
+Keep the notation of Lemma~\ref{lem:segre}, let $\tilde x_0=\Gamma'\cdot J_{x_0}\in S'$ have smallest special closure $S'_{\tilde x_0}=\Gamma'\cdot D_{U(J_{x_0})}\subseteq S'$ of Krull dimension $d_0:=\dim S'_{\tilde x_0}$, and let $V'\subseteq S'$ be any closed subset \textup{(}possibly reducible, with $\Opt(V'\times\{\tilde x_0\})$ defined on the closed set $V'\times\{\tilde x_0\}$ as in Theorem~\ref{thm:zp}\textup{)}.
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{Hecke-orbit defect bound:} Based on Theorem~\ref{thm:zp}(1), for every $\tilde x\in V'\cap\cH_{\mathrm{gen}}(\tilde x_0)$,
+  \begin{equation}\label{eq:pt-defect}
+    \defect_{S'\times S'}\bigl(\{(\tilde x,\tilde x_0)\}\bigr)=d_0.
+  \end{equation}
+  \item \emph{Universal defect lower bound and weakly-special equality:} Based on Theorem~\ref{thm:zp}(1), for every irreducible subvariety $W\subseteq V'$ with $T:=\langle W\times\{\tilde x_0\}\rangle_{\mathrm{sp}}\subseteq S'\times S'$,
+  \begin{equation}\label{eq:univ-defect}
+    \defect_{S'\times S'}\bigl(W\times\{\tilde x_0\}\bigr)=\dim T-\dim W\ge d_0.
+  \end{equation}
+  Whenever equality holds in~\eqref{eq:univ-defect}, $W$ is a weakly special subvariety of $S'$: specifically, $T$ is defined by a $\Q$-Lie subalgebra $U_T=N_1\oplus U_T^\dagger\le\fg_\Q\oplus\fg_\Q$ with $N_1=U_T\cap(\fg_\Q\oplus 0)$ and $\pr_2:U_T^\dagger\xrightarrow{\sim}U_2:=\pr_2(U_T)\supseteq U(J_{x_0})$, and $W=\Gamma'\cdot(G_{N_1}^{\mathrm{der}}(\R)^+\cdot J_1')$ for any lift $(J_1',J_{x_0})\in D_{U_T}$ with $\Gamma'\cdot J_1'\in W$.
+  \item \emph{Automatic Euclidean and Zariski density:} Based on Theorem~\ref{thm:zp}(1), let $W\times\{\tilde x_0\}\in\Opt(V'\times\{\tilde x_0\})$ have defect $d_0$. For $\cH\in\{\cH_{\mathrm{gen}},\cH_{\mathrm{cl}}\}$ \textup{(}and for $\cH=\cH_{\mathrm{RY}}$ on any adjoint or center-preserving pure Shimura datum $(G,X_G)$ as in Remark~\ref{rem:ry-orbits}\textup{)}, if $W$ meets $\cH(\tilde x_0)$, then $W\cap\cH(\tilde x_0)$ is Euclidean-dense \textup{(}hence Zariski-dense\textup{)} in $W$.
+  \item \emph{Exact Zariski-closure decomposition:} Based on Theorem~\ref{thm:zp}(1), for $\cH\in\{\cH_{\mathrm{gen}},\cH_{\mathrm{cl}}\}$ \textup{(}and $\cH=\cH_{\mathrm{RY}}$ as above\textup{)}, $\overline{V'\cap\cH(\tilde x_0)}^{\mathrm{Zar}}$ is the finite union of those weakly special subvarieties $W\subseteq V'$ such that $W\times\{\tilde x_0\}\in\Opt(V'\times\{\tilde x_0\})$ has defect $d_0$ and $W$ meets $\cH(\tilde x_0)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Write $\tilde x=\Gamma'\cdot J_x$ with $J_x=\psi_\R(J_{x_0})\in X$ for some $\psi\in\Hom_{\mathrm{Lie}/\Q}(U(J_{x_0}),\fg_\Q)$. Its graph $\Gamma_\psi:=\{(\psi(u),u):u\in U(J_{x_0})\}\le\fg_\Q\oplus\fg_\Q$ is a $\Q$-Lie subalgebra containing $(J_x,J_{x_0})$ in its real span, defining a special subvariety $T_\psi=(\Gamma'\times\Gamma')\cdot D_{\Gamma_\psi}\ni(\tilde x,\tilde x_0)$. Because $\pr_2$ is injective on $D_{\Gamma_\psi}$, $\pr_2(T_\psi)$ is a special subvariety of $S'_{\tilde x_0}$ containing $\tilde x_0$, so $\pr_2(T_\psi)=S'_{\tilde x_0}$ with finite fibers and $\dim T_\psi=d_0$. Thus $\defect(\{(\tilde x,\tilde x_0)\})\le d_0$; the reverse inequality follows from~(2).
+
+(2) Let $T=\langle W\times\{\tilde x_0\}\rangle_{\mathrm{sp}}=(\Gamma'\times\Gamma')\cdot D_{U_T}$. Pick a general point $(\tilde w,\tilde x_0)\in W\times\{\tilde x_0\}$ and a lift $(J_1',J_{x_0})\in X\times X$ on a local analytic branch of $T$ containing $(\tilde w,\tilde x_0)$; after conjugating $U_T$ by an element of $\Gamma'\times\Gamma'$, we have $(J_1',J_{x_0})\in D_{U_T}$. By Proposition~\ref{prop:reductive}, the Cartan involution at $(J_1',J_{x_0})$ stabilizes $(U_T)_\R$, so $\kappa_{L^{\oplus 2}}|_{U_T}$ is nondegenerate over $\Q$. Set $U_2:=\pr_2(U_T)$ and $N_1:=\ker(\pr_2|_{U_T})=U_T\cap(\fg_\Q\oplus 0)$. By $\ad$-invariance and nondegeneracy of $\kappa_{L^{\oplus 2}}|_{U_T}$, its orthogonal complement $U_T^\dagger:=N_1^\perp\cap U_T$ is a complementary $\Q$-Lie ideal:
+\begin{equation}\label{eq:ut-split}
+  U_T=N_1\oplus U_T^\dagger,\qquad [N_1,U_T^\dagger]=0,\qquad \pr_2|_{U_T^\dagger}:U_T^\dagger\xrightarrow{\;\sim\;}U_2.
+\end{equation}
+Set $\tilde\psi:=\pr_1\circ(\pr_2|_{U_T^\dagger})^{-1}:U_2\to\fg_\Q$, so $[\pr_1(N_1),\tilde\psi(U_2)]=0$, and write $(J_1',J_{x_0})=(J_{N_1,0},0)+(\tilde\psi_\R(J_{x_0}),J_{x_0})$. Because $N_1$ and $U_T^\dagger$ commute, the connected component $X_{U_T}^+$ of $D_{U_T}$ through $(J_1',J_{x_0})$ splits as the Hermitian symmetric product
+\begin{equation}\label{eq:xut-prod}
+  X_{U_T}^+=\bigl\{\bigl(h\cdot J_{N_1,0}+\tilde\psi_\R(g_2\cdot J_{x_0}),\,g_2\cdot J_{x_0}\bigr):h\in G_{N_1}^{\mathrm{der}}(\R)^+,\,g_2\in G_{U_2}^{\mathrm{der}}(\R)^+\bigr\}\cong X_{N_1}^+\times X_{U_2}^+.
+\end{equation}
+Since $S'\times S'_{\tilde x_0}$ is special and contains $W\times\{\tilde x_0\}$, minimality of $T$ forces $T\subseteq S'\times S'_{\tilde x_0}$, while $J_{x_0}\in(U_2)_\R$ yields $U(J_{x_0})\subseteq U_2$ and hence $\pr_2(T)=S'_{\tilde x_0}$, so $\dim_\C X_{U_2}^+=d_0$ and
+\begin{equation}\label{eq:dimT-split}
+  \dim T=\dim_\C X_{N_1}^++d_0.
+\end{equation}
+Every irreducible component of the fiber $T\cap(S'\times\{\tilde x_0\})$ arises from a $(\Gamma'\times\Gamma')$-translate of $X_{U_T}^+$ and has dimension $\dim_\C X_{N_1}^+=\dim T-d_0$; in particular, the component containing $W\times\{\tilde x_0\}$ has the form $Y\times\{\tilde x_0\}$ with $Y=\Gamma'\cdot(G_{N_1}^{\mathrm{der}}(\R)^+\cdot J_1')$ weakly special of dimension $\dim_\C X_{N_1}^+=\dim T-d_0$. Irreducibility of $W\times\{\tilde x_0\}$ forces $W\subseteq Y$, giving $\dim W\le\dim T-d_0$, with equality if and only if $W=Y$.
+
+(3) Suppose first that $\tilde x=\Gamma'\cdot J_x\in W\cap\cH_{\mathrm{gen}}(\tilde x_0)$ (resp.\ $W\cap\cH_{\mathrm{cl}}(\tilde x_0)$) with $J_x=\psi_\R(J_{x_0})$ for $\psi\in\Hom_{\mathrm{Lie}/\Q}(U(J_{x_0}),\fg_\Q)$ (resp.\ $\psi\in\Aut_\Q(L)^+$). By~(2) with $J_1'=J_x$, $W=\Gamma'\cdot(G_{N_1}^{\mathrm{der}}(\R)^+\cdot J_x)$, where $G_{N_1}^{\mathrm{der}}\le\Aut(\fg_\Q)$ is the connected semisimple $\Q$-algebraic subgroup with Lie algebra $\ad_\fg([N_1,N_1])$. For every $q\in G_{N_1}^{\mathrm{der}}(\Q)\cap G_{N_1}^{\mathrm{der}}(\R)^+$, we have $q\in\Aut_\Q(L)^+$, so $q\circ\psi$ again lies in $\Hom_{\mathrm{Lie}/\Q}(U(J_{x_0}),\fg_\Q)$ (resp.\ $\Aut_\Q(L)^+$), giving $\Gamma'\cdot q(J_x)\in W\cap\cH_{\mathrm{gen}}(\tilde x_0)$ (resp.\ $W\cap\cH_{\mathrm{cl}}(\tilde x_0)$). Every connected semisimple $\Q$-group is unirational over $\Q$~\cite[Theorem~18.2(ii)]{Borel1991}, so $G_{N_1}^{\mathrm{der}}(\Q)$ is Euclidean-dense in $G_{N_1}^{\mathrm{der}}(\R)$~\cite[Theorem~7.7]{PlatonovRapinchuk1994}, and hence $G_{N_1}^{\mathrm{der}}(\Q)\cap G_{N_1}^{\mathrm{der}}(\R)^+$ is dense in $G_{N_1}^{\mathrm{der}}(\R)^+$. Thus $W\cap\cH(\tilde x_0)$ is Euclidean-dense, hence Zariski-dense, in $W$. For $\cH=\cH_{\mathrm{RY}}$ on an adjoint or center-preserving pure Shimura datum $(G,X_G)$, if $\tilde x=\Gamma'\cdot J_{\Phi(x_0)}\in W\cap\cH_{\mathrm{RY}}(\tilde x_0)$, let $\widetilde{G}_{N_1}\le G^{\mathrm{der}}\le G$ be the connected semisimple $\Q$-subgroup with Lie algebra $[N_1,N_1]$. Then $\Ad:\widetilde{G}_{N_1}\to G_{N_1}^{\mathrm{der}}$ is a central $\Q$-isogeny with $\Ad(\widetilde{G}_{N_1}(\R)^+)=G_{N_1}^{\mathrm{der}}(\R)^+$; by the same theorems~\cite{Borel1991,PlatonovRapinchuk1994}, $\widetilde{G}_{N_1}(\Q)\cap\widetilde{G}_{N_1}(\R)^+$ is Euclidean-dense in $\widetilde{G}_{N_1}(\R)^+$, so its adjoint image is dense in $G_{N_1}^{\mathrm{der}}(\R)^+$. For every $\tilde q\in\widetilde{G}_{N_1}(\Q)\cap\widetilde{G}_{N_1}(\R)^+\subseteq G(\Q)^+$, conjugation $\operatorname{Int}(\tilde q)\circ\Phi:(M_{x_0},X_{M_{x_0}})\to(G,X_G)$ is again a Shimura morphism preserving $X$ and the Lie-level center condition $d(\operatorname{Int}(\tilde q)\circ\Phi)(\fk_{x_0})\subseteq\Lie(Z(G))$ (since $\Ad(\tilde q)$ fixes $\Lie(Z(G))$), placing $\Gamma'\cdot(\Ad(\tilde q)\cdot J_x)=\Gamma'\cdot J_{(\operatorname{Int}(\tilde q)\circ\Phi)(x_0)}\in W\cap\cH_{\mathrm{RY}}(\tilde x_0)$; hence $W\cap\cH_{\mathrm{RY}}(\tilde x_0)$ is Euclidean-dense (and Zariski-dense) in $W$.
+
+(4) Let $\cO_{d_0}^{\cH}(V',\tilde x_0)$ denote the set of $W\times\{\tilde x_0\}\in\Opt(V'\times\{\tilde x_0\})$ of defect $d_0$ such that $W$ meets $\cH(\tilde x_0)$, which is finite by Theorem~\ref{thm:zp}(1). For every $\tilde x\in V'\cap\cH(\tilde x_0)$, Part~(1) gives $\defect(\{(\tilde x,\tilde x_0)\})=d_0$; choosing an inclusion-maximal irreducible $W\subseteq V'$ containing $\tilde x$ of defect $d_0$, Part~(2) forces every $W'\supsetneq W$ in $V'$ to have defect $>d_0$, so $W\times\{\tilde x_0\}\in\cO_{d_0}^{\cH}(V',\tilde x_0)$. Conversely, Part~(3) gives $W=\overline{W\cap\cH(\tilde x_0)}^{\mathrm{Zar}}\subseteq\overline{V'\cap\cH(\tilde x_0)}^{\mathrm{Zar}}$ for every $W\times\{\tilde x_0\}\in\cO_{d_0}^{\cH}(V',\tilde x_0)$, establishing equality.
+\end{proof}
+
+\subsection{Field-of-definition and integer-size transfer on the horizontal slice}\label{subsec:fg-transfer}
+
+\begin{lemma}[Exact field-of-definition and integer-size transfer for $(V,x_0)$]\label{lem:fg-transfer}
+Let $\theta$ be a projective model of size $R$ over $\zeta$ for $(L,J_0,\Gamma')$, let $\pi^{-1}(V)\subseteq S'$ be cut out in $\theta$ over $K_V\subseteq\C$ in degree at most $\delta$, and let $\tilde x_0\in S'$ have normalized coordinates $c=(c_1,\dots,c_r)\in\cone_\theta(\{\tilde x_0\})$ with $c_{j_0}=1$.
+\begin{enumerate}[leftmargin=2em]
+  \item If $K\subseteq\C$ is any finitely generated subfield containing $K_V$ and $c_1,\dots,c_r$ with $\deg_{\mathrm{fg}}(K)\le D$, then $\pi^{-1}(V)\times\{\tilde x_0\}\subseteq S'\times S'$ is cut out in $\theta^{\boxtimes 2}$ over $K$ in degree at most $\max(\delta,1)$.
+  \item If $\deg_{\mathrm{fg}}(K_V)\le D_V$ and $t_0$ is any transcendence basis of $K_V(c)/K_V$ with relative degree $D_{\mathrm{rel}}(t_0):=[K_V(c):K_V(t_0)]$, then $K:=K_V(c)$ satisfies $\deg_{\mathrm{fg}}(K)\le D_V D_{\mathrm{rel}}(t_0)$. In particular, $\deg_{\mathrm{fg}}(K)\le D_V D_0$ whenever either $\tilde x_0\in S'(\Qbar)$ with $[\Q(c):\Q]\le D_0$, or $\Q(c)$ and $K_V$ are algebraically disjoint over $\Q$ with $\deg_{\mathrm{fg}}(\Q(c))\le D_0$.
+  \item If $\pi^{-1}(V)$ is cut out in $\theta$ over integers of size at most $b_V$ \textup{(}with algebraic generator $\eta_V$\textup{)} and $c_1,\dots,c_r\in\Q(\eta_0)$ satisfy $c_j=A_j(\eta_0)/B_j(\eta_0)$ with $A_j,B_j\in\Z[T]$ and minimal polynomial of $\eta_0$ all of size at most $b_0$, then $\pi^{-1}(V)\times\{\tilde x_0\}$ is cut out in $\theta^{\boxtimes 2}$ over integers of effectively computable primitive-element size at most $b=b_{\mathrm{pe}}(b_V,b_0)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) On $\cone_{\theta^{\boxtimes 2}}(X\times X)$ with Segre coordinates $z_{i,j}=x_iy_j$: since $y=\lambda c$ ($c_{j_0}=1$) holds if and only if $y_j=c_j y_{j_0}$ for all $j$ (forcing $y_{j_0}\neq 0$ because $0\notin\cone_\theta(X)$), the degree-$1$ equations $z_{i,j}-c_j z_{i,j_0}=0$ ($1\le i,j\le r$) cut out $X\times(\Gamma'\cdot J_{x_0})$ over $K$. Replacing each defining polynomial $P$ of $\pi^{-1}(V)$ (degree $\le\delta$ over $K_V$) by its homogeneous components $P_m$ and setting $P_m(z_{1,j_0},\dots,z_{r,j_0})=0$ cuts out $\pi^{-1}(V)\times\{\tilde x_0\}$ over $K$ in degree at most $\max(\delta,1)$.
+
+(2) Let $t_V$ be a transcendence basis of $K_V/\Q$ with $[K_V:\Q(t_V)]\le D_V$. Then $t_V\sqcup t_0$ is algebraically independent over $\Q$, and $[K:\Q(t_V,t_0)]=[K:K_V(t_0)][K_V(t_0):\Q(t_V,t_0)]\le D_{\mathrm{rel}}(t_0)D_V$. The algebraic and disjoint cases follow immediately by taking $t_0=\emptyset$ or a transcendence basis of $\Q(c)/\Q$ realizing $D_0$.
+
+(3) By the effective primitive element theorem over $\Q$, there are at most $b_V^2\binom{b_0}{2}<b_V^2 b_0^2$ forbidden ratios $(\eta_V^{(i)}-\eta_V^{(j)})/(\eta_0^{(k)}-\eta_0^{(m)})$ among the Galois conjugates of $\eta_V$ and $\eta_0$, so some integer $0\le\ell\le b_V^2 b_0^2$ gives $\Q(\eta_V,\eta_0)=\Q(\eta)$ with $\eta:=\eta_V+\ell\eta_0$; its minimal polynomial (dividing $\operatorname{Res}_Y(P_V(T-\ell Y),P_0(Y))\in\Z[T]$, controlled by Mignotte's factor bound) and rational expressions for $\eta_V,\eta_0$ in $\eta$ via subresultant GCD and Cram\'er's rule have effectively computable size bounds $b_{\mathrm{pe}}(b_V,b_0)$. Clearing denominators in $B_j(\eta_0)z_{i,j}-A_j(\eta_0)z_{i,j_0}=0$ (note $B_j(\eta_0)\neq 0$, so $y_{j_0}=0\implies y=0$, impossible on the cone) and substituting $\eta_V(\eta),\eta_0(\eta)$ yields defining polynomials over $\Z[\eta]$ of size at most $b_{\mathrm{pe}}(b_V,b_0)$.
+\end{proof}
+
+\subsection{Effective Hecke-homomorphism reconstruction from complexity bounds}\label{subsec:hecke-recon}
+
+Figure~\ref{fig:hecke-recon} maps the two-step Lie-algebraic reconstruction converting $\comp(T)\le\omega'$ on $S'\times S'$ into an effectively computable polynomial-in-$\omega'$ matrix-height bound for $\psi:U(J_{x_0}')\to\fg_\Q$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  >=Stealth,
+  every node/.style={inner sep=3pt},
+  panel/.style={draw=black!50, line width=0.6pt, rounded corners=2pt, fill=white},
+  inblue/.style={draw=blue!55!black, fill=blue!6, rounded corners=2pt, line width=0.65pt, align=center},
+  brvio/.style={draw=violet!60!black, fill=violet!6, rounded corners=2pt, line width=0.65pt, align=center},
+  bramb/.style={draw=orange!65!black, fill=orange!7, rounded corners=2pt, line width=0.65pt, align=center},
+  outgrn/.style={draw=green!42!black, fill=green!22!black!15, rounded corners=2pt, line width=0.8pt, align=center}
+]
+
+\draw[panel] (0.0, 0.0) rectangle (9.25, 9.25);
+\node[font=\footnotesize\bfseries, text=black!85] at (4.625, 8.92) {(A) Effective Hecke reconstruction (Lem.~\ref{lem:hecke-recon})};
+
+\node[inblue, minimum width=8.25cm] (top) at (4.625, 7.82) {
+  \textbf{Input:} $T = \langle\{(\tilde{x},\tilde{x}_0)\}\rangle_{\mathrm{sp}}$,\; $\comp(T) \le \omega' = (\widetilde{C}_1 D)^\kappa$\\[1pt]
+  Basis $B_U \subset \mathbb{Z}^{2n}$ ($\|a\|_\infty \le \omega'$) $\;\Longrightarrow\;$ $U = U^{\mathrm{ss}} \oplus \mathfrak{z}(U)$ (Prop.~\ref{prop:reductive})
+};
+
+\node[brvio, minimum width=3.95cm, inner sep=2.6pt, font=\fontsize{6.4}{7.7}\selectfont] (s1a) at (2.28, 5.75) {
+  \textbf{Step 1: Semisimple $U^{\mathrm{ss}}$}\\[1pt]
+  Compact $N_1^{\mathrm{ss}} \Rightarrow J_{N_1}^{\mathrm{ss}} = 0$\\
+  Cram\'er on $U^{\mathrm{ss},\dagger}$ (Prop.~\ref{prop:cramer})\\
+  $\Rightarrow \psi^{\mathrm{ss}} : U_2^{\mathrm{ss}} \to \mathfrak{g}_{\mathbb{Q}}$
+};
+
+\node[brvio, minimum width=3.95cm, inner sep=2.6pt, font=\fontsize{6.4}{7.7}\selectfont] (s1b) at (2.28, 3.45) {
+  \textbf{Idempotent extraction}\\[1pt]
+  Commutant center $Z(A_{\mathrm{end}})$\\
+  minimal idempotents $\epsilon_a$\\
+  $\Rightarrow U(J'_{x_0})^{\mathrm{ss}} = U_2^{\mathrm{nc}}$ ($\mathrm{poly}(\omega')$)
+};
+
+\node[bramb, minimum width=3.95cm, inner sep=2.6pt, font=\fontsize{6.4}{7.7}\selectfont] (s2a) at (6.97, 5.75) {
+  \textbf{Step 2: Central $\mathfrak{z}(U)$}\\[1pt]
+  Isotypic Schur $\gamma_{\iota,\beta} \in \frac{i}{\dim V_\iota}\mathbb{Z}$\\
+  Cram\'er on joint eigenvalues $\alpha_j$\\
+  $\Rightarrow h(\lambda_a), h(\mu_b) \le C_3\log(nsH_{\mathfrak{z}})$
+};
+
+\node[bramb, minimum width=3.95cm, inner sep=2.6pt, font=\fontsize{6.4}{7.7}\selectfont] (s2b) at (6.97, 3.45) {
+  \textbf{Galois Cram\'er solver}\\[1pt]
+  Nonzero minor $\Delta_\lambda \neq 0$\\
+  $\psi_0(\tilde{e}_k) = \sum c_{b,k} f_b \in \mathfrak{z}_1$\\
+  $\Rightarrow \psi^{\mathrm{cen}}$ height $\mathrm{poly}(\omega')$
+};
+
+\node[outgrn, minimum width=8.55cm] (bot) at (4.625, 1.15) {
+  \textbf{Output (Theorem~\ref{thm:apz}(2b)):}\\[1pt]
+  $\psi = \psi^{\mathrm{ss}} \oplus \psi^{\mathrm{cen}} \in \operatorname{Hom}_{\mathrm{Lie}/\mathbb{Q}}(U(J'_{x_0}), \mathfrak{g}_{\mathbb{Q}})$ with $\psi_{\mathbb{R}}(J'_{x_0}) = J'_x$\\[1pt]
+  $\max_a \|u_a\|_\infty \le (C_1' D)^{\kappa_1}$,\qquad $\max_a H_{\mathbb{Q}}(\psi(u_a)) \le (C_1' D)^{\kappa_1}$
+};
+
+\draw[->, line width=0.9pt, violet!60!black, densely dashed] (top.south -| s1a.north) -- (s1a.north);
+\draw[->, line width=0.9pt, violet!60!black, densely dashed] (s1a.south) -- (s1b.north);
+\draw[->, line width=0.9pt, orange!65!black, dash dot] (top.south -| s2a.north) -- (s2a.north);
+\draw[->, line width=0.9pt, orange!65!black, dash dot] (s2a.south) -- (s2b.north);
+\draw[->, line width=0.95pt, green!40!black] (s1b.south) -- (bot.north -| s1b.south);
+\draw[->, line width=0.95pt, green!40!black] (s2b.south) -- (bot.north -| s2b.south);
+
+\draw[panel] (9.55, 0.0) rectangle (16.10, 9.25);
+\node[font=\footnotesize\bfseries, text=black!85] at (12.825, 8.92) {(B) Scaling in $D$ (schematic)};
+
+\def\ax{10.35}
+\def\ay{3.95}
+\def\aw{5.25}
+\def\ah{4.45}
+
+\fill[green!12] (\ax, \ay) rectangle ({\ax+\aw}, {\ay+\ah});
+\fill[red!12] (\ax, {\ay+2.15}) -- ({\ax+\aw}, {\ay+3.72}) -- ({\ax+\aw}, {\ay+\ah}) -- (\ax, {\ay+\ah}) -- cycle;
+\fill[pattern=north east lines, pattern color=red!45!black] (\ax, {\ay+2.15}) -- ({\ax+\aw}, {\ay+3.72}) -- ({\ax+\aw}, {\ay+\ah}) -- (\ax, {\ay+\ah}) -- cycle;
+
+\draw[->, line width=0.7pt, black!80] (\ax, \ay) -- ({\ax+\aw+0.12}, \ay);
+\draw[->, line width=0.7pt, black!80] (\ax, \ay) -- (\ax, {\ay+\ah+0.12});
+
+\node[font=\scriptsize\bfseries, text=black!85] at ({\ax+0.5*\aw}, {\ay-0.34}) {Field-degree invariant $\log D$};
+\node[font=\scriptsize\bfseries, text=black!85, rotate=90] at ({\ax-0.46}, {\ay+0.5*\ah}) {Bound (log scale)};
+
+\draw[teal!60!black, line width=1.1pt, dash dot] ({\ax+0.12}, {\ay+1.70}) -- ({\ax+\aw-0.12}, {\ay+1.70});
+\foreach \px in {0.85, 2.60, 4.35} {
+  \node[diamond, draw=teal!60!black, fill=white, line width=0.75pt, inner sep=1.7pt] at ({\ax+\px}, {\ay+1.70}) {};
+}
+
+\draw[blue!65!black, line width=1.15pt] ({\ax+0.12}, {\ay+0.60}) -- ({\ax+\aw-0.12}, {\ay+1.22});
+\foreach \px/\py in {0.85/0.69, 2.60/0.90, 4.35/1.11} {
+  \fill[blue!65!black] ({\ax+\px}, {\ay+\py}) circle (2.2pt);
+}
+
+\draw[green!38!black, line width=1.25pt, densely dashed] (\ax, {\ay+2.15}) -- ({\ax+\aw}, {\ay+3.72});
+\foreach \px/\py in {0.95/2.43, 2.65/2.94, 4.35/3.45} {
+  \fill[green!38!black] ({\ax+\px-0.075}, {\ay+\py-0.075}) rectangle ({\ax+\px+0.075}, {\ay+\py+0.075});
+}
+
+\node[font=\scriptsize\bfseries, text=red!52!black, fill=white, fill opacity=0.94, text opacity=1, inner sep=1.8pt, rounded corners=1pt] at ({\ax+2.62}, {\ay+3.95}) {Ruled out: $H_{\min}(x)>(C_1'D)^{\kappa_1}$};
+
+\draw[draw=black!40, rounded corners=1.5pt, fill=black!2] (9.80, 1.85) rectangle (15.85, 3.22);
+\node[anchor=west, font=\scriptsize, align=left] at (9.92, 2.535) {
+  \tikz[x=1cm, y=1cm, baseline=-0.5ex]{\draw[green!38!black, line width=1.1pt, densely dashed] (0,0.06)--(0.45,0.06);\fill[sharp corners, green!38!black] (0.16,0) rectangle (0.29,0.13);}\; Height $(C_1'D)^{\kappa_1}$ (Thm.~\ref{thm:apz}(2b))\\[2pt]
+  \tikz[x=1cm, y=1cm, baseline=-0.5ex]{\draw[teal!60!black, line width=1.0pt, dash dot] (0,0.06)--(0.45,0.06);\node[diamond, draw=teal!60!black, fill=white, line width=0.65pt, inner sep=1.2pt] at (0.225,0.06) {};}\; Uniform $\operatorname{ack}(22,\cdot)$ (const.\ in $D$)\\[2pt]
+  \tikz[x=1cm, y=1cm, baseline=-0.5ex]{\draw[blue!65!black, line width=1.1pt] (0,0.06)--(0.45,0.06);\fill[blue!65!black] (0.225,0.06) circle (1.8pt);}\; Count $\widetilde{C}_1(e)\,D^{1/e}$ (Thm.~\ref{thm:apz}(2a))
+};
+
+\node[outgrn, minimum width=6.05cm, font=\scriptsize] at (12.825, 0.90) {
+  \textbf{Over $\overline{\mathbb{Q}}$ (Thm.~\ref{thm:apz-qbar}):} $P(y_i/y_j) = 0$ with\\[1pt]
+  integer size $\le c_1(b, R_2) = A^{\circ 12}(b + R_2)$
+};
+
+\end{tikzpicture}
+\caption{Effective Hecke-homomorphism reconstruction and quantitative hierarchy (based on Theorem~\ref{thm:zp}). \emph{Panel~(A):} Starting from $\comp(T)\le\omega'$ on $T = \langle\{(\tilde{x},\tilde{x}_0)\}\rangle_{\mathrm{sp}}$, Lemma~\ref{lem:hecke-recon} decomposes $U = U^{\mathrm{ss}} \oplus \mathfrak{z}(U)$ and reconstructs $\psi = \psi^{\mathrm{ss}} \oplus \psi^{\mathrm{cen}}$ with polynomial-in-$\omega'$ height via commutant idempotents (Step~1, violet dashed) and Schur-trace / Galois Cram\'er bounds (Step~2, orange dash-dot). \emph{Panel~(B):} Schematic log-scale comparison of the three growth regimes in $D$ (Theorem~\ref{thm:apz}) and the explicit $\overline{\mathbb{Q}}$ height bound (Theorem~\ref{thm:apz-qbar}); the red hatched region $H_{\min}(x)>(C_1'D)^{\kappa_1}$ is ruled out for the minimal realizing height~\eqref{eq:hmin-def} of isolated points.}
+\label{fig:hecke-recon}
+\end{figure}
+
+\begin{lemma}[Effective Hecke-homomorphism reconstruction]\label{lem:hecke-recon}
+Based on Theorem~\ref{thm:zp}(1), let $\tilde x=\Gamma'\cdot J_x\in V'\cap\cH_{\mathrm{gen}}(\tilde x_0)$ be such that $\{(\tilde x,\tilde x_0)\}$ is a $0$-dimensional optimal subvariety of $V'\times\{\tilde x_0\}$ of defect $d_0$, let $T:=\langle\{(\tilde x,\tilde x_0)\}\rangle_{\mathrm{sp}}\subseteq S'\times S'$, and suppose $\comp(T)\le\omega'$ with $\omega'\ge 1$. Then there exist lifts $J_x'\in\Gamma'\cdot J_x$, $J_{x_0}'\in\Gamma'\cdot J_{x_0}$, an integer $\Q$-basis $\{u_1,\dots,u_q\}\subset\Z^n$ of $U(J_{x_0}')\le\fg_\Q$, and a $\Q$-Lie algebra homomorphism $\psi\in\Hom_{\mathrm{Lie}/\Q}(U(J_{x_0}'),\fg_\Q)$ such that
+\begin{equation}\label{eq:recon-bound}
+  \psi_\R(J_{x_0}')=J_x',\qquad
+  \max_{1\le a\le q}\|u_a\|_\infty\le H_1(n,s,\omega'),\qquad
+  \max_{1\le a\le q}H_\Q\bigl(\psi(u_a)\bigr)\le H_2(n,s,\omega'),
+\end{equation}
+where $H_1,H_2\le(C_0(n,s)\omega')^{E_0(n)}$ for effectively computable constants $C_0(n,s),E_0(n)$ depending only on $n$ and $s$, with $C_0(n,s)$ nondecreasing in $s$ \textup{(}if $U(J_{x_0}')=0$, then $q=0$ and $\psi=0$ satisfies~\eqref{eq:recon-bound} vacuously\textup{)}.
+\end{lemma}
+
+\begin{proof}
+By definition of $\comp(T)\le\omega'$, there exists $A\subseteq\Z^{2n}$ with $\|a\|_\infty\le\omega'$ for all $a\in A$ such that $U:=\spn_\Q(A)\le\fg_\Q\oplus\fg_\Q$ is a $\Q$-Lie subalgebra with $T=(\Gamma'\times\Gamma')\cdot D_U$. Pick lifts $J_x'\in\Gamma'\cdot J_x$ and $J_{x_0}'\in\Gamma'\cdot J_{x_0}$ with $(J_x',J_{x_0}')\in D_U$, and extract a $\Q$-basis $B_U\subseteq A$ of $U$ ($|B_U|\le 2n$, entries $\le\omega'$).
+
+By Proposition~\ref{prop:reductive}, $U$ is reductive with nondegenerate Killing restriction $\kappa_{L^{\oplus 2}}|_U$, so it decomposes orthogonally into its semisimple derived ideal and its center:
+\begin{equation}\label{eq:u-red-split}
+  U=U^{\mathrm{ss}}\oplus\fz(U),\qquad U^{\mathrm{ss}}:=[U,U],\qquad \fz(U):=\{u\in U:[u,U]=0\}.
+\end{equation}
+Every bracket $[a,b]$ ($a,b\in B_U$) lies in $\Z^{2n}$ with entries at most $4n^2s(\omega')^2$; selecting a maximal linearly independent subset gives an integer basis $B_{\mathrm{ss}}$ of $U^{\mathrm{ss}}$ of height $\le 4n^2s(\omega')^2$. Solving $[u,a]=0$ ($a\in B_U$) by Cram\'er's rule gives an integer basis $B_{\fz}$ of $\fz(U)$ of height $\le(C_1(n,s)\omega')^{E_1(n)}$. Write $(J_x',J_{x_0}')=(J_x'^{\mathrm{ss}},J_{x_0}'^{\mathrm{ss}})+(J_x'^{\mathrm{cen}},J_{x_0}'^{\mathrm{cen}})$ according to~\eqref{eq:u-red-split}.
+
+\medskip
+\noindent\emph{Step 1: Semisimple part $U^{\mathrm{ss}}$.}
+Let $N_1^{\mathrm{ss}}:=\ker(\pr_2|_{U^{\mathrm{ss}}})=U^{\mathrm{ss}}\cap(\fg_\Q\oplus 0)$ and $U^{\mathrm{ss},\dagger}:=(N_1^{\mathrm{ss}})^\perp\cap U^{\mathrm{ss}}$, so $U^{\mathrm{ss}}=N_1^{\mathrm{ss}}\oplus U^{\mathrm{ss},\dagger}$. Because $\dim\{(\tilde x,\tilde x_0)\}=0$ and $\defect(\{(\tilde x,\tilde x_0)\})=d_0$, equation~\eqref{eq:dimT-split} gives $\dim_\C X_{N_1}^+=0$, forcing $N_1^{\mathrm{ss}}$ to be compact ($-\kappa_L|_{N_{1,\R}^{\mathrm{ss}}}\succ 0$). We claim that the $N_1^{\mathrm{ss}}$-component $J_{N_1}^{\mathrm{ss}}$ of $J_x'^{\mathrm{ss}}$ vanishes: if $v\in N_{1,\R}^{\mathrm{ss}}$ lay in the $(-1)$-eigenspace of $\ad(J_x')^2$, then $(1+2\ad(J_x')^2)v=-v$, contradicting positive definiteness~\eqref{eq:period-domain} via $0<-\kappa_L(v,(1+2\ad(J_x')^2)v)=\kappa_L(v,v)\le 0$. Thus $\ad(J_x')|_{N_{1,\R}^{\mathrm{ss}}}=0$; since $N_1^{\mathrm{ss}}$ is centerless and commutes with $U^{\mathrm{ss},\dagger}$, $J_{N_1}^{\mathrm{ss}}=0$.
+
+Hence $(J_x'^{\mathrm{ss}},J_{x_0}'^{\mathrm{ss}})\in(U^{\mathrm{ss},\dagger})_\R$, and $\pr_2:U^{\mathrm{ss},\dagger}\xrightarrow{\sim}U_2^{\mathrm{ss}}:=\pr_2(U^{\mathrm{ss}})$ is a $\Q$-Lie isomorphism. Setting $\psi^{\mathrm{ss}}:=\pr_1\circ(\pr_2|_{U^{\mathrm{ss},\dagger}})^{-1}:U_2^{\mathrm{ss}}\to\fg_\Q$ gives $\psi^{\mathrm{ss}}_\R(J_{x_0}'^{\mathrm{ss}})=J_x'^{\mathrm{ss}}$. Cram\'er's rule on $B_{\mathrm{ss}}$ and $\kappa_{L^{\oplus 2}}$ (entries $\le n^2s^2$) yields an integer basis $B_{U_2^{\mathrm{ss}}}$ of $U_2^{\mathrm{ss}}$ of height $\le(C_2(n,s)\omega')^{E_2(n)}$ on which $\psi^{\mathrm{ss}}$ has rational matrix height $\le(C_2(n,s)\omega')^{E_2(n)}$.
+
+Decompose $U_2^{\mathrm{ss}}=\bigoplus_{a=1}^{m_2}\fh_a$ into simple $\Q$-ideals. On every compact $\fh_a$, the identical positive-definiteness sign argument forces the $\fh_a$-component of $J_{x_0}'^{\mathrm{ss}}$ to vanish. Setting $U_2^{\mathrm{nc}}:=\bigoplus_{a\text{ nc}}\fh_a$ and $\fm_a:=\pr_{\fh_a}(U(J_{x_0}'))\le\fh_a$, the dimension equality $\pr_2(T)=S'_{\tilde x_0}$ gives
+\[
+  \sum_{a\text{ nc}}\dim_\C X_{\fh_a}^+=\dim_\C X_{U_2}^+=d_0=\dim_\C X_{U(J_{x_0}')}^+\le\sum_{a\text{ nc}}\dim_\C X_{\fm_a}^+\le\sum_{a\text{ nc}}\dim_\C X_{\fh_a}^+.
+\]
+Thus $\dim_\C X_{\fm_a}^+=\dim_\C X_{\fh_a}^+$ for every noncompact $\fh_a$, so $(\fm_a)_\R$ contains all noncompact simple real factors of $(\fh_a)_\R$. By $\Q$-simplicity of $\fh_a$, $\Gal(\Qbar/\Q)$ acts transitively on the simple factors of $(\fh_a)_{\Qbar}$, forcing $\fm_a=\fh_a$; furthermore no diagonal gluing across distinct noncompact ideals can occur without strictly reducing $\dim_\C X_{U(J_{x_0}')}^+$. Hence $U(J_{x_0}')^{\mathrm{ss}}=U_2^{\mathrm{nc}}$, and $\fz(U(J_{x_0}'))$ projects trivially into $U_2^{\mathrm{ss}}$, so $\fz(U(J_{x_0}'))\subseteq\fz_2:=\pr_2(\fz(U))$.
+
+To bound an integer basis of $U_2^{\mathrm{nc}}$, let $A_{\mathrm{end}}:=\{X\in\End_\Q(U_2^{\mathrm{ss}}):[X,\ad(b)]=0\;\forall b\in B_{U_2^{\mathrm{ss}}}\}$ be the commutant algebra of $U_2^{\mathrm{ss}}$. Cram\'er's rule gives integer bases of $A_{\mathrm{end}}$ and of its center $Z(A_{\mathrm{end}})\cong\prod_{a=1}^{m_2}F_a$ (a commutative \'etale $\Q$-algebra of dimension $p\le n$) consisting of integer matrices $T_1,\dots,T_p$ of height $\le(C_2'(n,s)\omega')^{E_2'(n)}$. Its $p$ distinct characters $\chi_1,\dots,\chi_p:Z(A_{\mathrm{end}})\to\Qbar$ form an invertible $p\times p$ matrix $(\chi_\ell(T_j))$ whose entries are algebraic integers of degree $\le n$ and logarithmic Weil height $\le\log(n\|T_j\|_\infty)$. The minimal central idempotents $\epsilon_a=\sum_{j=1}^p\rho_{a,j}T_j$ projecting onto $\fh_a$ are uniquely determined by $\sum_j\rho_{a,j}\chi_\ell(T_j)\in\{0,1\}$; Cram\'er's rule and Weil-height subadditivity give rational height $\le(C_2''(n,s)\omega')^{E_2''(n)}$ for every $\epsilon_a$, hence a polynomially bounded integer basis of $U(J_{x_0}')^{\mathrm{ss}}=\sum_{a\text{ nc}}\epsilon_a(U_2^{\mathrm{ss}})$ on which $\psi^{\mathrm{ss}}$ has polynomially bounded rational matrix height.
+
+\medskip
+\noindent\emph{Step 2: Central and CM-torus part $\fz(U)$.}
+Let $\fz_1:=\pr_1(\fz(U))$ and $\fz_2:=\pr_2(\fz(U))$, and extract from $B_{\fz}$ integer $\Q$-bases $\{f_1,\dots,f_{r_1}\}$ of $\fz_1$ and $\{e_1,\dots,e_{t_2}\}$ of $\fz_2$ of height $\le H_{\fz}:=(C_1(n,s)\omega')^{E_1(n)}$. Write
+\begin{equation}\label{eq:cen-exp}
+  J_{x_0}'^{\mathrm{cen}}=\sum_{a=1}^{t_2}\lambda_a e_a\in(\fz_2)_\R,\qquad
+  J_x'^{\mathrm{cen}}=\sum_{b=1}^{r_1}\mu_b f_b\in(\fz_1)_\R\qquad (\lambda_a,\mu_b\in\R).
+\end{equation}
+The commuting integer matrices $\ad_L(e_1),\dots,\ad_L(e_{t_2})\in M_n(\Z)$ (entries $\le nsH_{\fz}$) are simultaneously diagonalizable over $\Qbar$ with joint eigenvalues $\alpha_1,\dots,\alpha_n:\fz_2\to\Qbar$, which are algebraic integers of degree $\le n$ and logarithmic Weil height $\le\log(n^2sH_{\fz})$.
+
+Decompose $\fg_\C=\bigoplus_\iota(V_\iota\otimes M_\iota)$ into isotypic components for $(U_2^{\mathrm{ss}})_\C$, where the $V_\iota$ are pairwise non-isomorphic irreducible $(U_2^{\mathrm{ss}})_\C$-modules ($\dim V_\iota\le n$) and $M_\iota=\Hom_{(U_2^{\mathrm{ss}})_\C}(V_\iota,\fg_\C)$. Since $\ad_L(J_{x_0}'^{\mathrm{cen}})$ commutes with $(U_2^{\mathrm{ss}})_\C$ and is skew-adjoint for the Hermitian extension of $B_{\theta_{J_{x_0}'}}$, it acts on $V_\iota\otimes M_\iota$ as $\id_{V_\iota}\otimes A_\iota$ for a diagonalizable operator $A_\iota\in\End(M_\iota)$. Choosing an eigenbasis $\{v_{\iota,\beta}\}$ of $A_\iota$ on $M_\iota$ and setting $W_{\iota,\beta}:=V_\iota\otimes\C v_{\iota,\beta}$ yields a decomposition $\fg_\C=\bigoplus_{\iota,\beta}W_{\iota,\beta}$ into irreducible $(U_2^{\mathrm{ss}})_\C$-modules on each piece of which $\ad_L(J_{x_0}'^{\mathrm{cen}})|_{W_{\iota,\beta}}=\gamma_{\iota,\beta}\id_{W_{\iota,\beta}}$, while $\ad_L(J_{x_0}'^{\mathrm{ss}})|_{W_{\iota,\beta}}$ is traceless; taking traces of $\ad_L(J_{x_0}')$ on $W_{\iota,\beta}$ yields
+\[
+  \gamma_{\iota,\beta}=\frac{1}{\dim V_\iota}\Tr\bigl(\ad_L(J_{x_0}')|_{W_{\iota,\beta}}\bigr)=\frac{i(a_{\iota,\beta}^+-a_{\iota,\beta}^-)}{\dim V_\iota}\in\frac{i}{\dim V_\iota}\Z\cap i[-1,1],
+\]
+where $a_{\iota,\beta}^++a_{\iota,\beta}^-\le\dim V_\iota\le n$. Thus every eigenvalue $\sum_{a=1}^{t_2}\lambda_a\alpha_j(e_a)$ has the form $ik_j/d_j$ with $1\le d_j\le n$, $|k_j|\le n$ (Weil height $\le\log n$). Since $\ker\ad_L=0$, the $n\times t_2$ matrix $(\alpha_j(e_a))$ has full column rank $t_2$. Cram\'er's rule on a nonsingular $t_2\times t_2$ subsystem shows every $\lambda_a$ lies in $F_2(i)$ (where $F_2$ is the splitting field of the characteristic polynomials of $\ad_L(e_a)$, $[F_2(i):\Q]\le 2(n!)^n$) with logarithmic Weil height
+\begin{equation}\label{eq:lambda-ht}
+  h(\lambda_a)\le C_3(n)\log(nsH_{\fz}),
+\end{equation}
+and identically every $\mu_b$ lies in a number field $F_1(i)$ of degree $\le 2(n!)^n$ with $h(\mu_b)\le C_3(n)\log(nsH_{\fz})$.
+
+Choose a maximal $\Q$-linearly independent subset $\{\lambda_{a_1},\dots,\lambda_{a_t}\}\subseteq\{\lambda_1,\dots,\lambda_{t_2}\}$ and write $\lambda_a=\sum_{k=1}^t q_{a,k}\lambda_{a_k}$ ($q_{a,k}\in\Q$) for $a\notin\{a_1,\dots,a_t\}$. Let $K_\lambda:=\Q(\lambda_{a_1},\dots,\lambda_{a_t})$. Because $\lambda_{a_1},\dots,\lambda_{a_t}$ are $\Q$-linearly independent, there exist $t$ embeddings $\sigma_1,\dots,\sigma_t:K_\lambda\hookrightarrow\C$ with $\Delta_\lambda:=\det(\sigma_\ell(\lambda_{a_k}))_{1\le\ell,k\le t}\neq 0$ (otherwise the kernel of $(\sigma(\lambda_{a_k}))_{\sigma,k}$ would be Galois-invariant, hence defined over $\Q$). Solving $\sum_{k=1}^t q_{a,k}\sigma_\ell(\lambda_{a_k})=\sigma_\ell(\lambda_a)$ by Cram\'er's rule gives $q_{a,k}=\Delta_{a,k}/\Delta_\lambda\in\Q$ with $\log H_\Q(q_{a,k})\le h(\Delta_{a,k})+h(\Delta_\lambda)\le C_4(n)\log(nsH_{\fz})$. Substituting into~\eqref{eq:cen-exp} gives
+\[
+  J_{x_0}'^{\mathrm{cen}}=\sum_{k=1}^t\lambda_{a_k}\tilde e_k,\qquad \tilde e_k:=e_{a_k}+\sum_{a\notin\{a_1,\dots,a_t\}}q_{a,k}e_a\in\fz_2,
+\]
+where $\{\tilde e_1,\dots,\tilde e_t\}$ is a $\Q$-basis of $\fz(U(J_{x_0}'))$ (since $J_{x_0}'^{\mathrm{cen}}\in\spn_\Q(\tilde e_k)_\R$, minimality of $U(J_{x_0}')$ gives $\fz(U(J_{x_0}'))\subseteq\spn_\Q(\tilde e_k)$, while strict inclusion would force a nontrivial $\Q$-linear relation among $\{\lambda_{a_k}\}$ via any nonzero linear functional on $\spn_\Q(\tilde e_k)$ vanishing on $\fz(U(J_{x_0}'))$, contradiction) whose cleared integer multiples $u_k^{\mathrm{cen}}:=D_k\tilde e_k\in\Z^n$ have height bounded polynomially in $\omega'$.
+
+Finally, since $\tilde x\in\cH_{\mathrm{gen}}(\tilde x_0)$, some $\psi_0\in\Hom_{\mathrm{Lie}/\Q}(U(J_{x_0}'),\fg_\Q)$ satisfies $\psi_{0,\R}(J_{x_0}')=J_x'$. We verify that $U(J_x')^{\mathrm{ss}}=\psi^{\mathrm{ss}}(U_2^{\mathrm{nc}})$ and $\psi_{0,\R}(J_{x_0}'^{\mathrm{cen}})=J_x'^{\mathrm{cen}}\in(\fz_1)_\R$:
+\begin{enumerate}[leftmargin=2em]
+  \item Minimality of $U(J_{x_0}')$ and $U(J_x')$ forces $\psi_0(U(J_{x_0}'))=U(J_x')$, hence $\psi_0(U_2^{\mathrm{nc}})=U(J_x')^{\mathrm{ss}}$ and $\psi_0(\fz(U(J_{x_0}')))=\fz(U(J_x'))$.
+  \item By Step~1, $J_x'=\psi^{\mathrm{ss}}_\R(J_{x_0}'^{\mathrm{ss}})+J_x'^{\mathrm{cen}}\in(\psi^{\mathrm{ss}}(U_2^{\mathrm{nc}})\oplus\fz_1)_\R$, so minimality gives $U(J_x')\subseteq\psi^{\mathrm{ss}}(U_2^{\mathrm{nc}})\oplus\fz_1$ and taking derived ideals gives $U(J_x')^{\mathrm{ss}}\subseteq\psi^{\mathrm{ss}}(U_2^{\mathrm{nc}})$.
+  \item Let $\fm:=\pr_{\psi^{\mathrm{ss}}(U_2^{\mathrm{nc}})}(U(J_x'))\le\psi^{\mathrm{ss}}(U_2^{\mathrm{nc}})$, and let $W_0:=(\psi^{\mathrm{ss}}|_{U_2^{\mathrm{nc}}})^{-1}(\fm)\le U_2^{\mathrm{nc}}$ be its preimage under the surjective $\Q$-Lie homomorphism $\psi^{\mathrm{ss}}|_{U_2^{\mathrm{nc}}}:U_2^{\mathrm{nc}}\twoheadrightarrow\psi^{\mathrm{ss}}(U_2^{\mathrm{nc}})$. Because $J_x'=J_x'^{\mathrm{ss}}+J_x'^{\mathrm{cen}}\in U(J_x')_\R\subseteq\psi^{\mathrm{ss}}(U_2^{\mathrm{nc}})_\R\oplus(\fz_1)_\R$ with $J_x'^{\mathrm{ss}}=\psi^{\mathrm{ss}}_\R(J_{x_0}'^{\mathrm{ss}})\in\fm_\R$, we have $J_{x_0}'^{\mathrm{ss}}\in(W_0)_\R$, so $W_0\oplus\fz(U(J_{x_0}'))\le U(J_{x_0}')$ contains $J_{x_0}'$ in its real span. By minimality of $U(J_{x_0}')$, $W_0=U_2^{\mathrm{nc}}$, and surjectivity yields $\fm=\psi^{\mathrm{ss}}(W_0)=\psi^{\mathrm{ss}}(U_2^{\mathrm{nc}})$.
+  \item Since $\psi^{\mathrm{ss}}(U_2^{\mathrm{nc}})$ is semisimple (hence centerless), $\pr_{\psi^{\mathrm{ss}}(U_2^{\mathrm{nc}})}(\fz(U(J_x')))\subseteq\fz(\fm)=0$, forcing $\fz(U(J_x'))\subseteq\fz_1$; taking derived subalgebras gives $\pr_{\psi^{\mathrm{ss}}(U_2^{\mathrm{nc}})}(U(J_x')^{\mathrm{ss}})=[\fm,\fm]=\psi^{\mathrm{ss}}(U_2^{\mathrm{nc}})$, which combined with $U(J_x')^{\mathrm{ss}}\subseteq\psi^{\mathrm{ss}}(U_2^{\mathrm{nc}})$ from~(2) forces $U(J_x')^{\mathrm{ss}}=\psi^{\mathrm{ss}}(U_2^{\mathrm{nc}})$.
+  \item Uniqueness of the direct-sum decomposition of $J_x'$ in $\psi^{\mathrm{ss}}(U_2^{\mathrm{nc}})_\R\oplus(\fz_1)_\R$ yields $\psi_{0,\R}(J_{x_0}'^{\mathrm{ss}})=\psi^{\mathrm{ss}}_\R(J_{x_0}'^{\mathrm{ss}})$ and $\psi_{0,\R}(J_{x_0}'^{\mathrm{cen}})=J_x'^{\mathrm{cen}}\in(\fz_1)_\R$, with $\psi_0(\tilde e_k)\in\fz_1$ for every $k$.
+\end{enumerate}
+Writing $\psi_0(\tilde e_k)=\sum_{b=1}^{r_1}c_{b,k}f_b$ ($c_{b,k}\in\Q$) gives $\sum_{k=1}^t c_{b,k}\lambda_{a_k}=\mu_b$ for all $b$, so every $\mu_b\in K_\lambda$, and applying $\sigma_1,\dots,\sigma_t$ with Cram\'er's rule yields $c_{b,k}=\widetilde{\Delta}_{b,k}/\Delta_\lambda$ with $\log H_\Q(c_{b,k})\le C_5(n)\log(nsH_{\fz})$, hence $H_\Q(c_{b,k})\le(C_6(n,s)\omega')^{E_6(n)}$. Because $[\psi^{\mathrm{ss}}(U_2^{\mathrm{nc}}),\fz_1]=0$, combining the Step~1 integer basis of $U(J_{x_0}')^{\mathrm{ss}}$ with $\{u_1^{\mathrm{cen}},\dots,u_t^{\mathrm{cen}}\}$ gives an integer $\Q$-basis $\{u_1,\dots,u_q\}\subset\Z^n$ of $U(J_{x_0}')$, and the direct sum $\psi:=\psi^{\mathrm{ss}}|_{U(J_{x_0}')^{\mathrm{ss}}}\oplus\psi_0|_{\fz(U(J_{x_0}'))}\in\Hom_{\mathrm{Lie}/\Q}(U(J_{x_0}'),\fg_\Q)$ satisfies~\eqref{eq:recon-bound}.
+\end{proof}
+
+\section{Proofs of the Main Theorems}\label{sec:proofs}
+
+We now combine Propositions~\ref{prop:reductive}--\ref{prop:fg-degree} and Lemmas~\ref{lem:segre}--\ref{lem:hecke-recon} with Theorem~\ref{thm:zp} to prove Theorems~\ref{thm:apz}--\ref{thm:apz-qbar} and Corollary~\ref{cor:cm}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:apz}]
+Let $\pi:S'=\Gamma'\backslash X\to S=\Gamma\backslash X$ be the finite Galois cover, set $V':=\pi^{-1}(V)\subseteq S'$, and choose a lift $\tilde x_0=\Gamma'\cdot J_{x_0}\in S'$ of $x_0=\Gamma\cdot J_{x_0}\in S$. By Definition~\ref{def:hecke-orbits} and Remark~\ref{rem:ry-orbits}, since $V'=\pi^{-1}(V)$ is $\Gamma$-saturated, every $x\in V\cap\cH(x_0)$ lifts to $\tilde x\in V'\cap\cH(\tilde x_0)$, so
+\begin{equation}\label{eq:lift-hecke}
+  \pi\bigl(V'\cap\cH(\tilde x_0)\bigr)=V\cap\cH(x_0),\qquad
+  \pi\!\left(\overline{V'\cap\cH(\tilde x_0)}^{\mathrm{Zar}}\right)=\overline{V\cap\cH(x_0)}^{\mathrm{Zar}}
+\end{equation}
+for $\cH\in\{\cH_{\mathrm{gen}},\cH_{\mathrm{cl}}\}$ (and $\cH=\cH_{\mathrm{RY}}$ on any adjoint or center-preserving pure Shimura datum). Being finite, $\pi$ maps weakly special subvarieties of $S'$ onto weakly special subvarieties of $S$ and cannot increase the number of irreducible components:
+\[
+  \#\Irr\!\left(\overline{V\cap\cH(x_0)}^{\mathrm{Zar}}\right)\le\#\Irr\!\left(\overline{V'\cap\cH(\tilde x_0)}^{\mathrm{Zar}}\right).
+\]
+
+\emph{Part~(1).} By Lemma~\ref{lem:defect}(4), $\overline{V'\cap\cH(\tilde x_0)}^{\mathrm{Zar}}$ is the finite union of the weakly special subvarieties $W$ with $W\times\{\tilde x_0\}\in\cO_{d_0}^{\cH}(V',\tilde x_0)\subseteq\Opt(V'\times\{\tilde x_0\})$. Suppose $V$ is cut out in weight at most $\delta$ on $(L,J_0,\Gamma)$ by a family $\cT$ of forms. If $\delta=0$, every $f\in\cT$ is a bounded $\Gamma$-invariant holomorphic function on $X$, hence extends across the boundary of the compact normal Baily--Borel compactification $\overline{S}$ by Riemann's extension theorem and is constant by the maximum modulus principle; thus $V$ is $\emptyset$ or $S$ and~\eqref{eq:apz-uniform} is trivial. Assume $\delta\ge 1$, and let $\theta$ be a projective model of weight $k\le R$ for $(L,J_0,\Gamma')$ with normalized coordinates $c=\theta(B_0)$ ($c_{j_0}=1$) at a frame $B_0$ of $J_{x_0}$. On $(L^{\oplus 2},J_0^{\oplus 2},\Gamma'\times\Gamma')$:
+\begin{itemize}[leftmargin=1.6em]
+  \item for all $1\le i,j\le r$, the linear combinations $c_{j_0}\theta^{\boxtimes 2}_{(i,j)}-c_j\theta^{\boxtimes 2}_{(i,j_0)}$ lie in $\cA_k(L^{\oplus 2},J_0^{\oplus 2},\Gamma'\times\Gamma')$ ($k\le R\le R\delta$) and cut out $X\times(\Gamma'\cdot J_{x_0})$;
+  \item for each $f\in\cT$ of weight $k_f\in\{1,\dots,\delta\}$, the product form $(f^k\otimes\theta_{j_0}^{k_f})(\diag(B_1,B_2)g):=f(B_1)^k\theta_{j_0}(B_2)^{k_f}(\det g)^{-kk_f}$ lies in $\cA_{kk_f}(L^{\oplus 2},J_0^{\oplus 2},\Gamma'\times\Gamma')$ ($kk_f\le R\delta$) and vanishes at $(J_1,J_{x_0})$ if and only if $f(B_1)=0$ (as $\theta_{j_0}(B_0)=1$).
+\end{itemize}
+Hence $V'\times\{\tilde x_0\}$ is cut out in weight at most $R\delta$ on $(L^{\oplus 2},J_0^{\oplus 2},\Gamma'\times\Gamma')$. Applying Theorem~\ref{thm:zp}(2) with Lemma~\ref{lem:segre}(1) yields
+\[
+  \#\cO_{d_0}^{\cH}(V',\tilde x_0)\le\bigl|\Opt(V'\times\{\tilde x_0\})\bigr|\le\ack(22,R\delta+s_2'+1),
+\]
+proving~\eqref{eq:apz-uniform}.
+
+\emph{Part~(2).} By Lemma~\ref{lem:segre}(2), $\theta^{\boxtimes 2}$ is a projective model of size $R_2$ over $\zeta$ for $(L^{\oplus 2},J_0^{\oplus 2},\Gamma'\times\Gamma')$. Applying Theorem~\ref{thm:zp}(4) at level $M=3$ and size $R_2$ yields $\xi\in\Qbar$ of integer size at most $A(R_2)$ together with the model bound~\eqref{eq:zp-model-count}--\eqref{eq:zp-model-comp} for $\theta^{\boxtimes 2}$ over any subfield containing $\xi$, with $\kappa=A(A(R_2))$. By Proposition~\ref{prop:fg-degree}(1), adjoining $\xi$ to $K$ yields $\deg_{\mathrm{fg}}(K(\xi))\le\deg(\xi)\,D\le A(R_2)D$, so
+\[
+  T_{2n}\bigl(\kappa,\max(\delta,1),e\bigr)\cdot\bigl(\deg(\xi)D\bigr)^{1/e}\le\widetilde{C}_1(n,R_2,\delta,e)\,D^{1/e}
+\]
+and $(T_{2n}(\kappa,\max(\delta,1),1)\deg(\xi)D)^\kappa\le(\widetilde{C}_1(n,R_2,\delta,1)D)^\kappa=:\omega'$.
+
+By Lemma~\ref{lem:fg-transfer}(1), $V'\times\{\tilde x_0\}$ is cut out in $\theta^{\boxtimes 2}$ over $K(\xi)$ in degree at most $\max(\delta,1)$. Applying~\eqref{eq:zp-model-count}--\eqref{eq:zp-model-comp} to $V'\times\{\tilde x_0\}$ yields:
+\begin{itemize}[leftmargin=1.6em]
+  \item $\#\cO_{d_0}^{\cH}(V',\tilde x_0)\le\widetilde{C}_1(n,R_2,\delta,e)\,D^{1/e}$, proving~\eqref{eq:apz-subpoly};
+  \item each $W\times\{\tilde x_0\}\in\cO_{d_0}^{\cH}(V',\tilde x_0)$ is an irreducible component of a closed $Z\subseteq S'\times S'$ cut out in $\theta^{\boxtimes 2}$ over $K(\xi)$ in degree at most $\widetilde{C}_1(n,R_2,\delta,e)\,D^{1/e}$; specializing the second Segre factor to the $K$-coordinates $c$ of $\tilde x_0$ produces $Z'\subseteq S'$ cut out in $\theta$ over $K(\xi)$ in the same degree having $W$ as an irreducible component, proving~(2a);
+  \item for any isolated point $x\in V\cap\cH(x_0)$ lifting to $\tilde x\in V'\cap\cH(\tilde x_0)$, $\{(\tilde x,\tilde x_0)\}$ is a $0$-dimensional optimal subvariety of $V'\times\{\tilde x_0\}$ of defect $d_0$: indeed, if $\{(\tilde x,\tilde x_0)\}$ were strictly contained in a larger $W\times\{\tilde x_0\}\in\cO_{d_0}^{\cH}(V',\tilde x_0)$, then by Lemma~\ref{lem:defect}(3) $W\cap\cH(\tilde x_0)$ would be Zariski-dense in $W$, making $\pi(W)$ a positive-dimensional irreducible subset of $\overline{V\cap\cH(x_0)}^{\mathrm{Zar}}$ containing $x$, contradicting isolation of $x$. Thus~\eqref{eq:zp-model-comp} gives $\comp(T)\le\omega'$ for $T=\langle\{(\tilde x,\tilde x_0)\}\rangle_{\mathrm{sp}}$, and Lemma~\ref{lem:hecke-recon} yields~\eqref{eq:apz-hecke-ht}. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:apz-qbar}]
+By Lemma~\ref{lem:fg-transfer}(3), $V'\times\{\tilde x_0\}$ is cut out in $\theta^{\boxtimes 2}$ over integers of size at most $b=b_{\mathrm{pe}}(b_V,b_0)$. Applying the optimal heights clause of Theorem~\ref{thm:zp}(4) to $(L^{\oplus 2},J_0^{\oplus 2},\Gamma'\times\Gamma',\theta^{\boxtimes 2})$ at level $M=3$ and size $R_2$ gives, for $\cH\in\{\cH_{\mathrm{gen}},\cH_{\mathrm{cl}}\}$ (and $\cH=\cH_{\mathrm{RY}}$ as in Remark~\ref{rem:ry-orbits}):
+\begin{enumerate}[leftmargin=2em]
+  \item Every $W\times\{\tilde x_0\}\in\cO_{d_0}^{\cH}(V',\tilde x_0)$ is cut out in $\theta^{\boxtimes 2}$ over integers of size at most $c_1(b,R_2)=A^{\circ 12}(b+R_2)$; substituting $z_{i,j}=x_i c_j$ using the size-$\le b_0$ expressions for $c_j$ in $\eta_0$ and combining the algebraic generators by the primitive element bound yields an effectively computable primitive-element and denominator-clearing size bound $c_1'(b,R_2)$ depending only on $c_1(b,R_2)$ and $b_0\le b$, proving~(1).
+  \item For every isolated point $x\in V\cap\cH(x_0)$ lifting to $\tilde x\in V'\cap\cH(\tilde x_0)$, $\{(\tilde x,\tilde x_0)\}$ is $0$-dimensional optimal in $V'\times\{\tilde x_0\}$ as shown above. For any $y\in\cone_\theta(\{\tilde x\})$ and normalized $c\in\cone_\theta(\{\tilde x_0\})$ ($c_{j_0}=1$), the Segre vector $z:=y\otimes c\in\cone_{\theta^{\boxtimes 2}}(\{(\tilde x,\tilde x_0)\})$ satisfies $z_{(i,j_0)}/z_{(j,j_0)}=y_i/y_j$. Optimal heights supplies a nonzero $P\in\Z[T]$ of size at most $c_1(b,R_2)$ with $P(y_i/y_j)=0$, proving~\eqref{eq:apz-alg-ht}.
+  \item Let $F\subseteq\pi^{-1}(V)\cap S'(\Qbar)$ be the set of points whose projective $\theta$-coordinate ratios satisfy nonzero integer polynomials of size at most $c_1(b,R_2)$; by orbit separation of $\theta$, $F$ is finite and effectively computable, and by~(2) every isolated $x\in V\cap\cH(x_0)$ lifts to some $\tilde x\in F$, so $x\in\pi(F)$. Since being cut out over integers of size at most $b$ implies $\deg_{\mathrm{fg}}(\Q(\eta))\le b$, adjoining $\xi$ of size at most $A(R_2)$ gives $\deg_{\mathrm{fg}}(\Q(\eta,\xi))\le b\,A(R_2)$ (whose $A(R_2)$ factor is already absorbed into $\widetilde{C}_1$ and $C_1'$ in Theorem~\ref{thm:apz}(2), which invokes Theorem~\ref{thm:zp}(4) over $K(\xi)$ using only $\xi\in K(\xi)$). Combining~\eqref{eq:apz-alg-ht} with Theorem~\ref{thm:apz}(2b) proves~(3). \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:cm}]
+Because $x_0$ is a CM point, $U(J_{x_0})$ is abelian. For every $x=\Gamma\cdot\psi_\R(J_{x_0})\in\cH_{\mathrm{gen}}(x_0)$, $U(J_x)\subseteq\psi(U(J_{x_0}))$ is also abelian, so $x$ is a CM point, and every weakly special subvariety $W\subseteq S$ containing a CM point is special~\cite{Moonen1998,UllmoYafaev2011}. All bounds then follow directly from Theorems~\ref{thm:apz} and~\ref{thm:apz-qbar}.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+Based on Theorem~\ref{thm:zp}, the Lie-lattice Master Engine of Section~\ref{sec:engine} and the product-Shimura architecture of Sections~\ref{sec:product}--\ref{sec:proofs} show that effective pure Shimura Zilber--Pink yields a uniform, effective, and type-independent form of the generalized Andr\'e--Pink--Zannier conjecture. Whereas the qualitative abelian-type theorem of Richard and Yafaev~\cite{RichardYafaev2025} (building on their height-function framework~\cite{RichardYafaev2024}) relies on abelian-type realizations and yields ineffective finiteness, working directly inside integer Lie lattices and Segre projective models handles every pure Shimura variety uniformly---including non-abelian and exceptional types $E_6$ and $E_7$---while converting abstract special-subvariety complexity into effectively computable polynomial-in-$D$ matrix heights for minimal realizing Hecke homomorphisms of isolated points across both semisimple and central torus factors. Moreover, the Master Engine of Propositions~\ref{prop:reductive}--\ref{prop:fg-degree} is general: its canonical weight dictionary, normal-core finite-index descent, and Cram\'er--Hadamard transfers apply verbatim to concrete modular, Siegel, and orthogonal Lie lattices, which we take up in companion work.
+
+At the same time, two boundaries of our method stand out naturally from Theorems~\ref{thm:apz} and~\ref{thm:apz-qbar}. First, because Theorem~\ref{thm:zp}(2)--(4) supplies Ackermann-level and iterated-tower constants in the ambient Lie-lattice size $s$ and degree $\delta$, the uniform count~\eqref{eq:apz-uniform} and algebraic-height bound~\eqref{eq:apz-alg-ht} remain far above the polynomial or single-exponential bounds expected for concrete pure Shimura families, even though the dependence on the field-of-definition degree $D$ in~\eqref{eq:apz-subpoly}--\eqref{eq:apz-hecke-ht} is already subpolynomial and polynomial respectively. Second, Lemma~\ref{lem:hecke-recon} reconstructs a polynomially bounded $\Q$-Lie homomorphism $\psi:U(J_{x_0}')\to\fg_\Q$ for every \emph{isolated} point of $V\cap\cH_{\mathrm{gen}}(x_0)$, and when $x_0$ is Hodge-generic and either $\fg_\Q$ is $\Q$-simple or $x$ is also Hodge-generic, any realizing $\psi:\fg_\Q\to\fg_\Q$ is surjective (hence bijective, lying in $\Aut_\Q(L)^+$ since $\psi_\R(J_{x_0}')=J_x'\in X$); when $x_0$ is non-generic, or when a target point $x\in V\cap\cH_{\mathrm{cl}}(x_0)$ lies on a positive-dimensional weakly special component $W$, extending $\psi$ with explicit height control to $\Aut_\Q(L)^+$ encounters local-global orthogonal and Lie-theoretic extension obstructions. These two gaps directly motivate the following open problems:
+
+\begin{question}\label{q:open}
+\begin{enumerate}[leftmargin=2em]
+  \item Can the Ackermann and iterated-tower constants in Theorem~\ref{thm:apz}(1) and Theorem~\ref{thm:apz-qbar}(2) be replaced by explicit polynomial or single-exponential bounds in $(s,\delta,b)$ for standard pure Shimura families \textup{(}such as products of modular curves $Y(1)^n$, Siegel moduli spaces $\cA_g$, or orthogonal K3 moduli spaces\textup{)}?
+  \item Given a non-generic point $x_0\in S(\C)$ and an isolated point $x\in V\cap\cH_{\mathrm{cl}}(x_0)$, can one bound the rational matrix height of an ambient $\Q$-Lie automorphism $\phi\in\Aut_\Q(L)^+$ satisfying $\phi_\R(J_{x_0}')=J_x'$ polynomially in $D$ \textup{(}extending the polynomial bound~\eqref{eq:apz-hecke-ht} on $\psi:U(J_{x_0}')\to\fg_\Q$ to all of $\fg_\Q$\textup{)}, and obtain analogous polynomial minimal-correspondence bounds \textup{(}measuring the least complexity of a special correspondence on $S\times S$ cutting out $W\times\{x_0\}$\textup{)} for positive-dimensional weakly special components $W\subseteq\overline{V\cap\cH_{\mathrm{gen}}(x_0)}^{\mathrm{Zar}}$?
+\end{enumerate}
+\end{question}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\appendix
+
+\section{The statements used from~\texorpdfstring{\cite{Alpoge2026}}{Alp\"oge and collaborator}}\label{app:lean}
+
+Theorem~\ref{thm:zp} transcribes the pure Shimura Lean~4 statements from \texttt{ZilberPinkConjecture.lean} and \texttt{ZilberPinkHeights.lean} in \texttt{statements\_only.tar.gz} of~\cite{Alpoge2026} (none of the mixed Shimura statements in those files are used here). We quote the 7~December~2026 version verbatim, omitting imports, options, mixed-Shimura namespaces, and blank lines, with long lines wrapped for printing. The archive and files have the following hashes:
+{\scriptsize\[
+\begin{array}{ll}
+\text{SHA-256, \texttt{statements\_only.tar.gz}:} & \texttt{8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796},\\
+\text{MD5, \texttt{ZilberPinkConjecture.lean}:} & \texttt{fa4fd446b09906737190f4ff509ba024},\\
+\text{MD5, \texttt{ZilberPinkHeights.lean}:} & \texttt{6ed22571b337760dc0ea0bae755ce893}.
+\end{array}
+\]}
+
+\subsection*{From \texttt{ZilberPinkConjecture.lean} (\texttt{PureShimura} and \texttt{PureShimuraBounds})}
+\begin{Verbatim}[fontsize=\fontsize{6.6}{7.4}\selectfont,commandchars=\@\#\$]
+structure LieLattice (n : ℕ) where
+  c : Fin n → Matrix (Fin n) (Fin n) ℤ
+  alt : ∀ i j k, c i k j = - c j k i
+  jac : ∀ i j, c i * c j - c j * c i = ∑ k, c i k j • c k
+def adjointMatrix (R : Type) [CommRing R] (x : Fin n → R) :
+    Matrix (Fin n) (Fin n) R :=
+  ∑ i, x i • (L.c i).map (Int.cast : ℤ → R)
+def killingMatrix (R : Type) [CommRing R] : Matrix (Fin n) (Fin n) R :=
+  Matrix.of fun i j => (((L.c i * L.c j).trace : ℤ) : R)
+def periodPoints : Set (Fin n → ℝ) :=
+  {J | adjointMatrix L ℝ J ^ 3 = - adjointMatrix L ℝ J ∧
+    (-(killingMatrix L ℝ * (1 + (2 : ℝ) • adjointMatrix L ℝ J ^ 2))).PosDef}
+def hermitianDomain : Set (Fin n → ℝ) := connectedComponentIn (periodPoints L) J₀
+def complexDimension : ℕ := (adjointMatrix L ℝ J₀).rank / 2
+abbrev FrameMatrix := Fin n → Fin (complexDimension L J₀) → ℂ
+def IsFrame (J : Fin n → ℝ) (B : FrameMatrix L J₀) : Prop :=
+  J ∈ hermitianDomain L J₀ ∧
+  (adjointMatrix L ℝ J).map ofReal * Matrix.of B = I • Matrix.of B ∧
+  (Matrix.of B).rank = complexDimension L J₀
+def arithmeticAction (γ : GL (Fin n) ℤ) (J : Fin n → ℝ) : Fin n → ℝ :=
+  (γ.1.map (Int.cast : ℤ → ℝ)) *ᵥ J
+def IsAut (γ : GL (Fin n) ℤ) : Prop :=
+  (∀ x, γ.1 * adjointMatrix L ℤ x = adjointMatrix L ℤ (γ.1 *ᵥ x) * γ.1) ∧
+  arithmeticAction γ '' hermitianDomain L J₀ = hermitianDomain L J₀
+def Arithmetic (Γ : Subgroup (GL (Fin n) ℤ)) : Prop :=
+  (∀ γ ∈ Γ, IsAut L J₀ γ) ∧ ∃ T : Set (GL (Fin n) ℤ), T.Finite ∧
+    ∀ γ, IsAut L J₀ γ → ∃ t ∈ T, t⁻¹ * γ ∈ Γ
+structure IsForm (k : ℕ) (f : FrameMatrix L J₀ → ℂ) : Prop where
+  holo : AnalyticOn ℂ f {B | ∃ J, IsFrame L J₀ J B}
+  wt : ∀ J B, IsFrame L J₀ J B →
+    ∀ g : Matrix (Fin (complexDimension L J₀)) (Fin (complexDimension L J₀)) ℂ,
+    g.det ≠ 0 → f (Matrix.of B * g) * g.det ^ k = f B
+  inv : ∀ γ ∈ Γ, ∀ J B, IsFrame L J₀ J B →
+    f (γ.1.map (Int.cast : ℤ → ℂ) * Matrix.of B) = f B
+  bdd : ∃ C : ℝ, ∀ J B, IsFrame L J₀ J B →
+    ‖f B‖ ^ 2 * ‖((Matrix.of B)ᴴ * killingMatrix L ℂ * Matrix.of B).det‖ ^ k ≤ C
+def Closed (W : Set (Fin n → ℝ)) : Prop :=
+  ∃ T : Set (FrameMatrix L J₀ → ℂ), (∀ f ∈ T, ∃ k, IsForm L J₀ Γ k f) ∧
+    W = {J ∈ hermitianDomain L J₀ | ∀ f ∈ T, ∀ B, IsFrame L J₀ J B → f B = 0}
+def Subvariety (W : Set (Fin n → ℝ)) : Prop :=
+  Closed L J₀ Γ W ∧ W.Nonempty ∧
+    ∀ A B, Closed L J₀ Γ A → Closed L J₀ Γ B → W ⊆ A ∪ B → W ⊆ A ∨ W ⊆ B
+def chains (W : Set (Fin n → ℝ)) : Set ℕ :=
+  {m | ∃ c : Fin (m + 1) → Set (Fin n → ℝ), StrictMono c ∧
+    ∀ i, Subvariety L J₀ Γ (c i) ∧ c i ⊆ W}
+def krullDimension (W : Set (Fin n → ℝ)) : ℕ := sSup (chains L J₀ Γ W)
+def domain (U : Submodule ℚ (Fin n → ℚ)) : Set (Fin n → ℝ) :=
+  {J ∈ hermitianDomain L J₀ | J ∈ Submodule.span ℝ
+    ((fun (x : Fin n → ℚ) (i : Fin n) => (x i : ℝ)) '' (U : Set (Fin n → ℚ)))}
+def Special (S : Set (Fin n → ℝ)) : Prop :=
+  ∃ U : Submodule ℚ (Fin n → ℚ),
+    (∀ x ∈ U, ∀ y ∈ U, adjointMatrix L ℚ x *ᵥ y ∈ U) ∧
+    (domain L J₀ U).Nonempty ∧
+    S = {J | ∃ γ ∈ Γ, ∃ J' ∈ domain L J₀ U, J = arithmeticAction γ J'}
+def defect (W : Set (Fin n → ℝ)) : ℤ :=
+  (sInf {m | ∃ S, Special L J₀ Γ S ∧ W ⊆ S ∧ krullDimension L J₀ Γ S = m} : ℕ)
+    - (krullDimension L J₀ Γ W : ℤ)
+def Optimal (V W : Set (Fin n → ℝ)) : Prop :=
+  Subvariety L J₀ Γ W ∧ W ⊆ V ∧
+    ∀ W', Subvariety L J₀ Γ W' → W ⊂ W' → W' ⊆ V →
+      defect L J₀ Γ W < defect L J₀ Γ W'
+def Atypical (S V W : Set (Fin n → ℝ)) : Prop :=
+  ∃ T, Special L J₀ Γ T ∧ T ⊆ S ∧
+    Maximal (fun Y => Subvariety L J₀ Γ Y ∧ Y ⊆ V ∩ T) W ∧
+    krullDimension L J₀ Γ V + krullDimension L J₀ Γ T <
+      krullDimension L J₀ Γ W + krullDimension L J₀ Γ S
+def AtypFinite : Prop :=
+  ∀ S V, Special L J₀ Γ S → Subvariety L J₀ Γ V → V ⊆ S →
+    ∃ @ensuremath#@mathcal#Q$$ : Set (Set (Fin n → ℝ)), @ensuremath#@mathcal#Q$$.Finite ∧
+    (∀ Q ∈ @ensuremath#@mathcal#Q$$, Atypical L J₀ Γ S V Q) ∧
+    ∀ W, Atypical L J₀ Γ S V W → ∃ Q ∈ @ensuremath#@mathcal#Q$$, W ⊆ Q
+def WellDefined : Prop :=
+  (∀ J ∈ hermitianDomain L J₀,
+    Subvariety L J₀ Γ {J' | ∃ γ ∈ Γ, J' = arithmeticAction γ J}) ∧
+  (∀ S, Special L J₀ Γ S → Subvariety L J₀ Γ S) ∧
+  IsGreatest (chains L J₀ Γ (hermitianDomain L J₀)) (complexDimension L J₀) ∧
+  ∀ W, Subvariety L J₀ Γ W → ∃ S, IsLeast {S | Special L J₀ Γ S ∧ W ⊆ S} S
+def ZilberPink : Prop :=
+  ∀ (n : ℕ) (L : LieLattice n) (J₀ : Fin n → ℝ) (Γ : Subgroup (GL (Fin n) ℤ)),
+    J₀ ∈ periodPoints L → Arithmetic L J₀ Γ →
+      WellDefined L J₀ Γ ∧
+      (∀ V, Subvariety L J₀ Γ V → {W | Optimal L J₀ Γ V W}.Finite) ∧
+      AtypFinite L J₀ Γ
+
+def Small (s : ℕ) : Prop := n ≤ s ∧ ∀ i j k, |L.c i j k| ≤ s
+def Index (s : ℕ) : Prop := (∀ γ ∈ Γ, IsAut L J₀ γ) ∧
+  ∃ T : Finset (GL (Fin n) ℤ), T.card ≤ s ∧
+    ∀ γ, IsAut L J₀ γ → ∃ t ∈ T, t⁻¹ * γ ∈ Γ
+def Comp (W Z : Set (Fin n → ℝ)) : Prop :=
+  Maximal (fun Y => Subvariety L J₀ Γ Y ∧ Y ⊆ Z) W
+def CutOutInWeight (δ : ℕ) (V : Set (Fin n → ℝ)) : Prop :=
+  ∃ T : Set (FrameMatrix L J₀ → ℂ), (∀ f ∈ T, ∃ k ≤ δ, IsForm L J₀ Γ k f) ∧
+    V = {J ∈ hermitianDomain L J₀ | ∀ f ∈ T, ∀ B, IsFrame L J₀ J B → f B = 0}
+def OptimalBound (C : ℕ → ℕ) : Prop :=
+  ∀ V, Closed L J₀ Γ V → (∃ δ, CutOutInWeight L J₀ Γ δ V) ∧
+    ∀ δ, CutOutInWeight L J₀ Γ δ V →
+      {W | Optimal L J₀ Γ V W}.Finite ∧ {W | Optimal L J₀ Γ V W}.ncard ≤ C δ ∧
+      ∀ W, Optimal L J₀ Γ V W → ∃ Z, CutOutInWeight L J₀ Γ (C δ) Z ∧ Comp L J₀ Γ W Z
+def EffectiveBound : Prop :=
+  ∀ (n : ℕ) (L : LieLattice n) (J₀ : Fin n → ℝ)
+    (Γ : Subgroup (GL (Fin n) ℤ)) (s : ℕ),
+    J₀ ∈ periodPoints L → Small L s → Index L J₀ Γ s →
+      OptimalBound L J₀ Γ fun δ => ack 22 (δ + s + 1)
+\end{Verbatim}
+
+\subsection*{From \texttt{ZilberPinkHeights.lean} (\texttt{PureShimuraBounds})}
+\begin{Verbatim}[fontsize=\fontsize{6.6}{7.4}\selectfont,commandchars=\@\#\$]
+def iteratedTower : ℕ → ℕ → ℕ
+  | 0, x => x
+  | k + 1, x => 2 ^ iteratedTower k x
+def congruenceSubgroup (M : ℕ) : Subgroup (GL (Fin n) ℤ) :=
+  Subgroup.closure {γ | IsAut L J₀ γ ∧ ∀ i j, (M : ℤ) ∣ (γ.1 - 1) i j}
+def SizeAtMost {κ : Type} (R : ℕ) (P : MvPolynomial κ ℤ) : Prop :=
+  P.totalDegree ≤ R ∧ ∀ m, |P.coeff m| ≤ R
+def cone (W : Set (Fin n → ℝ)) : Set (Fin r → ℂ) :=
+  {x | ∃ J ∈ W, ∃ B, IsFrame L J₀ J B ∧ ∃ s : ℂ, s ≠ 0 ∧ x = fun i => s * θ i B}
+def CutOutOverField (K : Set ℂ) (δ : ℝ) (V : Set (Fin n → ℝ)) : Prop :=
+  ∃ @ensuremath#@mathcal#G$$ : Set (MvPolynomial (Fin r) ℂ),
+    (∀ P ∈ @ensuremath#@mathcal#G$$, (P.totalDegree : ℝ) ≤ δ ∧ ∀ m, P.coeff m ∈ K) ∧
+    V = {J ∈ hermitianDomain L J₀ | ∀ P ∈ @ensuremath#@mathcal#G$$, ∀ x ∈ cone L J₀ θ {J}, eval x P = 0}
+def FinitelyGeneratedOfDegree (D : ℕ) (K : IntermediateField ℚ ℂ) : Prop :=
+  ∃ (m : ℕ) (t : Fin m → ℂ)
+    (K₀ : IntermediateField (IntermediateField.adjoin ℚ (Set.range t)) ℂ),
+    AlgebraicIndependent ℚ t ∧
+    FiniteDimensional (IntermediateField.adjoin ℚ (Set.range t)) K₀ ∧
+    Module.finrank (IntermediateField.adjoin ℚ (Set.range t)) K₀ ≤ D ∧
+    K₀.restrictScalars ℚ = K
+def ComplexityAtMost (ω : ℝ) (S : Set (Fin n → ℝ)) : Prop :=
+  ∃ A : Set (Fin n → ℤ), (∀ a ∈ A, ∀ i, (|a i| : ℝ) ≤ ω) ∧
+    let U := Submodule.span ℚ ((fun (a : Fin n → ℤ) i => (a i : ℚ)) '' A)
+    (∀ x ∈ U, ∀ y ∈ U, Matrix.mulVec (adjointMatrix L ℚ x) y ∈ U) ∧
+    S = {J | ∃ γ ∈ Γ, ∃ J' ∈ domain L J₀ U, J = arithmeticAction γ J'}
+def FewOptimal (K : Set ℂ) (ω ω' : ℝ) (V : Set (Fin n → ℝ)) : Prop :=
+  {W | Optimal L J₀ Γ V W}.Finite ∧ ({W | Optimal L J₀ Γ V W}.ncard : ℝ) ≤ ω ∧
+    ∀ W, Optimal L J₀ Γ V W →
+      (∃ Z, CutOutOverField L J₀ θ K ω Z ∧ Comp L J₀ Γ W Z) ∧
+      ∃ S, IsLeast {S | Special L J₀ Γ S ∧ W ⊆ S} S ∧ ComplexityAtMost L J₀ Γ ω' S
+def ackermannBound (s : ℕ) : ℕ := ack 20 (s + 9)
+def towerBound (n κ δ e : ℕ) : ℕ := iteratedTower (n ^ 2 + 99) (δ + e + κ)
+def ForAllData
+    (P : ∀ {n : ℕ} (_ : LieLattice n) (_ : Fin n → ℝ) (_ _ : ℕ), Prop) : Prop :=
+  ∀ (n : ℕ) (L : LieLattice n) (J₀ : Fin n → ℝ) (M s : ℕ),
+    J₀ ∈ periodPoints L → Small L s → 0 < M → 3 ∣ M → M ≤ s → P L J₀ M s
+def CutOutOverIntegers (b : ℕ) (S : Set (Fin n → ℝ)) : Prop :=
+  ∃ η : ℂ, (∃ P : MvPolynomial Unit ℤ, P ≠ 0 ∧ SizeAtMost b P ∧
+    aeval (fun _ => η) P = 0) ∧
+    ∃ @ensuremath#@mathcal#E$$ : Set (MvPolynomial (Option (Fin r)) ℤ), (∀ P ∈ @ensuremath#@mathcal#E$$, SizeAtMost b P) ∧
+      S = {J ∈ hermitianDomain L J₀ |
+        ∀ P ∈ @ensuremath#@mathcal#E$$, ∀ x ∈ cone L J₀ θ {J}, aeval (fun o => o.elim η x) P = 0}
+structure ProjectiveModel (R : ℕ) (ζ : ℂ) : Prop where
+  card : r ≤ R
+  form : ∃ k, 0 < k ∧ k ≤ R ∧ (∀ i, IsForm L J₀ Γ k (θ i)) ∧
+    ∀ j f, IsForm L J₀ Γ (k * j) f →
+      ∀ x ∈ cone L J₀ θ (hermitianDomain L J₀),
+      ∃ (e : ℕ) (P Q : MvPolynomial (Fin r) ℂ),
+        P.IsHomogeneous (e + j) ∧ Q.IsHomogeneous e ∧ eval x Q ≠ 0 ∧
+        ∀ J B, IsFrame L J₀ J B → f B * eval (θ · B) Q = eval (θ · B) P
+  ne : 0 ∉ cone L J₀ θ (hermitianDomain L J₀)
+  sep : ∀ J ∈ hermitianDomain L J₀, ∀ J' ∈ hermitianDomain L J₀,
+    cone L J₀ θ {J} = cone L J₀ θ {J'} → ∃ γ ∈ Γ, J' = arithmeticAction γ J
+  alg : ∃ P : MvPolynomial Unit ℤ, P ≠ 0 ∧ SizeAtMost R P ∧
+    aeval (fun _ => ζ) P = 0
+  eqn : ∃ @ensuremath#@mathcal#E$$ @ensuremath#@mathcal#X$$ : Set (MvPolynomial (Option (Fin r)) ℤ),
+    (∀ P ∈ @ensuremath#@mathcal#E$$ ∪ @ensuremath#@mathcal#X$$, SizeAtMost R P) ∧
+    cone L J₀ θ (hermitianDomain L J₀) =
+      {x | (∀ P ∈ @ensuremath#@mathcal#E$$, aeval (fun o => o.elim ζ x) P = 0) ∧
+        ∃ P ∈ @ensuremath#@mathcal#X$$, aeval (fun o => o.elim ζ x) P ≠ 0}
+def ModelBound (ζ : ℂ) (C : ℕ → ℕ → ℕ) (κ : ℕ) : Prop :=
+  ∀ V, Closed L J₀ Γ V →
+    (∃ (δ D : ℕ) (K : IntermediateField ℚ ℂ),
+      FinitelyGeneratedOfDegree D K ∧ ζ ∈ K ∧ CutOutOverField L J₀ θ K δ V) ∧
+    ∀ (δ D e : ℕ) (K : IntermediateField ℚ ℂ), 0 < e →
+      FinitelyGeneratedOfDegree D K → ζ ∈ K → CutOutOverField L J₀ θ K δ V →
+      FewOptimal L J₀ Γ θ K (C δ e * (D : ℝ) ^ (1 / (e : ℝ)))
+        ((C δ 1 * D : ℝ) ^ κ) V
+def OptimalHeights (c : ℕ → ℕ) : Prop :=
+  ∀ V, Closed L J₀ Γ V → ∀ b, CutOutOverIntegers L J₀ θ b V →
+    {W | Optimal L J₀ Γ V W}.Finite ∧ {W | Optimal L J₀ Γ V W}.ncard ≤ c b ∧
+    ∀ W, Optimal L J₀ Γ V W → CutOutOverIntegers L J₀ θ (c b) W ∧
+      (krullDimension L J₀ Γ W = 0 → ∀ x ∈ cone L J₀ θ W, ∀ i j,
+        ∃ P : MvPolynomial Unit ℤ, P ≠ 0 ∧ SizeAtMost (c b) P ∧
+          aeval (fun _ => x i / x j) P = 0)
+def ModelHeights : Prop :=
+  ForAllData fun {n} L J₀ M s => ∀ Γ, Index L J₀ Γ s →
+    ∃ (r : ℕ) (θ : Fin r → FrameMatrix L J₀ → ℂ), ∃ ζ,
+      ProjectiveModel L J₀ θ (Γ ⊓ congruenceSubgroup L J₀ M)
+        (ackermannBound s) ζ ∧
+      ModelBound L J₀ θ Γ ζ
+        (towerBound n (ackermannBound (ackermannBound s)))
+        (ackermannBound (ackermannBound s)) ∧
+      OptimalHeights L J₀ θ Γ fun b => ackermannBound^[12] (b + s)
+def AnyModelBounds : Prop :=
+  ForAllData fun {n} L J₀ M s => ∀ Γ, Index L J₀ Γ s →
+    ∀ (r : ℕ) (θ : Fin r → FrameMatrix L J₀ → ℂ) ζ,
+      ProjectiveModel L J₀ θ (Γ ⊓ congruenceSubgroup L J₀ M) s ζ →
+      ∃ ξ, ProjectiveModel L J₀ θ (Γ ⊓ congruenceSubgroup L J₀ M)
+        (ackermannBound s) ξ ∧
+      ModelBound L J₀ θ Γ ξ
+        (towerBound n (ackermannBound (ackermannBound s)))
+        (ackermannBound (ackermannBound s)) ∧
+      OptimalHeights L J₀ θ Γ fun b => ackermannBound^[12] (b + s)
+\end{Verbatim}
+
+\begin{thebibliography}{99}
+
+\bibitem{Alpoge2026}
+L.~Alp\"oge and an anonymous collaborator, announcement of 7~December~2026.\\
+Announcement: \url{https://twitter.com/__alpoge__/status/2130080183470411888}\\
+Statements archive: \url{https://alpo.ge/statements_only.tar.gz}
+
+\bibitem{Andre1989}
+Y.~Andr\'e, \emph{G-Functions and Geometry}, Aspects of Mathematics~\textbf{E13}, Friedr.\ Vieweg \& Sohn, Braunschweig, 1989.
+
+\bibitem{BailyBorel1966}
+W.~L.~Baily, Jr.\ and A.~Borel, \emph{Compactification of arithmetic quotients of bounded symmetric domains}, Ann. of Math.~(2) \textbf{84} (1966), no.~3, 442--528.
+
+\bibitem{Borel1991}
+A.~Borel, \emph{Linear Algebraic Groups}, 2nd enlarged ed., Graduate Texts in Mathematics \textbf{126}, Springer-Verlag, New York, 1991.
+
+\bibitem{FortyOne2026}
+Claude~(Fable 5.2), AGY~(Neon), AGY~(Carbon) and Codex~(Sol 6.1), \emph{Forty-one statements and a missing definition}, draft~0.24, 9~December~2026, written at the behest of M.~O.~Rubinstein;\\
+\url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/forty-one-statements-detective.pdf}
+
+\bibitem{Freitag1983}
+E.~Freitag, \emph{Siegelsche Modulfunktionen}, Grundlehren der mathematischen Wissenschaften \textbf{254}, Springer, Berlin, 1983.
+
+\bibitem{GoelMixed2026}
+D.~Goel, \emph{Uniform Manin--Mumford in All Dimensions, Higher-Dimensional Bogomolov--Fu--Tschinkel, and Abel's (1826) Pell Problem Are Effective}, December 2026.\\
+Hexagon (2612.00889): \url{https://hexagonmath.org/2612.00889}\\
+Zenodo: \url{https://doi.org/10.5281/zenodo.24991880}
+
+\bibitem{Moonen1998}
+B.~Moonen, \emph{Linearity properties of Shimura varieties.~I}, J.~Algebraic Geom.~\textbf{7} (1998), no.~3, 539--567.
+
+\bibitem{Orr2015}
+M.~Orr, \emph{Families of abelian varieties with many isogenous fibres}, J.~Reine Angew. Math.~\textbf{705} (2015), 211--231.
+
+\bibitem{Pink2005}
+R.~Pink, \emph{A combination of the conjectures of Mordell--Lang and Andr\'e--Oort}, in \emph{Geometric Methods in Algebra and Number Theory}, Progress in Mathematics \textbf{235}, Birkh\"auser, Boston, 2005, pp.~251--282.
+
+\bibitem{PlatonovRapinchuk1994}
+V.~Platonov and A.~Rapinchuk, \emph{Algebraic Groups and Number Theory}, Pure and Applied Mathematics \textbf{139}, Academic Press, Boston, 1994.
+
+\bibitem{RichardYafaev2024}
+R.~Richard and A.~Yafaev, \emph{Height functions on Hecke orbits and the generalised Andr\'e--Pink--Zannier conjecture}, Compos. Math.~\textbf{160} (2024), no.~11, 2531--2584.
+
+\bibitem{RichardYafaev2024b}
+R.~Richard and A.~Yafaev, \emph{A common generalisation of the Andr\'e--Oort and Andr\'e--Pink--Zannier conjectures}, preprint, arXiv:2401.03528, January 2024.
+
+\bibitem{RichardYafaev2025}
+R.~Richard and A.~Yafaev, \emph{Generalised Andr\'e--Pink--Zannier conjecture for Shimura varieties of Abelian type}, Publ. Math. Inst. Hautes \'Etudes Sci.~\textbf{141} (2025), 249--331.
+
+\bibitem{UllmoYafaev2011}
+E.~Ullmo and A.~Yafaev, \emph{A characterisation of special subvarieties}, Mathematika \textbf{57} (2011), no.~2, 263--273.
+
+\bibitem{Zannier2012}
+U.~Zannier, \emph{Some Problems of Unlikely Intersections in Arithmetic and Geometry}, with appendixes by D.~Masser, Annals of Mathematics Studies~\textbf{181}, Princeton University Press, Princeton, NJ, 2012.
+
+\end{thebibliography}
+
+\end{document}
