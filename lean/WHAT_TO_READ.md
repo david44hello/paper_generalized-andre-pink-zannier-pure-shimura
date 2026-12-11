@@ -68,6 +68,28 @@ Recorded honestly in `CLAIM_MAP.tsv` and `AUDIT_NOTES.md`:
 
 ## 4. Verification
 
-See `scripts/check.sh`, `PrintAxioms.lean`, `CLAIM_MAP.tsv`, and `AUDIT_NOTES.md`. Pending
-independent cold verification receipts (`scripts/check.sh`, `PrintAxioms.lean`, independent
-`leanchecker` `.olean` replay, and sandboxed `bwrap` `lake comparator` across all kernels).
+Independently verified from a cold clone of the frozen bundle on Lean 4.35.0 (`zero` errors across
+all `25` zero-sorry proof modules; `47` deliberate statement-side `sorry` placeholders confined to
+`RegistryChallenge.lean`):
+
+- **Cold `scripts/check.sh`:** `Build completed successfully` (`2,989` jobs, zero errors),
+  `FROZEN_STATEMENTS_SHA256SUMS` `3/3 OK`, `Verified 218 axiom reports, including 47 comparator
+  targets` strictly `[propext, Classical.choice, Quot.sound]`, clean git working tree.
+- **Whole-Library Kernel Replay (`24/24` `APZ` modules + `7/7` export checkers):** `leanchecker`
+  `.olean` replay (`24/24` modules accepted: `21` unconditional `APZ/*.lean` + `3` isolated
+  `APZ/UNREFEREED/*.lean`) + `leanexport` (`545` safe constants, `missing=0`, `1` skipped
+  unsafe/partial, `52,789` declaration records, `399,606,349` B, SHA-256 `15121293...`, axioms
+  strictly `[Classical.choice, Quot.sound, propext]`) accepted by all `7/7` export checkers
+  (`leanchecker --from-export`, `leanchecker-paranoid --from-export`, `lean4lean --import` `52,786`
+  decls, bundled `nanoda` `54,903` decls, `con-leche --verified` `52,789` decls, `con-ron
+  --verified` `52,789` decls, plus standalone `nanoda 0.4.32` `54,903` decls with zero typechecker
+  errors).
+- **Sandboxed `bwrap` `lake comparator` (`4/4` PASS, `7/7` kernels across all `47/47` targets,
+  `"definition_names": []`):**
+  1. Standard (`2,977` jobs): `Your solution is okay!`;
+  2. External standalone `nanoda 0.4.32` (7th kernel): `Your solution is okay!`;
+  3. `--paranoid` (all `6/6` bundled kernels: `Lean paranoid`, `lean4lean` `52,400` decls, bundled
+     `nanoda`, `con-leche --verified` `52,403` decls, `con-ron --verified` `52,403` decls, `Lean
+     default`): `Your solution is okay!`;
+  4. Negative-control mutation (`complexDimension L J₀ = 1 -> 2` in `APZ.sl2_period_exists`):
+     rejected (`exit 1`).

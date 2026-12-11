@@ -173,9 +173,17 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Pre-freeze statement audit completed with zero defects on lean/RegistryChallenge.lean (all 47
-    targets); pending independent cold verification receipts (cold build, PrintAxioms,
-    leanchecker replay, and sandboxed lake comparator).
+    Independent statement audit against frozen v1.06 TeX/PDF and cold verification passed with
+    zero defects on Lean 4.35.0: cold scripts/check.sh passed with zero errors across all 25
+    zero-sorry proof modules (2,989 jobs); all 218 named axiom reports including all 47 comparator
+    targets verified strictly standard-only ([propext, Classical.choice, Quot.sound]);
+    whole-library kernel replay passed leanchecker olean replay across all 24/24 APZ modules and
+    all 7/7 export checkers on 52,789 records (SHA-256 15121293...: leanchecker,
+    leanchecker-paranoid, lean4lean 52,786 decls, bundled nanoda 54,903 decls, con-leche --verified
+    52,789 decls, con-ron --verified 52,789 decls, plus standalone nanoda 0.4.32 54,903 decls);
+    and sandboxed bwrap lake comparator passed 4/4 across all 47/47 targets (standard 2,977 jobs,
+    external standalone nanoda 0.4.32, --paranoid 6/6 bundled kernels: lean4lean 52,400,
+    con-leche/con-ron 52,403, and negative-control mutation rejected exit 1).
 alignment:
   namespace: APZ
   statements:
