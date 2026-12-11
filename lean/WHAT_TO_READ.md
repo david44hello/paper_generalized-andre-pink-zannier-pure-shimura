@@ -1,95 +1,79 @@
-# What to Read — Proof Guide
+# From graph height to a determinant bound
 
-This guide explains what `lean/` proves, how its Lean statements correspond to the frozen `v1.06`
-manuscript (*Effective and Uniform Generalized André–Pink–Zannier in All Pure Shimura Varieties*,
-Dave Goel, December 10, 2026, 27 pp.), and how the release is verified.
+## 1. The compared theorem
 
-## 1. Standalone Compared Theorems (`RegistryChallenge.lean` / `RegistrySolution.lean`)
+[Proposition 2.6(3), equation (2.11), pages 11–12](https://doi.org/10.5281/zenodo.25076928)
+corresponds to `APZ.Isogeny.exists_primitive_isogeny_of_graph_span`.
 
-All `47` declarations in `comparator.json` are **100% unconditional**, checked with exact
-definition matching (`"definition_names": []`), and depend strictly on Mathlib and Lean's three
-standard axioms (`propext`, `Classical.choice`, `Quot.sound`):
+Let g be a rational 2 × 2 matrix with positive determinant. Write (x, y, z) for the
+trace-zero matrix with rows (x, y) and (z, −x). Suppose a set of integer six-vectors
+spans the **whole graph** of conjugation by g over Q in these coordinates. Assume
+each coordinate of each generator has absolute value at most ω. Then g = tM for a
+nonzero rational t and an integer matrix M whose four entries have greatest common
+divisor one. The matrix M induces the same action and satisfies
 
-- **Factored Lie-lattice & direct-sum bracket laws (7):** `APZ.PureShimura.{coordinate_add_lie,
-  coordinate_lie_add, coordinate_lie_self, coordinate_leibniz, realSpan_bracket_closed}` and
-  `APZ.ProductIndex.{directSum_alt, directSum_jac}` (`APZ/LieBridge.lean`, `APZ/ProductIndex.lean`).
-- **Proposition 2.2(1)–(2) (2):** `APZ.PureShimura.cartan_structure` and
-  `APZ.PureShimura.cartan_reductivity` (`APZ/Cartan.lean`).
-- **Proposition 2.3(1)–(2), eq. `(2.8)`, & Lemma 3.3(1) (10):**
-  `APZ.ProductIndex.{complexDimension_directSum, hermitianDomain_directSum_iff, index_level_three,
-  product_level_three, index_directSum, congruence_off_diagonal_zero, square_small,
-  square_level_three}` and `APZ.SimpleAtoms.{productIndex_factorial, square_level_three_index}`
-  (`APZ/ProductIndex.lean`, `APZ/SimpleAtoms.lean`).
-- **Proposition 2.4(1) (4):** `APZ.adjoint_rank_on_domain`,
-  `APZ.PureShimura.exists_frame_of_mem_hermitianDomain`,
-  `APZ.PureShimura.IsForm.petersson_descends`, and
-  `APZ.PureShimura.IsForm.existsUnique_bounded_petersson` (`APZ/DomainRank.lean`,
-  `APZ/Eigenframes.lean`, `APZ/Frames.lean`).
-- **Proposition 2.5(1)–(2) & eq. `(2.9)` (5):**
-  `APZ.PureShimura.closed_iff_invariant_and_subgroupClosed`,
-  `APZ.PureShimura.IsForm.exists_descended_separator`, `APZ.special_lift_iff`,
-  `APZ.complexity_lift_iff`, and `APZ.special_complexity_minimum` (`APZ/Descent.lean`,
-  `APZ/FormDescent.lean`, `APZ/Minimum.lean`).
-- **Proposition 2.6(1)–(4) & eqs. `(2.10)`–`(2.12)` (8):** `APZ.cramer_basis_transfer`,
-  `APZ.graph_basis_height`, `APZ.Hecke.hecke_graph_index_bound`, `APZ.cm_discriminant_transfer`,
-  `APZ.Isogeny.exists_primitive_isogeny_of_graph_span`, `APZ.bounded_kernel_generators`,
-  `APZ.orthogonal_fixed_discriminant`, and `APZ.complexityAtMost_orthogonal_transfer`
-  (`APZ/Hadamard.lean`, `APZ/Hecke.lean`, `APZ/CMPoint.lean`, `APZ/Isogeny.lean`,
-  `APZ/Lattice.lean`).
-- **Proposition 2.7(1)–(2) eq. `(2.13)` & Lemma 3.5(1)–(2) (6):**
-  `APZ.Degrees.{finite_extension, adjoin_root, compositum_number_field, compositum_of_trdeg_add,
-  coordinate_field_relative_degree}` and `APZ.Segre.fiber_equations` (`APZ/Degrees.lean`,
-  `APZ/Segre.lean`).
-- **Sections 3.1 & 4 & Non-Vacuity (5):** `APZ.MumfordTate.{mtLie_le_iff, saturation_isLeast}`,
-  `APZ.homogeneous_evaluation_form`, `APZ.ray_vanishing_components`, and `APZ.sl2_period_exists`
-  (`APZ/MumfordTate.lean`, `APZ/Weights.lean`, `APZ/SL2.lean`).
+**0 < det M ≤ 3√3 ω³ < 6ω³.**
 
-## 2. Supporting Modules & Isolated `UNREFEREED` Companion (`APZ/`)
+Multiplying g by a nonzero rational scalar preserves its action and can make
+its determinant arbitrarily large. Removing the scalar gives an integral matrix
+with coprime entries. The theorem bounds the determinant of that representative.
 
-All `218` audited declarations in `PrintAxioms.lean` across `25` zero-sorry proof modules (`21`
-unconditional `APZ/*.lean` + `RegistrySolution.lean` + `3` isolated `APZ/UNREFEREED/*.lean`, across
-`27` `.lean` files total including `RegistryChallenge.lean` and `PrintAxioms.lean`) depend strictly
-on `[propext, Classical.choice, Quot.sound]`:
+The first three coordinates are the input and the last three are the output.
+The hypothesis `hspan` is an equivalence. Membership of each generator in the graph
+alone would allow the zero set for any g. The paper assumes ω ≥ 1. Here this follows
+because a spanning set for the full graph must contain a nonzero integral vector.
 
-- **Isolated `UNREFEREED` companion (`APZ/UNREFEREED/Inputs.lean`, `OptimalLifts.lean`,
-  `WeightTransfer.lean`; NEVER imported by `RegistryChallenge.lean` or `RegistrySolution.lean`):**
-  encodes the four Appendix A **UNREFEREED** December 7, 2026 pure Shimura inputs as explicit named
-  `Prop` interfaces (zero Lean axioms) and derives conditional bounded-lift and Ackermann
-  optimal-count consequences.
+## 2. How the bound follows
 
-## 3. Not Formalized
+In [APZ/Isogeny.lean](APZ/Isogeny.lean), `exists_primitive_representative` clears
+denominators and divides out the common factor. In the displayed coordinates,
+`phi_conjugation` gives the matrix of the action. Its denominator before reduction
+is det M. Its numerator contains the four squared entries of M up to signs, with
+greatest common divisor one. Thus every integer clearing the action's denominators
+is divisible by det M (`denominator_iff_det_dvd`).
 
-Recorded honestly in `CLAIM_MAP.tsv` and `AUDIT_NOTES.md`:
-- Conditional main **Theorems 1.1 and 1.2** and **Corollary 1.3**;
-- **Lemma 3.4** (fiber dimension, defect equality, weakly-special density) and **Lemma 3.6**
-  (effective Hecke-homomorphism reconstruction);
-- Fundamental-discriminant divisibility in **Proposition 2.6(2)**, geometric identification of
-  maximal compact subgroups, optimal-component pullback geometry, and the cusp-form dictionary.
+Project the generators to their input triples and choose three independent projections.
+Their determinant is nonzero. Multiplication by the adjugate shows that its absolute
+value clears all denominators of the action (`denominator_of_graph_span`). Each
+projected column has length at most √3 ω, so the determinant has absolute value at
+most (√3 ω)³. Divisibility gives the asserted bound. The proof uses Mathlib for
+matrix operations, rational spans and arithmetic.
+
+## 3. Limits and other proofs
+
+The comparison covers only the matrix assertion of Proposition 2.6(3), equation
+(2.11). It assumes the graph description. The geometric interpretation as an
+isogeny, the global André–Pink–Zannier conjecture and uniformity results are outside
+this comparison. The library keeps the other 46 results. The four external inputs
+and their conditional consequences remain separate.
+
+[CLAIM_MAP.tsv](CLAIM_MAP.tsv) and [AUDIT_NOTES.md](AUDIT_NOTES.md) describe the
+Lie lattices, frames, descent, complexity transfers and field-degree calculations.
+The four unrefereed Appendix A inputs are propositions in
+[APZ/UNREFEREED/Inputs.lean](APZ/UNREFEREED/Inputs.lean). The bounded-lift and
+Ackermann counting deductions take the relevant inputs as arguments. Neither
+comparison module imports those files. The global Theorems 1.1 and 1.2, Corollary
+1.3, Lemmas 3.4 and 3.6 and the fundamental-discriminant step in Proposition 2.6(2)
+remain outside the proofs.
 
 ## 4. Verification
 
-Independently verified from a cold clone of the frozen bundle on Lean 4.35.0 (`zero` errors across
-all `25` zero-sorry proof modules; `47` deliberate statement-side `sorry` placeholders confined to
-`RegistryChallenge.lean`):
+[Run the two commands](README.md#how-to-verify) to build and compare this statement.
+The challenge imports only Mathlib. It contains one deliberate proof placeholder.
+There are no placeholders or custom axioms in the proof modules.
 
-- **Cold `scripts/check.sh`:** `Build completed successfully` (`2,989` jobs, zero errors),
-  `FROZEN_STATEMENTS_SHA256SUMS` `3/3 OK`, `Verified 218 axiom reports, including 47 comparator
-  targets` strictly `[propext, Classical.choice, Quot.sound]`, clean git working tree.
-- **Whole-Library Kernel Replay (`24/24` `APZ` modules + `7/7` export checkers):** `leanchecker`
-  `.olean` replay (`24/24` modules accepted: `21` unconditional `APZ/*.lean` + `3` isolated
-  `APZ/UNREFEREED/*.lean`) + `leanexport` (`545` safe constants, `missing=0`, `1` skipped
-  unsafe/partial, `52,789` declaration records, `399,606,349` B, SHA-256 `15121293...`, axioms
-  strictly `[Classical.choice, Quot.sound, propext]`) accepted by all `7/7` export checkers
-  (`leanchecker --from-export`, `leanchecker-paranoid --from-export`, `lean4lean --import` `52,786`
-  decls, bundled `nanoda` `54,903` decls, `con-leche --verified` `52,789` decls, `con-ron
-  --verified` `52,789` decls, plus standalone `nanoda 0.4.32` `54,903` decls with zero typechecker
-  errors).
-- **Sandboxed `bwrap` `lake comparator` (`4/4` PASS, `7/7` kernels across all `47/47` targets,
-  `"definition_names": []`):**
-  1. Standard (`2,977` jobs): `Your solution is okay!`;
-  2. External standalone `nanoda 0.4.32` (7th kernel): `Your solution is okay!`;
-  3. `--paranoid` (all `6/6` bundled kernels: `Lean paranoid`, `lean4lean` `52,400` decls, bundled
-     `nanoda`, `con-leche --verified` `52,403` decls, `con-ron --verified` `52,403` decls, `Lean
-     default`): `Your solution is okay!`;
-  4. Negative-control mutation (`complexDimension L J₀ = 1 -> 2` in `APZ.sl2_period_exists`):
-     rejected (`exit 1`).
+The following evidence concerns the unchanged proof library. A clean build with
+Lean 4.35.0 succeeded with zero errors. All 218 named axiom reports used only the
+three standard axioms. Lean replayed all 24 APZ modules, including the three
+conditional modules. The export covered 545 safe constants and omitted one unsafe
+or partial declaration. It contained 52,789 declaration records with SHA-256
+`15121293f1633434c0c70114bf0c4fbf5b7799821fed87166a709b4fca3e88a5`.
+
+All seven checker runs passed. Lean ran in default and paranoid modes
+(`leanchecker --from-export` and `leanchecker-paranoid --from-export`).
+`lean4lean --import` counted 52,786 declarations. `con-leche --verified` and
+`con-ron --verified` each counted 52,789. Bundled NanoDa and standalone NanoDa
+0.4.32 each counted 54,903 with no typechecking errors. Both reported a separate
+diagnostic when printing axioms. They are two runs of one implementation.
+These counts follow each tool's convention. The export checks concern the library.
+Use the comparator command above to check the selected statement.

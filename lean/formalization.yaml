@@ -1,36 +1,12 @@
 version: v0.4
 project:
-  name: >-
-    Pure Shimura Lie-Lattice Engine, Direct-Sum Index Bounds, Petersson Frames, Finite-Index
-    Descent, Complexity Transfers, and Field-Degree Calculus (Propositions 2.2-2.7, Lemmas 3.3, 3.5)
+  name: A determinant bound for primitive integral representatives of conjugation on trace-zero matrices
   description: >-
-    A 100% unconditional Lean 4.35.0 formalization of the Lie-theoretic, automorphic,
-    Cramer-Hadamard complexity-transfer, and field-degree engine underlying "Effective and Uniform
-    Generalized Andre-Pink-Zannier in All Pure Shimura Varieties" (Dave Goel, v1.06, 27 pp.).
-    The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 750 lines, 47
-    deliberate statement-side sorry placeholders) compares 47 unconditional theorems with exact
-    definition matching strictly on Lean's three standard axioms (propext, Classical.choice,
-    Quot.sound): factored Lie-lattice and direct-sum bracket laws; Proposition 2.2(1)-(2) Cartan
-    splitting and automatic reductivity; Proposition 2.3(1)-(2), eq. (2.8), and Lemma 3.3(1)
-    direct-sum domain splitting, sharp factorial product index bound (N/3)! * prod s_a, and
-    doubled level-three index bound; Proposition 2.4(1) eigenframe existence and Petersson norm
-    descent; Proposition 2.5(1)-(2) and eq. (2.9) finite-index closed-set descent, separating form
-    descent, and special-lift minimum complexity; Proposition 2.6(1)-(4) and eqs. (2.10)-(2.12)
-    Cramer-Hadamard basis/graph height transfer, Hecke graph index bound, CM quadratic
-    discriminant and period-lattice endomorphism step, primitive isogeny determinant bound <=
-    3 sqrt(3) omega^3, and orthogonal fixed-lattice discriminant transfer from Appendix A
-    ComplexityAtMost; Proposition 2.7(1)-(2) eq. (2.13) and Lemma 3.5(1)-(2) finitely generated
-    field-degree calculus and Segre fiber equations; Section 3.1 Mumford-Tate Lie algebra and
-    least special saturation; Section 4 homogeneous weight transfer and ray vanishing; and a
-    concrete rank-three SL_2 non-vacuity witness. Supporting unconditional modules under lean/APZ/
-    (21 unconditional modules plus 3 isolated conditional companion modules in lean/APZ/UNREFEREED/
-    and RegistrySolution.lean = 25 zero-sorry proof modules, 218 total audited declarations in
-    PrintAxioms.lean) keep the four Appendix A UNREFEREED December 7, 2026 pure Shimura inputs
-    strictly isolated as explicit Prop interfaces (zero Lean axioms) in APZ/UNREFEREED/Inputs.lean
-    and prove bounded-lift and weight-to-optimal-count consequences conditionally. Conditional
-    main Theorems 1.1 and 1.2, Corollary 1.3, Lemma 3.4, Lemma 3.6, fundamental-discriminant
-    divisibility in Proposition 2.6(2), geometric maximal-compact subgroup identification,
-    optimal-component pullback geometry, and the cusp-form dictionary are NOT formalized in Lean.
+    The comparison covers the matrix bound in Proposition 2.6(3), equation (2.11).
+    Let g be a rational 2 × 2 matrix with positive determinant. Write (x, y, z) for the trace-zero matrix with rows (x, y) and (z, −x). Suppose a set of integer six-vectors spans the whole graph of conjugation by g over Q in these coordinates. Assume each coordinate of each generator has absolute value at most ω. Then g = tM for a nonzero rational t and an integer matrix M whose four entries have greatest common divisor one. The matrix M induces the same action and satisfies 0 < det M ≤ 3√3 ω³ < 6ω³.
+    This controls the primitive determinant from graph height. The geometric
+    interpretation, the global conjecture and uniformity lie outside the comparison,
+    as do the other 46 library results and the separate conditional deductions.
   authors:
   - Dave Goel
   license: Apache-2.0
@@ -46,7 +22,7 @@ classification:
   - 11G50
   - 22E40
 sources:
-- title: "Effective and Uniform Generalized Andre-Pink-Zannier in All Pure Shimura Varieties"
+- title: "Effective and Uniform Generalized André–Pink–Zannier in All Pure Shimura Varieties"
   authors:
   - Dave Goel
   id: 10.5281/zenodo.25076927
@@ -123,21 +99,12 @@ sources:
 status:
   completeness: partial
   scope: >-
-    Compares 47 100% unconditional theorems in lean/RegistryChallenge.lean (750 lines, 47
-    deliberate statement-side sorry placeholders) and lean/RegistrySolution.lean covering
-    Propositions 2.2-2.7 (including eqs. (2.8)-(2.13)), Lemmas 3.3(1) and 3.5(1)-(2), Sections
-    3.1 and 4 algebraic/weight foundations, and a rank-three SL_2 non-vacuity witness, supported
-    by 21 unconditional modules under lean/APZ/ plus RegistrySolution.lean and 3 isolated
-    conditional companion modules under lean/APZ/UNREFEREED/ (25 zero-sorry proof modules across
-    27 .lean files total; 218 audited declarations in PrintAxioms.lean; zero sorry in proof
-    modules, zero custom Lean axioms, zero native_decide). The four UNREFEREED December 7, 2026
-    pure Shimura inputs from Appendix A are isolated strictly as explicit Prop interfaces (zero
-    Lean axioms) in lean/APZ/UNREFEREED/Inputs.lean (never imported by RegistryChallenge.lean or
-    RegistrySolution.lean), with conditional bounded-lift and optimal-count consequences proved in
-    APZ/UNREFEREED/OptimalLifts.lean and APZ/UNREFEREED/WeightTransfer.lean. Does NOT formalize
-    conditional main Theorems 1.1 and 1.2, Corollary 1.3, Lemma 3.4, Lemma 3.6, fundamental
-    discriminant divisibility in Proposition 2.6(2), geometric maximal-compact subgroup
-    identification, optimal-component pullback geometry, or the cusp-form dictionary.
+    Only APZ.Isogeny.exists_primitive_isogeny_of_graph_span is compared.
+    Its graph and height assumptions are explicit. It uses no external conjecture.
+    RegistryChallenge.lean contains one deliberate statement placeholder. All 25
+    proof modules are complete. The four external inputs and their conditional
+    consequences are confined to APZ/UNREFEREED and excluded from both comparison modules.
+    The remaining 46 results are available in the proof library.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -148,230 +115,35 @@ automation:
   methods:
   - method: agent
     tool_setup: >-
-      Under the author's direction, an OpenAI Codex prover session authored the Lean 4.35.0 proof
-      library (lean/APZ/), isolated companion (lean/APZ/UNREFEREED/), and standalone challenge and
-      solution statements; a Google Gemini coordinating session packaged the pure Apache-2.0
-      release branch and metadata; and independent verifier sessions (separate runs, zero code
-      authored) audited all 47 statements against the frozen v1.06 manuscript and independently
-      verified the cold build, kernel axiom reports, kernel replay, and comparator checks.
+      Under the author's direction, OpenAI Codex wrote the Lean proofs and companion.
+      Google Gemini packaged the library and OpenAI Codex prepared the single-theorem
+      comparison. Separate Google Gemini sessions audited statements against the
+      manuscript and checked the build, axiom reports and proof replay. The review
+      and production sessions were distinct.
 fidelity:
   divergences: >-
-    (1) Partial paper scope: conditional main Theorems 1.1 and 1.2, Corollary 1.3, Lemma 3.4
-    (fiber dimension and weakly-special density), Lemma 3.6 (effective Hecke-homomorphism
-    reconstruction), fundamental-discriminant divisibility in Proposition 2.6(2), geometric
-    identification of maximal compact subgroups, optimal-component pullback and defect
-    preservation, and the cusp-form dictionary are NOT formalized in Lean.
-    (2) Isolated UNREFEREED companion (APZ/UNREFEREED/Inputs.lean, OptimalLifts.lean,
-    WeightTransfer.lean; never imported by RegistryChallenge.lean or RegistrySolution.lean):
-    encodes the four Appendix A pure Shimura inputs as explicit Prop interfaces (zero Lean axioms)
-    and derives conditional bounded-lift and Ackermann optimal-count consequences.
-    (3) Coordinate Lie-lattice presentation: matches the verbatim pure Shimura definitions from
-    Appendix A (ZilberPinkConjecture.lean and ZilberPinkHeights.lean) relocated into namespaces
-    APZ.PureShimura and APZ.PureShimuraBounds, with zero mixed Shimura inputs.
+    The Lean statement starts from equality of the bounded generators' rational
+    span with the graph. The printed assumption ω ≥ 1 follows here from the
+    presence of a nonzero integral generator. No geometric isogeny construction,
+    identification of a special subvariety, global André–Pink–Zannier theorem
+    or uniformity result is claimed. The four unrefereed Appendix A inputs are
+    propositions used explicitly in separate conditional deductions.
 review:
   status: agent-reviewed
   reviewers:
   - Google Gemini
   notes: >-
-    Independent statement audit against frozen v1.06 TeX/PDF and cold verification passed with
-    zero defects on Lean 4.35.0: cold scripts/check.sh passed with zero errors across all 25
-    zero-sorry proof modules (2,989 jobs); all 218 named axiom reports including all 47 comparator
-    targets verified strictly standard-only ([propext, Classical.choice, Quot.sound]);
-    whole-library kernel replay passed leanchecker olean replay across all 24/24 APZ modules and
-    all 7/7 export checkers on 52,789 records (SHA-256 15121293...: leanchecker,
-    leanchecker-paranoid, lean4lean 52,786 decls, bundled nanoda 54,903 decls, con-leche --verified
-    52,789 decls, con-ron --verified 52,789 decls, plus standalone nanoda 0.4.32 54,903 decls);
-    and sandboxed bwrap lake comparator passed 4/4 across all 47/47 targets (standard 2,977 jobs,
-    external standalone nanoda 0.4.32, --paranoid 6/6 bundled kernels: lean4lean 52,400,
-    con-leche/con-ron 52,403, and negative-control mutation rejected exit 1).
+    A separate statement audit checked the matrix assertion against version 1.06.
+    The unchanged library passed 218 axiom checks and all seven checker runs on
+    its export. These used Lean 4.35.0 in default and paranoid modes, lean4lean
+    --import, con-leche and con-ron in verified mode, and bundled NanoDa and
+    standalone NanoDa 0.4.32, two runs of one implementation. See WHAT_TO_READ.md.
 alignment:
-  namespace: APZ
+  namespace: APZ.Isogeny
   statements:
-  - source: "Proposition 2.5(1): Saturation of a special lift is equivalent to being special."
-    lean: APZ.special_lift_iff
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.5(2), (2.9): Equivalence of complexity bounds for every real threshold."
-    lean: APZ.complexity_lift_iff
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.5(2), (2.9): An integral bound exists and a special lift attains its least value."
-    lean: APZ.special_complexity_minimum
-    module: RegistryChallenge
-    status: proved
-  - source: "Propositions 2.2(1) and 2.4(1), prerequisite: Real adjoint rank is constant on the specified connected component."
-    lean: APZ.adjoint_rank_on_domain
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.6(2), algebraic step: Upper-half-plane eigenvector yields a negative bounded quadratic discriminant and an endomorphism of the period lattice."
-    lean: APZ.cm_discriminant_transfer
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.2(1): Nondegenerate rational Killing form, semisimplicity, involution preserving brackets, complementary kernels and strict Killing signs."
-    lean: APZ.PureShimura.cartan_structure
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.2(2), real subalgebra: The real coordinate span of a rational Lie subalgebra is closed under the real bracket."
-    lean: APZ.PureShimura.realSpan_bracket_closed
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.2(2): Radical equals center, semisimple derived algebra, real center inclusion and precise tangent-space intersection."
-    lean: APZ.PureShimura.cartan_reductivity
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.4(1), prerequisite: A full-rank positive-imaginary eigenframe exists at every point."
-    lean: APZ.PureShimura.exists_frame_of_mem_hermitianDomain
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.4(1): The Gram form is positive definite on every frame and its Petersson expression descends to the domain."
-    lean: APZ.PureShimura.IsForm.petersson_descends
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.4(1): Unique nonnegative bounded function, using the real part of the positive Gram determinant."
-    lean: APZ.PureShimura.IsForm.existsUnique_bounded_petersson
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.5(1): Full closed-set equivalence under a finite-index subgroup."
-    lean: APZ.PureShimura.closed_iff_invariant_and_subgroupClosed
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.5(1), proof: A separating form descends with weight multiplied by at most the relative index."
-    lean: APZ.PureShimura.IsForm.exists_descended_separator
-    module: RegistryChallenge
-    status: proved
-  - source: "Equation (1.2), Lemma 3.3(1): Level-three subgroup has the stated single-factor index bound."
-    lean: APZ.ProductIndex.index_level_three
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.3, direct-sum construction: The block structure matrices satisfy this defining integral Lie-lattice identity."
-    lean: APZ.ProductIndex.directSum_alt
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.3, direct-sum construction: The block structure matrices satisfy this defining integral Lie-lattice identity."
-    lean: APZ.ProductIndex.directSum_jac
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.3(1): Additivity of the natural-number half-rank on period points."
-    lean: APZ.ProductIndex.complexDimension_directSum
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.3(1): A point lies in the product domain exactly when its coordinates lie in the factor domains."
-    lean: APZ.ProductIndex.hermitianDomain_directSum_iff
-    module: RegistryChallenge
-    status: proved
-  - source: "Lemma 3.3(1), general product: Taking level three again fixes the product of the level-three subgroups."
-    lean: APZ.ProductIndex.product_level_three
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.3(2), auxiliary bound: Coarser direct proof using reduction modulo two for arbitrary products."
-    lean: APZ.ProductIndex.index_directSum
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.3(2): Off-diagonal blocks of a level-M automorphism vanish for every M at least two."
-    lean: APZ.ProductIndex.congruence_off_diagonal_zero
-    module: RegistryChallenge
-    status: proved
-  - source: "Section 3.1, (3.1): The rational Lie algebra generated by coefficient vectors is the least one whose real span contains the point."
-    lean: APZ.MumfordTate.mtLie_le_iff
-    module: RegistryChallenge
-    status: proved
-  - source: "Section 3.1, (3.2): The saturation of the minimum Lie-algebra domain is the least special set containing the point."
-    lean: APZ.MumfordTate.saturation_isLeast
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.6(1): One positive denominator works for all input vectors, with simultaneous numerator height bounds."
-    lean: APZ.cramer_basis_transfer
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.6(1): The common denominator bounds all integral inputs in the domain of a rational linear map whose graph has the given bounded spanning set."
-    lean: APZ.graph_basis_height
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.6(4): Bounded independent integral columns span the full rational fixed kernel."
-    lean: APZ.bounded_kernel_generators
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.6(4), (2.12): Discriminant estimate in a basis of the saturated common integral kernel."
-    lean: APZ.orthogonal_fixed_discriminant
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.6(4), (2.12): From the Appendix A complexity predicate, selects its witnessing Lie algebra and proves the fixed-kernel rank, generator heights, and discriminant bound."
-    lean: APZ.complexityAtMost_orthogonal_transfer
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.6(3), (2.11): Primitive representative of the rational conjugation with positive determinant bounded by 3 sqrt(3) times the cube of the generator height."
+  - source: >-
+      Proposition 2.6(3), equation (2.11), matrix assertion.
+      Let g be a rational 2 × 2 matrix with positive determinant. Write (x, y, z) for the trace-zero matrix with rows (x, y) and (z, −x). Suppose a set of integer six-vectors spans the whole graph of conjugation by g over Q in these coordinates. Assume each coordinate of each generator has absolute value at most ω. Then g = tM for a nonzero rational t and an integer matrix M whose four entries have greatest common divisor one. The matrix M induces the same action and satisfies 0 < det M ≤ 3√3 ω³ < 6ω³.
     lean: APZ.Isogeny.exists_primitive_isogeny_of_graph_span
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.7(1): Relative finite degree multiplies the finitely generated degree bound."
-    lean: APZ.Degrees.finite_extension
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.7(1): Adjoining a root costs at most the degree of its nonzero rational polynomial."
-    lean: APZ.Degrees.adjoin_root
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.7(2): Product bound when one factor is a number field."
-    lean: APZ.Degrees.compositum_number_field
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.7(2), (2.13): Product bound under the stated transcendence-degree equality."
-    lean: APZ.Degrees.compositum_of_trdeg_add
-    module: RegistryChallenge
-    status: proved
-  - source: "Lemma 3.5(2): Relative transcendence-basis estimate for a finite coordinate tuple."
-    lean: APZ.Degrees.coordinate_field_relative_degree
-    module: RegistryChallenge
-    status: proved
-  - source: "Lemma 3.5(1), coordinate formulation: Explicit Segre fiber equations over the coefficient field and the degree bound max(delta,1)."
-    lean: APZ.Segre.fiber_equations
-    module: RegistryChallenge
-    status: proved
-  - source: "Lemma 3.3(1): An s-small lattice has 2s-small double."
-    lean: APZ.ProductIndex.square_small
-    module: RegistryChallenge
-    status: proved
-  - source: "Lemma 3.3(1): The doubled subgroup already lies at level three."
-    lean: APZ.ProductIndex.square_level_three
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.3(2), (2.8): Full product index at most factorial(floor(N/3)) times the product of the individual bounds."
-    lean: APZ.SimpleAtoms.productIndex_factorial
-    module: RegistryChallenge
-    status: proved
-  - source: "Lemma 3.3(1): Exact doubled-lattice bound max(2s, 2^s times the square of the single-factor level-three bound)."
-    lean: APZ.SimpleAtoms.square_level_three_index
-    module: RegistryChallenge
-    status: proved
-  - source: "Section 4, weight transfer: A homogeneous polynomial of degree m in weight-k forms has weight k*m."
-    lean: APZ.homogeneous_evaluation_form
-    module: RegistryChallenge
-    status: proved
-  - source: "Lemma 3.5(1) and Section 4: Vanishing on a punctured complex ray is equivalent to vanishing of all homogeneous pieces."
-    lean: APZ.ray_vanishing_components
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.6(1), (2.10): Positive finite relative index for the rational Hecke conjugate of the given integral group, with the printed bound."
-    lean: APZ.Hecke.hecke_graph_index_bound
-    module: RegistryChallenge
-    status: proved
-  - source: "Propositions 2.2 and 2.4, example: A concrete nonzero example is 3-small and has complex dimension one."
-    lean: APZ.sl2_period_exists
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.2, coordinate construction: The integral structure constants induce this Lie bracket law after scalar extension."
-    lean: APZ.PureShimura.coordinate_add_lie
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.2, coordinate construction: The integral structure constants induce this Lie bracket law after scalar extension."
-    lean: APZ.PureShimura.coordinate_lie_add
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.2, coordinate construction: The integral structure constants induce this Lie bracket law after scalar extension."
-    lean: APZ.PureShimura.coordinate_lie_self
-    module: RegistryChallenge
-    status: proved
-  - source: "Proposition 2.2, coordinate construction: The integral structure constants induce this Lie bracket law after scalar extension."
-    lean: APZ.PureShimura.coordinate_leibniz
     module: RegistryChallenge
     status: proved
